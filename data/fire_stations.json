@@ -1,0 +1,524 @@
+[
+  {
+    "id": "st_13_01",
+    "name": "CIS Aix-en-Provence",
+    "city": "Aix-en-Provence",
+    "dept": "13",
+    "lat": 43.5297,
+    "lon": 5.4474,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "st_13_02",
+    "name": "CIS Sainte-Victoire / Le Tholonet",
+    "city": "Le Tholonet",
+    "dept": "13",
+    "lat": 43.5221,
+    "lon": 5.5112,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "st_13_03",
+    "name": "CIS Gardanne",
+    "city": "Gardanne",
+    "dept": "13",
+    "lat": 43.4542,
+    "lon": 5.4697,
+    "type": "CIS"
+  },
+  {
+    "id": "st_13_04",
+    "name": "CIS Trets",
+    "city": "Trets",
+    "dept": "13",
+    "lat": 43.4471,
+    "lon": 5.6842,
+    "type": "CIS"
+  },
+  {
+    "id": "st_13_05",
+    "name": "CIS Aubagne",
+    "city": "Aubagne",
+    "dept": "13",
+    "lat": 43.2928,
+    "lon": 5.5708,
+    "type": "CSP"
+  },
+  {
+    "id": "st_13_06",
+    "name": "BMPM Caserne Canebière",
+    "city": "Marseille",
+    "dept": "13",
+    "lat": 43.2982,
+    "lon": 5.3789,
+    "type": "Bataillon de Marins-Pompiers (BMPM)"
+  },
+  {
+    "id": "st_13_07",
+    "name": "BMPM Caserne Louvain",
+    "city": "Marseille",
+    "dept": "13",
+    "lat": 43.2711,
+    "lon": 5.3902,
+    "type": "BMPM"
+  },
+  {
+    "id": "st_13_08",
+    "name": "CIS Martigues",
+    "city": "Martigues",
+    "dept": "13",
+    "lat": 43.4055,
+    "lon": 5.0531,
+    "type": "CSP"
+  },
+  {
+    "id": "st_13_09",
+    "name": "CIS Salon-de-Provence",
+    "city": "Salon-de-Provence",
+    "dept": "13",
+    "lat": 43.6402,
+    "lon": 5.0975,
+    "type": "CSP"
+  },
+  {
+    "id": "st_13_10",
+    "name": "CIS Arles",
+    "city": "Arles",
+    "dept": "13",
+    "lat": 43.6766,
+    "lon": 4.6278,
+    "type": "CSP"
+  },
+  {
+    "id": "st_83_01",
+    "name": "CIS Saint-Tropez",
+    "city": "Saint-Tropez",
+    "dept": "83",
+    "lat": 43.2677,
+    "lon": 6.6407,
+    "type": "CIS"
+  },
+  {
+    "id": "st_83_02",
+    "name": "CIS Cogolin",
+    "city": "Cogolin",
+    "dept": "83",
+    "lat": 43.2505,
+    "lon": 6.5312,
+    "type": "CIS"
+  },
+  {
+    "id": "st_83_03",
+    "name": "CIS Hyères",
+    "city": "Hyères",
+    "dept": "83",
+    "lat": 43.1205,
+    "lon": 6.1286,
+    "type": "CSP"
+  },
+  {
+    "id": "st_83_04",
+    "name": "CIS Toulon Centre",
+    "city": "Toulon",
+    "dept": "83",
+    "lat": 43.1242,
+    "lon": 5.928,
+    "type": "CSP"
+  },
+  {
+    "id": "st_83_05",
+    "name": "CIS Draguignan",
+    "city": "Draguignan",
+    "dept": "83",
+    "lat": 43.5385,
+    "lon": 6.4674,
+    "type": "CSP"
+  },
+  {
+    "id": "st_83_06",
+    "name": "CIS Brignoles",
+    "city": "Brignoles",
+    "dept": "83",
+    "lat": 43.4053,
+    "lon": 6.0617,
+    "type": "CSP"
+  },
+  {
+    "id": "st_83_07",
+    "name": "CIS Le Luc / Massif des Maures",
+    "city": "Le Luc",
+    "dept": "83",
+    "lat": 43.3931,
+    "lon": 6.3122,
+    "type": "CIS"
+  },
+  {
+    "id": "st_06_01",
+    "name": "CIS Nice Hancy",
+    "city": "Nice",
+    "dept": "06",
+    "lat": 43.7031,
+    "lon": 7.2662,
+    "type": "CSP"
+  },
+  {
+    "id": "st_06_02",
+    "name": "CIS Cannes Pastour",
+    "city": "Cannes",
+    "dept": "06",
+    "lat": 43.5528,
+    "lon": 7.0174,
+    "type": "CSP"
+  },
+  {
+    "id": "st_06_03",
+    "name": "CIS Antibes",
+    "city": "Antibes",
+    "dept": "06",
+    "lat": 43.5804,
+    "lon": 7.1251,
+    "type": "CSP"
+  },
+  {
+    "id": "st_06_04",
+    "name": "CIS Grasse",
+    "city": "Grasse",
+    "dept": "06",
+    "lat": 43.6602,
+    "lon": 6.9238,
+    "type": "CSP"
+  },
+  {
+    "id": "st_84_01",
+    "name": "CIS Avignon",
+    "city": "Avignon",
+    "dept": "84",
+    "lat": 43.9493,
+    "lon": 4.8055,
+    "type": "CSP"
+  },
+  {
+    "id": "st_84_02",
+    "name": "CIS Cavaillon / Luberon",
+    "city": "Cavaillon",
+    "dept": "84",
+    "lat": 43.8375,
+    "lon": 5.0392,
+    "type": "CIS"
+  },
+  {
+    "id": "st_33_01",
+    "name": "CIS La Teste-de-Buch",
+    "city": "La Teste-de-Buch",
+    "dept": "33",
+    "lat": 44.6305,
+    "lon": -1.1442,
+    "type": "CIS"
+  },
+  {
+    "id": "st_33_02",
+    "name": "CIS Gujan-Mestras",
+    "city": "Gujan-Mestras",
+    "dept": "33",
+    "lat": 44.6361,
+    "lon": -1.0691,
+    "type": "CIS"
+  },
+  {
+    "id": "st_33_03",
+    "name": "CIS Arcachon",
+    "city": "Arcachon",
+    "dept": "33",
+    "lat": 44.6582,
+    "lon": -1.1643,
+    "type": "CIS"
+  },
+  {
+    "id": "st_33_04",
+    "name": "CIS Belin-Béliet",
+    "city": "Belin-Béliet",
+    "dept": "33",
+    "lat": 44.4983,
+    "lon": -0.7912,
+    "type": "CIS"
+  },
+  {
+    "id": "st_33_05",
+    "name": "CIS Bordeaux Mériadeck",
+    "city": "Bordeaux",
+    "dept": "33",
+    "lat": 44.8378,
+    "lon": -0.5792,
+    "type": "CSP"
+  },
+  {
+    "id": "st_33_06",
+    "name": "CIS Libourne",
+    "city": "Libourne",
+    "dept": "33",
+    "lat": 44.9133,
+    "lon": -0.2443,
+    "type": "CSP"
+  },
+  {
+    "id": "st_40_01",
+    "name": "CIS Biscarrosse",
+    "city": "Biscarrosse",
+    "dept": "40",
+    "lat": 44.3942,
+    "lon": -1.1645,
+    "type": "CIS"
+  },
+  {
+    "id": "st_40_02",
+    "name": "CIS Mont-de-Marsan",
+    "city": "Mont-de-Marsan",
+    "dept": "40",
+    "lat": 43.8912,
+    "lon": -0.4981,
+    "type": "CSP"
+  },
+  {
+    "id": "st_40_03",
+    "name": "CIS Dax",
+    "city": "Dax",
+    "dept": "40",
+    "lat": 43.7102,
+    "lon": -1.0536,
+    "type": "CSP"
+  },
+  {
+    "id": "st_40_04",
+    "name": "CIS Mimizan",
+    "city": "Mimizan",
+    "dept": "40",
+    "lat": 44.2014,
+    "lon": -1.2289,
+    "type": "CIS"
+  },
+  {
+    "id": "st_34_01",
+    "name": "CIS Montpellier Montaubérou",
+    "city": "Montpellier",
+    "dept": "34",
+    "lat": 43.6162,
+    "lon": 3.9189,
+    "type": "CSP"
+  },
+  {
+    "id": "st_34_02",
+    "name": "CIS Béziers",
+    "city": "Béziers",
+    "dept": "34",
+    "lat": 43.3442,
+    "lon": 3.2158,
+    "type": "CSP"
+  },
+  {
+    "id": "st_34_03",
+    "name": "CIS Sète",
+    "city": "Sète",
+    "dept": "34",
+    "lat": 43.4079,
+    "lon": 3.6966,
+    "type": "CSP"
+  },
+  {
+    "id": "st_30_01",
+    "name": "CIS Nîmes Centre",
+    "city": "Nîmes",
+    "dept": "30",
+    "lat": 43.8367,
+    "lon": 4.3601,
+    "type": "CSP"
+  },
+  {
+    "id": "st_30_02",
+    "name": "CIS Alès",
+    "city": "Alès",
+    "dept": "30",
+    "lat": 44.1278,
+    "lon": 4.0833,
+    "type": "CSP"
+  },
+  {
+    "id": "st_66_01",
+    "name": "CIS Perpignan Nord",
+    "city": "Perpignan",
+    "dept": "66",
+    "lat": 42.6986,
+    "lon": 2.8956,
+    "type": "CSP"
+  },
+  {
+    "id": "st_66_02",
+    "name": "CIS Argelès-sur-Mer",
+    "city": "Argelès-sur-Mer",
+    "dept": "66",
+    "lat": 42.5461,
+    "lon": 3.0232,
+    "type": "CIS"
+  },
+  {
+    "id": "st_2a_01",
+    "name": "CIS Ajaccio",
+    "city": "Ajaccio",
+    "dept": "2A",
+    "lat": 41.9267,
+    "lon": 8.7369,
+    "type": "CSP"
+  },
+  {
+    "id": "st_2a_02",
+    "name": "CIS Porto-Vecchio",
+    "city": "Porto-Vecchio",
+    "dept": "2A",
+    "lat": 41.5911,
+    "lon": 9.2794,
+    "type": "CIS"
+  },
+  {
+    "id": "st_2b_01",
+    "name": "CIS Bastia",
+    "city": "Bastia",
+    "dept": "2B",
+    "lat": 42.6973,
+    "lon": 9.4509,
+    "type": "CSP"
+  },
+  {
+    "id": "st_2b_02",
+    "name": "CIS Calvi",
+    "city": "Calvi",
+    "dept": "2B",
+    "lat": 42.5686,
+    "lon": 8.7572,
+    "type": "CIS"
+  },
+  {
+    "id": "st_77_01",
+    "name": "CIS Fontainebleau",
+    "city": "Fontainebleau",
+    "dept": "77",
+    "lat": 48.4047,
+    "lon": 2.7016,
+    "type": "CSP"
+  },
+  {
+    "id": "st_77_02",
+    "name": "CIS Melun",
+    "city": "Melun",
+    "dept": "77",
+    "lat": 48.5421,
+    "lon": 2.6554,
+    "type": "CSP"
+  },
+  {
+    "id": "st_75_01",
+    "name": "BSPP Caserne Chaligny",
+    "city": "Paris 12e",
+    "dept": "75",
+    "lat": 48.8486,
+    "lon": 2.3853,
+    "type": "Brigade de Sapeurs-Pompiers (BSPP)"
+  },
+  {
+    "id": "st_75_02",
+    "name": "BSPP Caserne Champerret (État-Major)",
+    "city": "Paris 17e",
+    "dept": "75",
+    "lat": 48.8856,
+    "lon": 2.2934,
+    "type": "BSPP"
+  },
+  {
+    "id": "st_69_01",
+    "name": "CIS Lyon Corneille",
+    "city": "Lyon",
+    "dept": "69",
+    "lat": 45.7602,
+    "lon": 4.8431,
+    "type": "CSP"
+  },
+  {
+    "id": "st_69_02",
+    "name": "CIS Villeurbanne Cusset",
+    "city": "Villeurbanne",
+    "dept": "69",
+    "lat": 45.7661,
+    "lon": 4.8988,
+    "type": "CSP"
+  },
+  {
+    "id": "st_38_01",
+    "name": "CIS Grenoble",
+    "city": "Grenoble",
+    "dept": "38",
+    "lat": 45.1885,
+    "lon": 5.7245,
+    "type": "CSP"
+  },
+  {
+    "id": "st_63_01",
+    "name": "CIS Clermont-Ferrand",
+    "city": "Clermont-Ferrand",
+    "dept": "63",
+    "lat": 45.7772,
+    "lon": 3.087,
+    "type": "CSP"
+  },
+  {
+    "id": "st_44_01",
+    "name": "CIS Nantes Gouzé",
+    "city": "Nantes",
+    "dept": "44",
+    "lat": 47.2184,
+    "lon": -1.5536,
+    "type": "CSP"
+  },
+  {
+    "id": "st_35_01",
+    "name": "CIS Rennes Le Blosne",
+    "city": "Rennes",
+    "dept": "35",
+    "lat": 48.0874,
+    "lon": -1.6582,
+    "type": "CSP"
+  },
+  {
+    "id": "st_29_01",
+    "name": "CIS Brest",
+    "city": "Brest",
+    "dept": "29",
+    "lat": 48.3904,
+    "lon": -4.4861,
+    "type": "CSP"
+  },
+  {
+    "id": "st_59_01",
+    "name": "CIS Lille Bouvines",
+    "city": "Lille",
+    "dept": "59",
+    "lat": 45.1885,
+    "lon": 5.7245,
+    "type": "CSP"
+  },
+  {
+    "id": "st_59_02",
+    "name": "CIS Roubaix",
+    "city": "Roubaix",
+    "dept": "59",
+    "lat": 50.6927,
+    "lon": 3.1778,
+    "type": "CSP"
+  },
+  {
+    "id": "st_67_01",
+    "name": "CIS Strasbourg Ouest",
+    "city": "Strasbourg",
+    "dept": "67",
+    "lat": 48.5734,
+    "lon": 7.7521,
+    "type": "CSP"
+  }
+]

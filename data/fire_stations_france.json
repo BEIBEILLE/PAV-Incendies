@@ -1,0 +1,5992 @@
+[
+  {
+    "id": "sdis_01_0001",
+    "name": "CSP Bourg-en-Bresse",
+    "city": "Bourg-en-Bresse",
+    "dept": "01",
+    "dept_name": "Ain",
+    "lat": 46.205,
+    "lon": 5.225,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_01_0002",
+    "name": "CIS Oyonnax",
+    "city": "Oyonnax",
+    "dept": "01",
+    "dept_name": "Ain",
+    "lat": 46.16669,
+    "lon": 5.15858,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_01_0003",
+    "name": "CIS Ambérieu-en-Bugey",
+    "city": "Ambérieu-en-Bugey",
+    "dept": "01",
+    "dept_name": "Ain",
+    "lat": 46.18837,
+    "lon": 5.37656,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_01_0004",
+    "name": "CIS Bellegarde",
+    "city": "Bellegarde",
+    "dept": "01",
+    "dept_name": "Ain",
+    "lat": 46.18698,
+    "lon": 4.91936,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_01_0005",
+    "name": "CIS Gex",
+    "city": "Gex",
+    "dept": "01",
+    "dept_name": "Ain",
+    "lat": 46.26291,
+    "lon": 5.15768,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_01_0006",
+    "name": "CIS Nantua",
+    "city": "Nantua",
+    "dept": "01",
+    "dept_name": "Ain",
+    "lat": 46.15123,
+    "lon": 5.2665,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_02_0007",
+    "name": "CSP Laon",
+    "city": "Laon",
+    "dept": "02",
+    "dept_name": "Aisne",
+    "lat": 49.564,
+    "lon": 3.624,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_02_0008",
+    "name": "CIS Saint-Quentin",
+    "city": "Saint-Quentin",
+    "dept": "02",
+    "dept_name": "Aisne",
+    "lat": 49.59772,
+    "lon": 3.88437,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_02_0009",
+    "name": "CIS Soissons",
+    "city": "Soissons",
+    "dept": "02",
+    "dept_name": "Aisne",
+    "lat": 49.66311,
+    "lon": 3.64972,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_02_0010",
+    "name": "CIS Château-Thierry",
+    "city": "Château-Thierry",
+    "dept": "02",
+    "dept_name": "Aisne",
+    "lat": 49.45723,
+    "lon": 3.39777,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_02_0011",
+    "name": "CIS Chauny",
+    "city": "Chauny",
+    "dept": "02",
+    "dept_name": "Aisne",
+    "lat": 49.59943,
+    "lon": 3.91469,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_02_0012",
+    "name": "CIS Hirson",
+    "city": "Hirson",
+    "dept": "02",
+    "dept_name": "Aisne",
+    "lat": 49.58425,
+    "lon": 3.54432,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_03_0013",
+    "name": "CSP Moulins",
+    "city": "Moulins",
+    "dept": "03",
+    "dept_name": "Allier",
+    "lat": 46.568,
+    "lon": 3.332,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_03_0014",
+    "name": "CIS Montluçon",
+    "city": "Montluçon",
+    "dept": "03",
+    "dept_name": "Allier",
+    "lat": 46.64266,
+    "lon": 3.03515,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_03_0015",
+    "name": "CIS Vichy",
+    "city": "Vichy",
+    "dept": "03",
+    "dept_name": "Allier",
+    "lat": 46.51946,
+    "lon": 3.44286,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_03_0016",
+    "name": "CIS Cusset",
+    "city": "Cusset",
+    "dept": "03",
+    "dept_name": "Allier",
+    "lat": 46.69596,
+    "lon": 3.28072,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_03_0017",
+    "name": "CIS Yzeure",
+    "city": "Yzeure",
+    "dept": "03",
+    "dept_name": "Allier",
+    "lat": 46.63197,
+    "lon": 3.39333,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_03_0018",
+    "name": "CIS Saint-Pourçain",
+    "city": "Saint-Pourçain",
+    "dept": "03",
+    "dept_name": "Allier",
+    "lat": 46.68025,
+    "lon": 3.09967,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_04_0019",
+    "name": "CSP Digne-les-Bains",
+    "city": "Digne-les-Bains",
+    "dept": "04",
+    "dept_name": "Alpes-de-Haute-Provence",
+    "lat": 44.092,
+    "lon": 6.236,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_04_0020",
+    "name": "CIS Manosque",
+    "city": "Manosque",
+    "dept": "04",
+    "dept_name": "Alpes-de-Haute-Provence",
+    "lat": 44.17093,
+    "lon": 5.94308,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_04_0021",
+    "name": "CIS Sisteron",
+    "city": "Sisteron",
+    "dept": "04",
+    "dept_name": "Alpes-de-Haute-Provence",
+    "lat": 43.81763,
+    "lon": 6.14751,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_04_0022",
+    "name": "CIS Forcalquier",
+    "city": "Forcalquier",
+    "dept": "04",
+    "dept_name": "Alpes-de-Haute-Provence",
+    "lat": 43.95966,
+    "lon": 6.41225,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_04_0023",
+    "name": "CIS Barcelonnette",
+    "city": "Barcelonnette",
+    "dept": "04",
+    "dept_name": "Alpes-de-Haute-Provence",
+    "lat": 44.18706,
+    "lon": 5.99309,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_04_0024",
+    "name": "CIS Castellane",
+    "city": "Castellane",
+    "dept": "04",
+    "dept_name": "Alpes-de-Haute-Provence",
+    "lat": 44.21406,
+    "lon": 6.03499,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_05_0025",
+    "name": "CSP Gap",
+    "city": "Gap",
+    "dept": "05",
+    "dept_name": "Hautes-Alpes",
+    "lat": 44.559,
+    "lon": 6.079,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_05_0026",
+    "name": "CIS Briançon",
+    "city": "Briançon",
+    "dept": "05",
+    "dept_name": "Hautes-Alpes",
+    "lat": 44.54078,
+    "lon": 5.99186,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_05_0027",
+    "name": "CIS Embrun",
+    "city": "Embrun",
+    "dept": "05",
+    "dept_name": "Hautes-Alpes",
+    "lat": 44.57584,
+    "lon": 6.24814,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_05_0028",
+    "name": "CIS Veynes",
+    "city": "Veynes",
+    "dept": "05",
+    "dept_name": "Hautes-Alpes",
+    "lat": 44.6541,
+    "lon": 6.15215,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_05_0029",
+    "name": "CIS Laragne-Montéglin",
+    "city": "Laragne-Montéglin",
+    "dept": "05",
+    "dept_name": "Hautes-Alpes",
+    "lat": 44.65484,
+    "lon": 6.17803,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_05_0030",
+    "name": "CIS Guillestre",
+    "city": "Guillestre",
+    "dept": "05",
+    "dept_name": "Hautes-Alpes",
+    "lat": 44.46731,
+    "lon": 5.93176,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_06_0031",
+    "name": "CSP Nice",
+    "city": "Nice",
+    "dept": "06",
+    "dept_name": "Alpes-Maritimes",
+    "lat": 43.703,
+    "lon": 7.266,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_06_0032",
+    "name": "CIS Cannes Pastour",
+    "city": "Cannes",
+    "dept": "06",
+    "dept_name": "Alpes-Maritimes",
+    "lat": 43.63241,
+    "lon": 7.36975,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_06_0033",
+    "name": "CIS Antibes",
+    "city": "Antibes",
+    "dept": "06",
+    "dept_name": "Alpes-Maritimes",
+    "lat": 43.67392,
+    "lon": 7.64163,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_06_0034",
+    "name": "CIS Grasse",
+    "city": "Grasse",
+    "dept": "06",
+    "dept_name": "Alpes-Maritimes",
+    "lat": 43.58555,
+    "lon": 7.0481,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_06_0035",
+    "name": "CIS Menton",
+    "city": "Menton",
+    "dept": "06",
+    "dept_name": "Alpes-Maritimes",
+    "lat": 43.80977,
+    "lon": 7.53927,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_06_0036",
+    "name": "CIS Cagnes-sur-Mer",
+    "city": "Cagnes-sur-Mer",
+    "dept": "06",
+    "dept_name": "Alpes-Maritimes",
+    "lat": 43.7769,
+    "lon": 7.43495,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_06_0037",
+    "name": "CIS Le Cannet",
+    "city": "Le",
+    "dept": "06",
+    "dept_name": "Alpes-Maritimes",
+    "lat": 43.90627,
+    "lon": 7.24746,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_07_0038",
+    "name": "CSP Privas",
+    "city": "Privas",
+    "dept": "07",
+    "dept_name": "Ardèche",
+    "lat": 44.735,
+    "lon": 4.598,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_07_0039",
+    "name": "CIS Annonay",
+    "city": "Annonay",
+    "dept": "07",
+    "dept_name": "Ardèche",
+    "lat": 44.53442,
+    "lon": 4.49242,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_07_0040",
+    "name": "CIS Aubenas",
+    "city": "Aubenas",
+    "dept": "07",
+    "dept_name": "Ardèche",
+    "lat": 44.86474,
+    "lon": 4.32129,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_07_0041",
+    "name": "CIS Guilherand-Granges",
+    "city": "Guilherand-Granges",
+    "dept": "07",
+    "dept_name": "Ardèche",
+    "lat": 44.74307,
+    "lon": 4.68382,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_07_0042",
+    "name": "CIS Tournon-sur-Rhône",
+    "city": "Tournon-sur-Rhône",
+    "dept": "07",
+    "dept_name": "Ardèche",
+    "lat": 44.68838,
+    "lon": 4.74848,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_07_0043",
+    "name": "CIS Le Teil",
+    "city": "Le",
+    "dept": "07",
+    "dept_name": "Ardèche",
+    "lat": 44.80164,
+    "lon": 4.97296,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_08_0044",
+    "name": "CSP Charleville-Mézières",
+    "city": "Charleville-Mézières",
+    "dept": "08",
+    "dept_name": "Ardennes",
+    "lat": 49.773,
+    "lon": 4.72,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_08_0045",
+    "name": "CIS Sedan",
+    "city": "Sedan",
+    "dept": "08",
+    "dept_name": "Ardennes",
+    "lat": 49.864,
+    "lon": 4.58149,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_08_0046",
+    "name": "CIS Rethel",
+    "city": "Rethel",
+    "dept": "08",
+    "dept_name": "Ardennes",
+    "lat": 49.69097,
+    "lon": 4.53198,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_08_0047",
+    "name": "CIS Givet",
+    "city": "Givet",
+    "dept": "08",
+    "dept_name": "Ardennes",
+    "lat": 49.91163,
+    "lon": 4.59223,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_08_0048",
+    "name": "CIS Revin",
+    "city": "Revin",
+    "dept": "08",
+    "dept_name": "Ardennes",
+    "lat": 49.76257,
+    "lon": 4.89218,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_08_0049",
+    "name": "CIS Vouziers",
+    "city": "Vouziers",
+    "dept": "08",
+    "dept_name": "Ardennes",
+    "lat": 49.66602,
+    "lon": 4.65276,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_09_0050",
+    "name": "CSP Foix",
+    "city": "Foix",
+    "dept": "09",
+    "dept_name": "Ariège",
+    "lat": 42.964,
+    "lon": 1.606,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_09_0051",
+    "name": "CIS Pamiers",
+    "city": "Pamiers",
+    "dept": "09",
+    "dept_name": "Ariège",
+    "lat": 42.73639,
+    "lon": 1.42315,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_09_0052",
+    "name": "CIS Saint-Girons",
+    "city": "Saint-Girons",
+    "dept": "09",
+    "dept_name": "Ariège",
+    "lat": 42.87905,
+    "lon": 1.69101,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_09_0053",
+    "name": "CIS Lavelanet",
+    "city": "Lavelanet",
+    "dept": "09",
+    "dept_name": "Ariège",
+    "lat": 43.13716,
+    "lon": 1.60234,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_09_0054",
+    "name": "CIS Tarascon-sur-Ariège",
+    "city": "Tarascon-sur-Ariège",
+    "dept": "09",
+    "dept_name": "Ariège",
+    "lat": 43.01869,
+    "lon": 1.65403,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_09_0055",
+    "name": "CIS Saverdun",
+    "city": "Saverdun",
+    "dept": "09",
+    "dept_name": "Ariège",
+    "lat": 43.11898,
+    "lon": 1.78042,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_10_0056",
+    "name": "CSP Troyes",
+    "city": "Troyes",
+    "dept": "10",
+    "dept_name": "Aube",
+    "lat": 48.297,
+    "lon": 4.074,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_10_0057",
+    "name": "CIS Romilly-sur-Seine",
+    "city": "Romilly-sur-Seine",
+    "dept": "10",
+    "dept_name": "Aube",
+    "lat": 48.33692,
+    "lon": 3.85238,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_10_0058",
+    "name": "CIS La Chapelle-Saint-Luc",
+    "city": "La",
+    "dept": "10",
+    "dept_name": "Aube",
+    "lat": 48.429,
+    "lon": 4.15769,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_10_0059",
+    "name": "CIS Saint-André-les-Vergers",
+    "city": "Saint-André-les-Vergers",
+    "dept": "10",
+    "dept_name": "Aube",
+    "lat": 48.47472,
+    "lon": 4.06749,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_10_0060",
+    "name": "CIS Bar-sur-Aube",
+    "city": "Bar-sur-Aube",
+    "dept": "10",
+    "dept_name": "Aube",
+    "lat": 48.54815,
+    "lon": 4.00463,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_10_0061",
+    "name": "CIS Nogent-sur-Seine",
+    "city": "Nogent-sur-Seine",
+    "dept": "10",
+    "dept_name": "Aube",
+    "lat": 48.51901,
+    "lon": 4.09812,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_11_0062",
+    "name": "CSP Carcassonne",
+    "city": "Carcassonne",
+    "dept": "11",
+    "dept_name": "Aude",
+    "lat": 43.213,
+    "lon": 2.353,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_11_0063",
+    "name": "CIS Narbonne",
+    "city": "Narbonne",
+    "dept": "11",
+    "dept_name": "Aude",
+    "lat": 43.13828,
+    "lon": 2.1289,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_11_0064",
+    "name": "CIS Castelnaudary",
+    "city": "Castelnaudary",
+    "dept": "11",
+    "dept_name": "Aude",
+    "lat": 43.19148,
+    "lon": 2.63125,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_11_0065",
+    "name": "CIS Lézignan-Corbières",
+    "city": "Lézignan-Corbières",
+    "dept": "11",
+    "dept_name": "Aude",
+    "lat": 43.33199,
+    "lon": 2.49077,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_11_0066",
+    "name": "CIS Limoux",
+    "city": "Limoux",
+    "dept": "11",
+    "dept_name": "Aude",
+    "lat": 42.94751,
+    "lon": 2.46201,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_11_0067",
+    "name": "CIS Gruissan",
+    "city": "Gruissan",
+    "dept": "11",
+    "dept_name": "Aude",
+    "lat": 43.29518,
+    "lon": 2.24144,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_12_0068",
+    "name": "CSP Rodez",
+    "city": "Rodez",
+    "dept": "12",
+    "dept_name": "Aveyron",
+    "lat": 44.351,
+    "lon": 2.575,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_12_0069",
+    "name": "CIS Millau",
+    "city": "Millau",
+    "dept": "12",
+    "dept_name": "Aveyron",
+    "lat": 44.25522,
+    "lon": 2.57451,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_12_0070",
+    "name": "CIS Villefranche-de-Rouergue",
+    "city": "Villefranche-de-Rouergue",
+    "dept": "12",
+    "dept_name": "Aveyron",
+    "lat": 44.57078,
+    "lon": 2.38699,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_12_0071",
+    "name": "CIS Onet-le-Château",
+    "city": "Onet-le-Château",
+    "dept": "12",
+    "dept_name": "Aveyron",
+    "lat": 44.29002,
+    "lon": 2.84646,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_12_0072",
+    "name": "CIS Saint-Affrique",
+    "city": "Saint-Affrique",
+    "dept": "12",
+    "dept_name": "Aveyron",
+    "lat": 44.28148,
+    "lon": 2.49563,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_12_0073",
+    "name": "CIS Decazeville",
+    "city": "Decazeville",
+    "dept": "12",
+    "dept_name": "Aveyron",
+    "lat": 44.36515,
+    "lon": 2.32382,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0074",
+    "name": "CSP Marseille",
+    "city": "Marseille",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.296,
+    "lon": 5.381,
+    "type": "Bataillon de Marins-Pompiers (BMPM)"
+  },
+  {
+    "id": "sdis_13_0075",
+    "name": "Caserne Louvain BMPM",
+    "city": "Caserne",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.32785,
+    "lon": 5.1403,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0076",
+    "name": "Caserne Canebière BMPM",
+    "city": "Caserne",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.42582,
+    "lon": 5.38164,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0077",
+    "name": "CIS Aix-en-Provence",
+    "city": "Aix-en-Provence",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.56531,
+    "lon": 5.42651,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0078",
+    "name": "CIS Sainte-Victoire / Le Tholonet",
+    "city": "Sainte-Victoire",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.47581,
+    "lon": 5.14524,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0079",
+    "name": "CIS Gardanne",
+    "city": "Gardanne",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.27212,
+    "lon": 5.4678,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0080",
+    "name": "CIS Trets",
+    "city": "Trets",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.49447,
+    "lon": 5.11843,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0081",
+    "name": "CIS Aubagne",
+    "city": "Aubagne",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.43998,
+    "lon": 5.49909,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0082",
+    "name": "CIS Martigues",
+    "city": "Martigues",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.50634,
+    "lon": 5.51525,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0083",
+    "name": "CIS Salon-de-Provence",
+    "city": "Salon-de-Provence",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.30435,
+    "lon": 5.26613,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0084",
+    "name": "CIS Arles",
+    "city": "Arles",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.11559,
+    "lon": 5.41981,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0085",
+    "name": "CIS Istres",
+    "city": "Istres",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.27162,
+    "lon": 5.73401,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_13_0086",
+    "name": "CIS Vitrolles",
+    "city": "Vitrolles",
+    "dept": "13",
+    "dept_name": "Bouches-du-Rhône",
+    "lat": 43.20431,
+    "lon": 5.44706,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_14_0087",
+    "name": "CSP Caen",
+    "city": "Caen",
+    "dept": "14",
+    "dept_name": "Calvados",
+    "lat": 49.182,
+    "lon": -0.37,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_14_0088",
+    "name": "CIS Hérouville-Saint-Clair",
+    "city": "Hérouville-Saint-Clair",
+    "dept": "14",
+    "dept_name": "Calvados",
+    "lat": 48.96407,
+    "lon": -0.45403,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_14_0089",
+    "name": "CIS Lisieux",
+    "city": "Lisieux",
+    "dept": "14",
+    "dept_name": "Calvados",
+    "lat": 49.22034,
+    "lon": -0.18492,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_14_0090",
+    "name": "CIS Vire Normandie",
+    "city": "Vire",
+    "dept": "14",
+    "dept_name": "Calvados",
+    "lat": 49.38792,
+    "lon": -0.3796,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_14_0091",
+    "name": "CIS Bayeux",
+    "city": "Bayeux",
+    "dept": "14",
+    "dept_name": "Calvados",
+    "lat": 49.02001,
+    "lon": -0.26844,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_14_0092",
+    "name": "CIS Deauville",
+    "city": "Deauville",
+    "dept": "14",
+    "dept_name": "Calvados",
+    "lat": 49.25921,
+    "lon": -0.25766,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_15_0093",
+    "name": "CSP Aurillac",
+    "city": "Aurillac",
+    "dept": "15",
+    "dept_name": "Cantal",
+    "lat": 44.926,
+    "lon": 2.443,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_15_0094",
+    "name": "CIS Saint-Flour",
+    "city": "Saint-Flour",
+    "dept": "15",
+    "dept_name": "Cantal",
+    "lat": 44.82528,
+    "lon": 2.67323,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_15_0095",
+    "name": "CIS Arpajon-sur-Cère",
+    "city": "Arpajon-sur-Cère",
+    "dept": "15",
+    "dept_name": "Cantal",
+    "lat": 44.93915,
+    "lon": 2.59085,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_15_0096",
+    "name": "CIS Mauriac",
+    "city": "Mauriac",
+    "dept": "15",
+    "dept_name": "Cantal",
+    "lat": 45.1079,
+    "lon": 2.56586,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_15_0097",
+    "name": "CIS Ytrac",
+    "city": "Ytrac",
+    "dept": "15",
+    "dept_name": "Cantal",
+    "lat": 44.96107,
+    "lon": 2.81513,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_15_0098",
+    "name": "CIS Riom-ès-Montagnes",
+    "city": "Riom-ès-Montagnes",
+    "dept": "15",
+    "dept_name": "Cantal",
+    "lat": 44.97085,
+    "lon": 2.36606,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_16_0099",
+    "name": "CSP Angoulême",
+    "city": "Angoulême",
+    "dept": "16",
+    "dept_name": "Charente",
+    "lat": 45.648,
+    "lon": 0.156,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_16_0100",
+    "name": "CIS Cognac",
+    "city": "Cognac",
+    "dept": "16",
+    "dept_name": "Charente",
+    "lat": 45.66385,
+    "lon": 0.45624,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_16_0101",
+    "name": "CIS Soyaux",
+    "city": "Soyaux",
+    "dept": "16",
+    "dept_name": "Charente",
+    "lat": 45.66693,
+    "lon": 0.27445,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_16_0102",
+    "name": "CIS Ruelle-sur-Touvre",
+    "city": "Ruelle-sur-Touvre",
+    "dept": "16",
+    "dept_name": "Charente",
+    "lat": 45.82039,
+    "lon": 0.05023,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_16_0103",
+    "name": "CIS La Couronne",
+    "city": "La",
+    "dept": "16",
+    "dept_name": "Charente",
+    "lat": 45.41395,
+    "lon": 0.21406,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_16_0104",
+    "name": "CIS Barbezieux",
+    "city": "Barbezieux",
+    "dept": "16",
+    "dept_name": "Charente",
+    "lat": 45.68283,
+    "lon": 0.02415,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_17_0105",
+    "name": "CSP La Rochelle",
+    "city": "La Rochelle",
+    "dept": "17",
+    "dept_name": "Charente-Maritime",
+    "lat": 46.16,
+    "lon": -1.151,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_17_0106",
+    "name": "CIS Saintes",
+    "city": "Saintes",
+    "dept": "17",
+    "dept_name": "Charente-Maritime",
+    "lat": 46.28699,
+    "lon": -1.02312,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_17_0107",
+    "name": "CIS Rochefort",
+    "city": "Rochefort",
+    "dept": "17",
+    "dept_name": "Charente-Maritime",
+    "lat": 46.01522,
+    "lon": -1.04213,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_17_0108",
+    "name": "CIS Royan",
+    "city": "Royan",
+    "dept": "17",
+    "dept_name": "Charente-Maritime",
+    "lat": 46.13227,
+    "lon": -1.45374,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_17_0109",
+    "name": "CIS Aytré",
+    "city": "Aytré",
+    "dept": "17",
+    "dept_name": "Charente-Maritime",
+    "lat": 46.23663,
+    "lon": -1.16204,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_17_0110",
+    "name": "CIS Saint-Jean-d'Angély",
+    "city": "Saint-Jean-d'Angély",
+    "dept": "17",
+    "dept_name": "Charente-Maritime",
+    "lat": 46.05083,
+    "lon": -1.04041,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_18_0111",
+    "name": "CSP Bourges",
+    "city": "Bourges",
+    "dept": "18",
+    "dept_name": "Cher",
+    "lat": 47.081,
+    "lon": 2.398,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_18_0112",
+    "name": "CIS Vierzon",
+    "city": "Vierzon",
+    "dept": "18",
+    "dept_name": "Cher",
+    "lat": 47.1534,
+    "lon": 2.2722,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_18_0113",
+    "name": "CIS Saint-Amand-Montrond",
+    "city": "Saint-Amand-Montrond",
+    "dept": "18",
+    "dept_name": "Cher",
+    "lat": 47.13931,
+    "lon": 2.61512,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_18_0114",
+    "name": "CIS Saint-Doulchard",
+    "city": "Saint-Doulchard",
+    "dept": "18",
+    "dept_name": "Cher",
+    "lat": 46.97592,
+    "lon": 2.48047,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_18_0115",
+    "name": "CIS Mehun-sur-Yèvre",
+    "city": "Mehun-sur-Yèvre",
+    "dept": "18",
+    "dept_name": "Cher",
+    "lat": 47.08133,
+    "lon": 2.79446,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_18_0116",
+    "name": "CIS Saint-Florent-sur-Cher",
+    "city": "Saint-Florent-sur-Cher",
+    "dept": "18",
+    "dept_name": "Cher",
+    "lat": 46.84165,
+    "lon": 2.52923,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_19_0117",
+    "name": "CSP Tulle",
+    "city": "Tulle",
+    "dept": "19",
+    "dept_name": "Corrèze",
+    "lat": 45.267,
+    "lon": 1.77,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_19_0118",
+    "name": "CIS Brive-la-Gaillarde",
+    "city": "Brive-la-Gaillarde",
+    "dept": "19",
+    "dept_name": "Corrèze",
+    "lat": 45.20444,
+    "lon": 1.74092,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_19_0119",
+    "name": "CIS Ussel",
+    "city": "Ussel",
+    "dept": "19",
+    "dept_name": "Corrèze",
+    "lat": 45.51657,
+    "lon": 1.7684,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_19_0120",
+    "name": "CIS Malemort",
+    "city": "Malemort",
+    "dept": "19",
+    "dept_name": "Corrèze",
+    "lat": 45.53258,
+    "lon": 1.69555,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_19_0121",
+    "name": "CIS Saint-Pantaléon-de-Larche",
+    "city": "Saint-Pantaléon-de-Larche",
+    "dept": "19",
+    "dept_name": "Corrèze",
+    "lat": 45.32098,
+    "lon": 1.66259,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_19_0122",
+    "name": "CIS Égletons",
+    "city": "Égletons",
+    "dept": "19",
+    "dept_name": "Corrèze",
+    "lat": 45.16343,
+    "lon": 1.78331,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2A_0123",
+    "name": "CSP Ajaccio",
+    "city": "Ajaccio",
+    "dept": "2A",
+    "dept_name": "Corse-du-Sud",
+    "lat": 41.927,
+    "lon": 8.737,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_2A_0124",
+    "name": "CIS Porto-Vecchio",
+    "city": "Porto-Vecchio",
+    "dept": "2A",
+    "dept_name": "Corse-du-Sud",
+    "lat": 41.87197,
+    "lon": 8.79001,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2A_0125",
+    "name": "CIS Propriano",
+    "city": "Propriano",
+    "dept": "2A",
+    "dept_name": "Corse-du-Sud",
+    "lat": 41.72088,
+    "lon": 9.00055,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2A_0126",
+    "name": "CIS Sartène",
+    "city": "Sartène",
+    "dept": "2A",
+    "dept_name": "Corse-du-Sud",
+    "lat": 41.90436,
+    "lon": 9.05465,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2A_0127",
+    "name": "CIS Bonifacio",
+    "city": "Bonifacio",
+    "dept": "2A",
+    "dept_name": "Corse-du-Sud",
+    "lat": 41.78013,
+    "lon": 8.79434,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2A_0128",
+    "name": "CIS Piana",
+    "city": "Piana",
+    "dept": "2A",
+    "dept_name": "Corse-du-Sud",
+    "lat": 42.2036,
+    "lon": 8.63483,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2B_0129",
+    "name": "CSP Bastia",
+    "city": "Bastia",
+    "dept": "2B",
+    "dept_name": "Haute-Corse",
+    "lat": 42.697,
+    "lon": 9.451,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_2B_0130",
+    "name": "CIS Corte",
+    "city": "Corte",
+    "dept": "2B",
+    "dept_name": "Haute-Corse",
+    "lat": 42.48844,
+    "lon": 9.34729,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2B_0131",
+    "name": "CIS Calvi",
+    "city": "Calvi",
+    "dept": "2B",
+    "dept_name": "Haute-Corse",
+    "lat": 42.76649,
+    "lon": 9.58975,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2B_0132",
+    "name": "CIS Lucciana",
+    "city": "Lucciana",
+    "dept": "2B",
+    "dept_name": "Haute-Corse",
+    "lat": 42.88283,
+    "lon": 9.40064,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2B_0133",
+    "name": "CIS Borgo",
+    "city": "Borgo",
+    "dept": "2B",
+    "dept_name": "Haute-Corse",
+    "lat": 42.47603,
+    "lon": 9.36937,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2B_0134",
+    "name": "CIS Ghisonaccia",
+    "city": "Ghisonaccia",
+    "dept": "2B",
+    "dept_name": "Haute-Corse",
+    "lat": 42.87548,
+    "lon": 9.54218,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_2B_0135",
+    "name": "CIS Saint-Florent",
+    "city": "Saint-Florent",
+    "dept": "2B",
+    "dept_name": "Haute-Corse",
+    "lat": 42.44357,
+    "lon": 9.44482,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_21_0136",
+    "name": "CSP Dijon",
+    "city": "Dijon",
+    "dept": "21",
+    "dept_name": "Côte-d'Or",
+    "lat": 47.322,
+    "lon": 5.041,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_21_0137",
+    "name": "CIS Beaune",
+    "city": "Beaune",
+    "dept": "21",
+    "dept_name": "Côte-d'Or",
+    "lat": 47.47514,
+    "lon": 5.3846,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_21_0138",
+    "name": "CIS Chenôve",
+    "city": "Chenôve",
+    "dept": "21",
+    "dept_name": "Côte-d'Or",
+    "lat": 47.40737,
+    "lon": 5.11035,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_21_0139",
+    "name": "CIS Talant",
+    "city": "Talant",
+    "dept": "21",
+    "dept_name": "Côte-d'Or",
+    "lat": 47.14673,
+    "lon": 4.8652,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_21_0140",
+    "name": "CIS Chevigny-Saint-Sauveur",
+    "city": "Chevigny-Saint-Sauveur",
+    "dept": "21",
+    "dept_name": "Côte-d'Or",
+    "lat": 47.32962,
+    "lon": 5.16149,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_21_0141",
+    "name": "CIS Montbard",
+    "city": "Montbard",
+    "dept": "21",
+    "dept_name": "Côte-d'Or",
+    "lat": 47.40811,
+    "lon": 4.9363,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_22_0142",
+    "name": "CSP Saint-Brieuc",
+    "city": "Saint-Brieuc",
+    "dept": "22",
+    "dept_name": "Côtes-d'Armor",
+    "lat": 48.514,
+    "lon": -2.765,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_22_0143",
+    "name": "CIS Lannion",
+    "city": "Lannion",
+    "dept": "22",
+    "dept_name": "Côtes-d'Armor",
+    "lat": 48.34917,
+    "lon": -2.933,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_22_0144",
+    "name": "CIS Plérin",
+    "city": "Plérin",
+    "dept": "22",
+    "dept_name": "Côtes-d'Armor",
+    "lat": 48.34748,
+    "lon": -2.62521,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_22_0145",
+    "name": "CIS Lamballe-Armor",
+    "city": "Lamballe-Armor",
+    "dept": "22",
+    "dept_name": "Côtes-d'Armor",
+    "lat": 48.24414,
+    "lon": -2.82372,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_22_0146",
+    "name": "CIS Dinan",
+    "city": "Dinan",
+    "dept": "22",
+    "dept_name": "Côtes-d'Armor",
+    "lat": 48.5768,
+    "lon": -2.44429,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_22_0147",
+    "name": "CIS Guingamp",
+    "city": "Guingamp",
+    "dept": "22",
+    "dept_name": "Côtes-d'Armor",
+    "lat": 48.52441,
+    "lon": -2.54429,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_23_0148",
+    "name": "CSP Guéret",
+    "city": "Guéret",
+    "dept": "23",
+    "dept_name": "Creuse",
+    "lat": 46.173,
+    "lon": 1.872,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_23_0149",
+    "name": "CIS La Souterraine",
+    "city": "La",
+    "dept": "23",
+    "dept_name": "Creuse",
+    "lat": 46.11434,
+    "lon": 1.71396,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_23_0150",
+    "name": "CIS Aubusson",
+    "city": "Aubusson",
+    "dept": "23",
+    "dept_name": "Creuse",
+    "lat": 46.08015,
+    "lon": 2.17568,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_23_0151",
+    "name": "CIS Bourganeuf",
+    "city": "Bourganeuf",
+    "dept": "23",
+    "dept_name": "Creuse",
+    "lat": 46.31774,
+    "lon": 1.97447,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_23_0152",
+    "name": "CIS Sainte-Feyre",
+    "city": "Sainte-Feyre",
+    "dept": "23",
+    "dept_name": "Creuse",
+    "lat": 46.46,
+    "lon": 1.86798,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_23_0153",
+    "name": "CIS Saint-Vaury",
+    "city": "Saint-Vaury",
+    "dept": "23",
+    "dept_name": "Creuse",
+    "lat": 46.26604,
+    "lon": 1.93862,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_24_0154",
+    "name": "CSP Périgueux",
+    "city": "Périgueux",
+    "dept": "24",
+    "dept_name": "Dordogne",
+    "lat": 45.185,
+    "lon": 0.721,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_24_0155",
+    "name": "CIS Bergerac",
+    "city": "Bergerac",
+    "dept": "24",
+    "dept_name": "Dordogne",
+    "lat": 45.15903,
+    "lon": 1.1056,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_24_0156",
+    "name": "CIS Boulazac",
+    "city": "Boulazac",
+    "dept": "24",
+    "dept_name": "Dordogne",
+    "lat": 45.37526,
+    "lon": 0.47025,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_24_0157",
+    "name": "CIS Sarlat-la-Canéda",
+    "city": "Sarlat-la-Canéda",
+    "dept": "24",
+    "dept_name": "Dordogne",
+    "lat": 45.12298,
+    "lon": 0.81527,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_24_0158",
+    "name": "CIS Coulounieix-Chamiers",
+    "city": "Coulounieix-Chamiers",
+    "dept": "24",
+    "dept_name": "Dordogne",
+    "lat": 45.29478,
+    "lon": 0.45284,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_24_0159",
+    "name": "CIS Trélissac",
+    "city": "Trélissac",
+    "dept": "24",
+    "dept_name": "Dordogne",
+    "lat": 44.96738,
+    "lon": 0.46004,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_25_0160",
+    "name": "CSP Besançon",
+    "city": "Besançon",
+    "dept": "25",
+    "dept_name": "Doubs",
+    "lat": 47.237,
+    "lon": 6.024,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_25_0161",
+    "name": "CIS Montbéliard",
+    "city": "Montbéliard",
+    "dept": "25",
+    "dept_name": "Doubs",
+    "lat": 47.20533,
+    "lon": 5.95631,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_25_0162",
+    "name": "CIS Pontarlier",
+    "city": "Pontarlier",
+    "dept": "25",
+    "dept_name": "Doubs",
+    "lat": 47.28776,
+    "lon": 5.85733,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_25_0163",
+    "name": "CIS Audincourt",
+    "city": "Audincourt",
+    "dept": "25",
+    "dept_name": "Doubs",
+    "lat": 47.09533,
+    "lon": 5.67919,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_25_0164",
+    "name": "CIS Valentigney",
+    "city": "Valentigney",
+    "dept": "25",
+    "dept_name": "Doubs",
+    "lat": 47.29083,
+    "lon": 6.11312,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_25_0165",
+    "name": "CIS Morteau",
+    "city": "Morteau",
+    "dept": "25",
+    "dept_name": "Doubs",
+    "lat": 47.38047,
+    "lon": 6.19228,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_26_0166",
+    "name": "CSP Valence",
+    "city": "Valence",
+    "dept": "26",
+    "dept_name": "Drôme",
+    "lat": 44.933,
+    "lon": 4.892,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_26_0167",
+    "name": "CIS Montélimar",
+    "city": "Montélimar",
+    "dept": "26",
+    "dept_name": "Drôme",
+    "lat": 44.90564,
+    "lon": 5.16541,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_26_0168",
+    "name": "CIS Romans-sur-Isère",
+    "city": "Romans-sur-Isère",
+    "dept": "26",
+    "dept_name": "Drôme",
+    "lat": 44.91246,
+    "lon": 4.75142,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_26_0169",
+    "name": "CIS Bourg-lès-Valence",
+    "city": "Bourg-lès-Valence",
+    "dept": "26",
+    "dept_name": "Drôme",
+    "lat": 44.85604,
+    "lon": 4.76988,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_26_0170",
+    "name": "CIS Pierrelatte",
+    "city": "Pierrelatte",
+    "dept": "26",
+    "dept_name": "Drôme",
+    "lat": 44.66791,
+    "lon": 4.91903,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_26_0171",
+    "name": "CIS Nyons",
+    "city": "Nyons",
+    "dept": "26",
+    "dept_name": "Drôme",
+    "lat": 44.97591,
+    "lon": 4.80412,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_27_0172",
+    "name": "CSP Évreux",
+    "city": "Évreux",
+    "dept": "27",
+    "dept_name": "Eure",
+    "lat": 49.024,
+    "lon": 1.151,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_27_0173",
+    "name": "CIS Vernon",
+    "city": "Vernon",
+    "dept": "27",
+    "dept_name": "Eure",
+    "lat": 48.91871,
+    "lon": 1.23463,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_27_0174",
+    "name": "CIS Louviers",
+    "city": "Louviers",
+    "dept": "27",
+    "dept_name": "Eure",
+    "lat": 49.25832,
+    "lon": 1.15896,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_27_0175",
+    "name": "CIS Val-de-Reuil",
+    "city": "Val-de-Reuil",
+    "dept": "27",
+    "dept_name": "Eure",
+    "lat": 48.94893,
+    "lon": 1.01761,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_27_0176",
+    "name": "CIS Gisors",
+    "city": "Gisors",
+    "dept": "27",
+    "dept_name": "Eure",
+    "lat": 49.01392,
+    "lon": 0.87228,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_27_0177",
+    "name": "CIS Bernay",
+    "city": "Bernay",
+    "dept": "27",
+    "dept_name": "Eure",
+    "lat": 48.97346,
+    "lon": 1.18865,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_28_0178",
+    "name": "CSP Chartres",
+    "city": "Chartres",
+    "dept": "28",
+    "dept_name": "Eure-et-Loir",
+    "lat": 48.446,
+    "lon": 1.489,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_28_0179",
+    "name": "CIS Dreux",
+    "city": "Dreux",
+    "dept": "28",
+    "dept_name": "Eure-et-Loir",
+    "lat": 48.678,
+    "lon": 1.66788,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_28_0180",
+    "name": "CIS Lucé",
+    "city": "Lucé",
+    "dept": "28",
+    "dept_name": "Eure-et-Loir",
+    "lat": 48.59553,
+    "lon": 1.33358,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_28_0181",
+    "name": "CIS Châteaudun",
+    "city": "Châteaudun",
+    "dept": "28",
+    "dept_name": "Eure-et-Loir",
+    "lat": 48.54243,
+    "lon": 1.24175,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_28_0182",
+    "name": "CIS Vernouillet",
+    "city": "Vernouillet",
+    "dept": "28",
+    "dept_name": "Eure-et-Loir",
+    "lat": 48.49607,
+    "lon": 1.59031,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_28_0183",
+    "name": "CIS Nogent-le-Rotrou",
+    "city": "Nogent-le-Rotrou",
+    "dept": "28",
+    "dept_name": "Eure-et-Loir",
+    "lat": 48.3514,
+    "lon": 1.86104,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_29_0184",
+    "name": "CSP Quimper",
+    "city": "Quimper",
+    "dept": "29",
+    "dept_name": "Finistère",
+    "lat": 47.996,
+    "lon": -4.102,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_29_0185",
+    "name": "CIS Brest",
+    "city": "Brest",
+    "dept": "29",
+    "dept_name": "Finistère",
+    "lat": 48.06896,
+    "lon": -4.46766,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_29_0186",
+    "name": "CIS Concarneau",
+    "city": "Concarneau",
+    "dept": "29",
+    "dept_name": "Finistère",
+    "lat": 48.07902,
+    "lon": -4.19343,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_29_0187",
+    "name": "CIS Morlaix",
+    "city": "Morlaix",
+    "dept": "29",
+    "dept_name": "Finistère",
+    "lat": 47.99623,
+    "lon": -3.98539,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_29_0188",
+    "name": "CIS Landerneau",
+    "city": "Landerneau",
+    "dept": "29",
+    "dept_name": "Finistère",
+    "lat": 48.04506,
+    "lon": -4.48481,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_29_0189",
+    "name": "CIS Douarnenez",
+    "city": "Douarnenez",
+    "dept": "29",
+    "dept_name": "Finistère",
+    "lat": 47.8303,
+    "lon": -3.93683,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_30_0190",
+    "name": "CSP Nîmes",
+    "city": "Nîmes",
+    "dept": "30",
+    "dept_name": "Gard",
+    "lat": 43.837,
+    "lon": 4.36,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_30_0191",
+    "name": "CIS Alès",
+    "city": "Alès",
+    "dept": "30",
+    "dept_name": "Gard",
+    "lat": 43.99025,
+    "lon": 4.67074,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_30_0192",
+    "name": "CIS Bagnols-sur-Cèze",
+    "city": "Bagnols-sur-Cèze",
+    "dept": "30",
+    "dept_name": "Gard",
+    "lat": 44.0232,
+    "lon": 4.06573,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_30_0193",
+    "name": "CIS Beaucaire",
+    "city": "Beaucaire",
+    "dept": "30",
+    "dept_name": "Gard",
+    "lat": 43.93395,
+    "lon": 4.02527,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_30_0194",
+    "name": "CIS Saint-Gilles",
+    "city": "Saint-Gilles",
+    "dept": "30",
+    "dept_name": "Gard",
+    "lat": 44.06056,
+    "lon": 4.40866,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_30_0195",
+    "name": "CIS Vauvert",
+    "city": "Vauvert",
+    "dept": "30",
+    "dept_name": "Gard",
+    "lat": 43.70283,
+    "lon": 4.68761,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_30_0196",
+    "name": "CIS Uzès",
+    "city": "Uzès",
+    "dept": "30",
+    "dept_name": "Gard",
+    "lat": 43.91956,
+    "lon": 4.02387,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_31_0197",
+    "name": "CSP Toulouse",
+    "city": "Toulouse",
+    "dept": "31",
+    "dept_name": "Haute-Garonne",
+    "lat": 43.604,
+    "lon": 1.444,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_31_0198",
+    "name": "CIS Colomiers",
+    "city": "Colomiers",
+    "dept": "31",
+    "dept_name": "Haute-Garonne",
+    "lat": 43.64736,
+    "lon": 1.29482,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_31_0199",
+    "name": "CIS Tournefeuille",
+    "city": "Tournefeuille",
+    "dept": "31",
+    "dept_name": "Haute-Garonne",
+    "lat": 43.62245,
+    "lon": 1.33753,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_31_0200",
+    "name": "CIS Blagnac",
+    "city": "Blagnac",
+    "dept": "31",
+    "dept_name": "Haute-Garonne",
+    "lat": 43.78097,
+    "lon": 1.19075,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_31_0201",
+    "name": "CIS Muret",
+    "city": "Muret",
+    "dept": "31",
+    "dept_name": "Haute-Garonne",
+    "lat": 43.64623,
+    "lon": 1.7773,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_31_0202",
+    "name": "CIS Saint-Gaudens",
+    "city": "Saint-Gaudens",
+    "dept": "31",
+    "dept_name": "Haute-Garonne",
+    "lat": 43.4825,
+    "lon": 1.48674,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_32_0203",
+    "name": "CSP Auch",
+    "city": "Auch",
+    "dept": "32",
+    "dept_name": "Gers",
+    "lat": 43.646,
+    "lon": 0.586,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_32_0204",
+    "name": "CIS Condom",
+    "city": "Condom",
+    "dept": "32",
+    "dept_name": "Gers",
+    "lat": 43.67614,
+    "lon": 0.44379,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_32_0205",
+    "name": "CIS Fleurance",
+    "city": "Fleurance",
+    "dept": "32",
+    "dept_name": "Gers",
+    "lat": 43.74407,
+    "lon": 0.6063,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_32_0206",
+    "name": "CIS L'Isle-Jourdain",
+    "city": "L'Isle-Jourdain",
+    "dept": "32",
+    "dept_name": "Gers",
+    "lat": 43.52504,
+    "lon": 0.8981,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_32_0207",
+    "name": "CIS Lectoure",
+    "city": "Lectoure",
+    "dept": "32",
+    "dept_name": "Gers",
+    "lat": 43.76271,
+    "lon": 0.55195,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_32_0208",
+    "name": "CIS Mirande",
+    "city": "Mirande",
+    "dept": "32",
+    "dept_name": "Gers",
+    "lat": 43.55305,
+    "lon": 0.42775,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0209",
+    "name": "CSP Bordeaux",
+    "city": "Bordeaux",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.838,
+    "lon": -0.579,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_33_0210",
+    "name": "CIS Bordeaux Mériadeck",
+    "city": "Bordeaux",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 45.01617,
+    "lon": -0.6089,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0211",
+    "name": "CIS La Teste-de-Buch",
+    "city": "La",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.91314,
+    "lon": -0.62154,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0212",
+    "name": "CIS Arcachon",
+    "city": "Arcachon",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.93211,
+    "lon": -0.60397,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0213",
+    "name": "CIS Gujan-Mestras",
+    "city": "Gujan-Mestras",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.95089,
+    "lon": -0.61718,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0214",
+    "name": "CIS Belin-Béliet",
+    "city": "Belin-Béliet",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.95892,
+    "lon": -0.44079,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0215",
+    "name": "CIS Mérignac",
+    "city": "Mérignac",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.82088,
+    "lon": -0.75699,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0216",
+    "name": "CIS Pessac",
+    "city": "Pessac",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.70162,
+    "lon": -0.73054,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0217",
+    "name": "CIS Libourne",
+    "city": "Libourne",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.69617,
+    "lon": -0.4031,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0218",
+    "name": "CIS Talence",
+    "city": "Talence",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.83148,
+    "lon": -0.26917,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0219",
+    "name": "CIS Villanave-d'Ornon",
+    "city": "Villanave-d'Ornon",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 45.1085,
+    "lon": -0.57495,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_33_0220",
+    "name": "CIS Saint-Médard-en-Jalles",
+    "city": "Saint-Médard-en-Jalles",
+    "dept": "33",
+    "dept_name": "Gironde",
+    "lat": 44.62217,
+    "lon": -0.654,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_34_0221",
+    "name": "CSP Montpellier",
+    "city": "Montpellier",
+    "dept": "34",
+    "dept_name": "Hérault",
+    "lat": 43.611,
+    "lon": 3.877,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_34_0222",
+    "name": "CIS Béziers",
+    "city": "Béziers",
+    "dept": "34",
+    "dept_name": "Hérault",
+    "lat": 43.60034,
+    "lon": 3.58613,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_34_0223",
+    "name": "CIS Sète",
+    "city": "Sète",
+    "dept": "34",
+    "dept_name": "Hérault",
+    "lat": 43.56473,
+    "lon": 3.9502,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_34_0224",
+    "name": "CIS Agde",
+    "city": "Agde",
+    "dept": "34",
+    "dept_name": "Hérault",
+    "lat": 43.54366,
+    "lon": 3.72143,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_34_0225",
+    "name": "CIS Lunel",
+    "city": "Lunel",
+    "dept": "34",
+    "dept_name": "Hérault",
+    "lat": 43.51235,
+    "lon": 4.19783,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_34_0226",
+    "name": "CIS Frontignan",
+    "city": "Frontignan",
+    "dept": "34",
+    "dept_name": "Hérault",
+    "lat": 43.58753,
+    "lon": 3.70849,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_34_0227",
+    "name": "CIS Castelnau-le-Lez",
+    "city": "Castelnau-le-Lez",
+    "dept": "34",
+    "dept_name": "Hérault",
+    "lat": 43.55658,
+    "lon": 4.06935,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_35_0228",
+    "name": "CSP Rennes",
+    "city": "Rennes",
+    "dept": "35",
+    "dept_name": "Ille-et-Vilaine",
+    "lat": 48.117,
+    "lon": -1.677,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_35_0229",
+    "name": "CIS Saint-Malo",
+    "city": "Saint-Malo",
+    "dept": "35",
+    "dept_name": "Ille-et-Vilaine",
+    "lat": 48.01629,
+    "lon": -1.57084,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_35_0230",
+    "name": "CIS Fougères",
+    "city": "Fougères",
+    "dept": "35",
+    "dept_name": "Ille-et-Vilaine",
+    "lat": 48.22317,
+    "lon": -1.51334,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_35_0231",
+    "name": "CIS Bruz",
+    "city": "Bruz",
+    "dept": "35",
+    "dept_name": "Ille-et-Vilaine",
+    "lat": 48.3147,
+    "lon": -1.79346,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_35_0232",
+    "name": "CIS Vitré",
+    "city": "Vitré",
+    "dept": "35",
+    "dept_name": "Ille-et-Vilaine",
+    "lat": 48.2792,
+    "lon": -1.84705,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_35_0233",
+    "name": "CIS Cesson-Sévigné",
+    "city": "Cesson-Sévigné",
+    "dept": "35",
+    "dept_name": "Ille-et-Vilaine",
+    "lat": 48.05967,
+    "lon": -1.41799,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_36_0234",
+    "name": "CSP Châteauroux",
+    "city": "Châteauroux",
+    "dept": "36",
+    "dept_name": "Indre",
+    "lat": 46.811,
+    "lon": 1.693,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_36_0235",
+    "name": "CIS Issoudun",
+    "city": "Issoudun",
+    "dept": "36",
+    "dept_name": "Indre",
+    "lat": 46.93211,
+    "lon": 1.69345,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_36_0236",
+    "name": "CIS Déols",
+    "city": "Déols",
+    "dept": "36",
+    "dept_name": "Indre",
+    "lat": 46.63944,
+    "lon": 1.81117,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_36_0237",
+    "name": "CIS Le Blanc",
+    "city": "Le",
+    "dept": "36",
+    "dept_name": "Indre",
+    "lat": 46.71926,
+    "lon": 1.49655,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_36_0238",
+    "name": "CIS Le Poinçonnet",
+    "city": "Le",
+    "dept": "36",
+    "dept_name": "Indre",
+    "lat": 46.71381,
+    "lon": 1.74701,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_36_0239",
+    "name": "CIS Argenton-sur-Creuse",
+    "city": "Argenton-sur-Creuse",
+    "dept": "36",
+    "dept_name": "Indre",
+    "lat": 46.54994,
+    "lon": 1.75788,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_37_0240",
+    "name": "CSP Tours",
+    "city": "Tours",
+    "dept": "37",
+    "dept_name": "Indre-et-Loire",
+    "lat": 47.394,
+    "lon": 0.684,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_37_0241",
+    "name": "CIS Joué-lès-Tours",
+    "city": "Joué-lès-Tours",
+    "dept": "37",
+    "dept_name": "Indre-et-Loire",
+    "lat": 47.42072,
+    "lon": 0.55136,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_37_0242",
+    "name": "CIS Saint-Cyr-sur-Loire",
+    "city": "Saint-Cyr-sur-Loire",
+    "dept": "37",
+    "dept_name": "Indre-et-Loire",
+    "lat": 47.54438,
+    "lon": 0.81499,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_37_0243",
+    "name": "CIS Saint-Pierre-des-Corps",
+    "city": "Saint-Pierre-des-Corps",
+    "dept": "37",
+    "dept_name": "Indre-et-Loire",
+    "lat": 47.30516,
+    "lon": 0.53898,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_37_0244",
+    "name": "CIS Saint-Avertin",
+    "city": "Saint-Avertin",
+    "dept": "37",
+    "dept_name": "Indre-et-Loire",
+    "lat": 47.48974,
+    "lon": 0.37555,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_37_0245",
+    "name": "CIS Amboise",
+    "city": "Amboise",
+    "dept": "37",
+    "dept_name": "Indre-et-Loire",
+    "lat": 47.34432,
+    "lon": 0.54478,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_38_0246",
+    "name": "CSP Grenoble",
+    "city": "Grenoble",
+    "dept": "38",
+    "dept_name": "Isère",
+    "lat": 45.188,
+    "lon": 5.724,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_38_0247",
+    "name": "CIS Saint-Martin-d'Hères",
+    "city": "Saint-Martin-d'Hères",
+    "dept": "38",
+    "dept_name": "Isère",
+    "lat": 45.20676,
+    "lon": 5.80442,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_38_0248",
+    "name": "CIS Échirolles",
+    "city": "Échirolles",
+    "dept": "38",
+    "dept_name": "Isère",
+    "lat": 45.19335,
+    "lon": 5.95819,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_38_0249",
+    "name": "CIS Vienne",
+    "city": "Vienne",
+    "dept": "38",
+    "dept_name": "Isère",
+    "lat": 45.22965,
+    "lon": 5.64237,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_38_0250",
+    "name": "CIS Bourgoin-Jallieu",
+    "city": "Bourgoin-Jallieu",
+    "dept": "38",
+    "dept_name": "Isère",
+    "lat": 45.01508,
+    "lon": 5.87027,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_38_0251",
+    "name": "CIS Fontaine",
+    "city": "Fontaine",
+    "dept": "38",
+    "dept_name": "Isère",
+    "lat": 45.26219,
+    "lon": 6.01318,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_39_0252",
+    "name": "CSP Lons-le-Saunier",
+    "city": "Lons-le-Saunier",
+    "dept": "39",
+    "dept_name": "Jura",
+    "lat": 46.675,
+    "lon": 5.555,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_39_0253",
+    "name": "CIS Dole",
+    "city": "Dole",
+    "dept": "39",
+    "dept_name": "Jura",
+    "lat": 46.564,
+    "lon": 5.56072,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_39_0254",
+    "name": "CIS Saint-Claude",
+    "city": "Saint-Claude",
+    "dept": "39",
+    "dept_name": "Jura",
+    "lat": 46.64423,
+    "lon": 5.48806,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_39_0255",
+    "name": "CIS Champagnole",
+    "city": "Champagnole",
+    "dept": "39",
+    "dept_name": "Jura",
+    "lat": 46.67642,
+    "lon": 5.21377,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_39_0256",
+    "name": "CIS Hauts de Bienne",
+    "city": "Hauts",
+    "dept": "39",
+    "dept_name": "Jura",
+    "lat": 46.7953,
+    "lon": 5.69382,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_39_0257",
+    "name": "CIS Poligny",
+    "city": "Poligny",
+    "dept": "39",
+    "dept_name": "Jura",
+    "lat": 46.79987,
+    "lon": 5.91715,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_40_0258",
+    "name": "CSP Mont-de-Marsan",
+    "city": "Mont-de-Marsan",
+    "dept": "40",
+    "dept_name": "Landes",
+    "lat": 43.891,
+    "lon": -0.498,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_40_0259",
+    "name": "CIS Dax",
+    "city": "Dax",
+    "dept": "40",
+    "dept_name": "Landes",
+    "lat": 43.82568,
+    "lon": -0.50827,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_40_0260",
+    "name": "CIS Biscarrosse",
+    "city": "Biscarrosse",
+    "dept": "40",
+    "dept_name": "Landes",
+    "lat": 43.89227,
+    "lon": -0.1477,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_40_0261",
+    "name": "CIS Mimizan",
+    "city": "Mimizan",
+    "dept": "40",
+    "dept_name": "Landes",
+    "lat": 43.65851,
+    "lon": -0.40748,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_40_0262",
+    "name": "CIS Saint-Paul-lès-Dax",
+    "city": "Saint-Paul-lès-Dax",
+    "dept": "40",
+    "dept_name": "Landes",
+    "lat": 43.74987,
+    "lon": -0.84173,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_40_0263",
+    "name": "CIS Capbreton",
+    "city": "Capbreton",
+    "dept": "40",
+    "dept_name": "Landes",
+    "lat": 43.66297,
+    "lon": -0.71436,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_40_0264",
+    "name": "CIS Soustons",
+    "city": "Soustons",
+    "dept": "40",
+    "dept_name": "Landes",
+    "lat": 44.04415,
+    "lon": -0.67062,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_41_0265",
+    "name": "CSP Blois",
+    "city": "Blois",
+    "dept": "41",
+    "dept_name": "Loir-et-Cher",
+    "lat": 47.586,
+    "lon": 1.335,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_41_0266",
+    "name": "CIS Romorantin-Lanthenay",
+    "city": "Romorantin-Lanthenay",
+    "dept": "41",
+    "dept_name": "Loir-et-Cher",
+    "lat": 47.55299,
+    "lon": 1.08462,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_41_0267",
+    "name": "CIS Vendôme",
+    "city": "Vendôme",
+    "dept": "41",
+    "dept_name": "Loir-et-Cher",
+    "lat": 47.67432,
+    "lon": 1.0988,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_41_0268",
+    "name": "CIS Vineuil",
+    "city": "Vineuil",
+    "dept": "41",
+    "dept_name": "Loir-et-Cher",
+    "lat": 47.76804,
+    "lon": 1.13158,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_41_0269",
+    "name": "CIS Mer",
+    "city": "Mer",
+    "dept": "41",
+    "dept_name": "Loir-et-Cher",
+    "lat": 47.47283,
+    "lon": 1.36193,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_41_0270",
+    "name": "CIS Salbris",
+    "city": "Salbris",
+    "dept": "41",
+    "dept_name": "Loir-et-Cher",
+    "lat": 47.58952,
+    "lon": 1.63617,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_42_0271",
+    "name": "CSP Saint-Étienne",
+    "city": "Saint-Étienne",
+    "dept": "42",
+    "dept_name": "Loire",
+    "lat": 45.439,
+    "lon": 4.387,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_42_0272",
+    "name": "CIS Roanne",
+    "city": "Roanne",
+    "dept": "42",
+    "dept_name": "Loire",
+    "lat": 45.45645,
+    "lon": 4.13749,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_42_0273",
+    "name": "CIS Saint-Chamond",
+    "city": "Saint-Chamond",
+    "dept": "42",
+    "dept_name": "Loire",
+    "lat": 45.35632,
+    "lon": 4.26656,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_42_0274",
+    "name": "CIS Firminy",
+    "city": "Firminy",
+    "dept": "42",
+    "dept_name": "Loire",
+    "lat": 45.54579,
+    "lon": 4.46756,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_42_0275",
+    "name": "CIS Montbrison",
+    "city": "Montbrison",
+    "dept": "42",
+    "dept_name": "Loire",
+    "lat": 45.42148,
+    "lon": 4.56883,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_42_0276",
+    "name": "CIS Rive-de-Gier",
+    "city": "Rive-de-Gier",
+    "dept": "42",
+    "dept_name": "Loire",
+    "lat": 45.35538,
+    "lon": 4.35628,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_43_0277",
+    "name": "CSP Le Puy-en-Velay",
+    "city": "Le Puy-en-Velay",
+    "dept": "43",
+    "dept_name": "Haute-Loire",
+    "lat": 45.043,
+    "lon": 3.885,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_43_0278",
+    "name": "CIS Monistrol-sur-Loire",
+    "city": "Monistrol-sur-Loire",
+    "dept": "43",
+    "dept_name": "Haute-Loire",
+    "lat": 45.06841,
+    "lon": 4.18905,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_43_0279",
+    "name": "CIS Yssingeaux",
+    "city": "Yssingeaux",
+    "dept": "43",
+    "dept_name": "Haute-Loire",
+    "lat": 45.02434,
+    "lon": 3.79097,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_43_0280",
+    "name": "CIS Brioude",
+    "city": "Brioude",
+    "dept": "43",
+    "dept_name": "Haute-Loire",
+    "lat": 44.89172,
+    "lon": 4.02545,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_43_0281",
+    "name": "CIS Aurec-sur-Loire",
+    "city": "Aurec-sur-Loire",
+    "dept": "43",
+    "dept_name": "Haute-Loire",
+    "lat": 44.95463,
+    "lon": 3.95815,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_43_0282",
+    "name": "CIS Sainte-Sigolène",
+    "city": "Sainte-Sigolène",
+    "dept": "43",
+    "dept_name": "Haute-Loire",
+    "lat": 44.81008,
+    "lon": 4.06584,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_44_0283",
+    "name": "CSP Nantes",
+    "city": "Nantes",
+    "dept": "44",
+    "dept_name": "Loire-Atlantique",
+    "lat": 47.218,
+    "lon": -1.553,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_44_0284",
+    "name": "CIS Saint-Nazaire",
+    "city": "Saint-Nazaire",
+    "dept": "44",
+    "dept_name": "Loire-Atlantique",
+    "lat": 47.03084,
+    "lon": -1.71382,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_44_0285",
+    "name": "CIS Saint-Herblain",
+    "city": "Saint-Herblain",
+    "dept": "44",
+    "dept_name": "Loire-Atlantique",
+    "lat": 47.36286,
+    "lon": -1.82186,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_44_0286",
+    "name": "CIS Rezé",
+    "city": "Rezé",
+    "dept": "44",
+    "dept_name": "Loire-Atlantique",
+    "lat": 47.17755,
+    "lon": -1.49734,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_44_0287",
+    "name": "CIS Saint-Sébastien-sur-Loire",
+    "city": "Saint-Sébastien-sur-Loire",
+    "dept": "44",
+    "dept_name": "Loire-Atlantique",
+    "lat": 47.08061,
+    "lon": -1.28096,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_44_0288",
+    "name": "CIS Orvault",
+    "city": "Orvault",
+    "dept": "44",
+    "dept_name": "Loire-Atlantique",
+    "lat": 47.38565,
+    "lon": -1.87771,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_45_0289",
+    "name": "CSP Orléans",
+    "city": "Orléans",
+    "dept": "45",
+    "dept_name": "Loiret",
+    "lat": 47.903,
+    "lon": 1.909,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_45_0290",
+    "name": "CIS Olivet",
+    "city": "Olivet",
+    "dept": "45",
+    "dept_name": "Loiret",
+    "lat": 47.70313,
+    "lon": 2.0753,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_45_0291",
+    "name": "CIS Fleury-les-Aubrais",
+    "city": "Fleury-les-Aubrais",
+    "dept": "45",
+    "dept_name": "Loiret",
+    "lat": 47.71603,
+    "lon": 1.82582,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_45_0292",
+    "name": "CIS Saint-Jean-de-Braye",
+    "city": "Saint-Jean-de-Braye",
+    "dept": "45",
+    "dept_name": "Loiret",
+    "lat": 47.92238,
+    "lon": 2.06342,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_45_0293",
+    "name": "CIS Saint-Jean-de-la-Ruelle",
+    "city": "Saint-Jean-de-la-Ruelle",
+    "dept": "45",
+    "dept_name": "Loiret",
+    "lat": 47.8471,
+    "lon": 1.94457,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_45_0294",
+    "name": "CIS Montargis",
+    "city": "Montargis",
+    "dept": "45",
+    "dept_name": "Loiret",
+    "lat": 47.79334,
+    "lon": 2.18115,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_46_0295",
+    "name": "CSP Cahors",
+    "city": "Cahors",
+    "dept": "46",
+    "dept_name": "Lot",
+    "lat": 44.447,
+    "lon": 1.441,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_46_0296",
+    "name": "CIS Figeac",
+    "city": "Figeac",
+    "dept": "46",
+    "dept_name": "Lot",
+    "lat": 44.37064,
+    "lon": 1.51437,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_46_0297",
+    "name": "CIS Gourdon",
+    "city": "Gourdon",
+    "dept": "46",
+    "dept_name": "Lot",
+    "lat": 44.36491,
+    "lon": 1.4649,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_46_0298",
+    "name": "CIS Souillac",
+    "city": "Souillac",
+    "dept": "46",
+    "dept_name": "Lot",
+    "lat": 44.40364,
+    "lon": 1.38232,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_46_0299",
+    "name": "CIS Saint-Céré",
+    "city": "Saint-Céré",
+    "dept": "46",
+    "dept_name": "Lot",
+    "lat": 44.30072,
+    "lon": 1.60197,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_46_0300",
+    "name": "CIS Gramat",
+    "city": "Gramat",
+    "dept": "46",
+    "dept_name": "Lot",
+    "lat": 44.6484,
+    "lon": 1.48951,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_47_0301",
+    "name": "CSP Agen",
+    "city": "Agen",
+    "dept": "47",
+    "dept_name": "Lot-et-Garonne",
+    "lat": 44.203,
+    "lon": 0.616,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_47_0302",
+    "name": "CIS Villeneuve-sur-Lot",
+    "city": "Villeneuve-sur-Lot",
+    "dept": "47",
+    "dept_name": "Lot-et-Garonne",
+    "lat": 44.3096,
+    "lon": 0.78616,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_47_0303",
+    "name": "CIS Marmande",
+    "city": "Marmande",
+    "dept": "47",
+    "dept_name": "Lot-et-Garonne",
+    "lat": 44.33861,
+    "lon": 0.67784,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_47_0304",
+    "name": "CIS Le Passage",
+    "city": "Le",
+    "dept": "47",
+    "dept_name": "Lot-et-Garonne",
+    "lat": 44.23412,
+    "lon": 0.79272,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_47_0305",
+    "name": "CIS Tonneins",
+    "city": "Tonneins",
+    "dept": "47",
+    "dept_name": "Lot-et-Garonne",
+    "lat": 44.21306,
+    "lon": 0.41746,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_47_0306",
+    "name": "CIS Nérac",
+    "city": "Nérac",
+    "dept": "47",
+    "dept_name": "Lot-et-Garonne",
+    "lat": 44.20614,
+    "lon": 0.26923,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_48_0307",
+    "name": "CSP Mende",
+    "city": "Mende",
+    "dept": "48",
+    "dept_name": "Lozère",
+    "lat": 44.518,
+    "lon": 3.501,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_48_0308",
+    "name": "CIS Marvejols",
+    "city": "Marvejols",
+    "dept": "48",
+    "dept_name": "Lozère",
+    "lat": 44.51696,
+    "lon": 3.60358,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_48_0309",
+    "name": "CIS Saint-Chély-d'Apcher",
+    "city": "Saint-Chély-d'Apcher",
+    "dept": "48",
+    "dept_name": "Lozère",
+    "lat": 44.69684,
+    "lon": 3.5317,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_48_0310",
+    "name": "CIS Langogne",
+    "city": "Langogne",
+    "dept": "48",
+    "dept_name": "Lozère",
+    "lat": 44.65386,
+    "lon": 3.50089,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_48_0311",
+    "name": "CIS La Canourgue",
+    "city": "La",
+    "dept": "48",
+    "dept_name": "Lozère",
+    "lat": 44.37902,
+    "lon": 3.2322,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_48_0312",
+    "name": "CIS Florac",
+    "city": "Florac",
+    "dept": "48",
+    "dept_name": "Lozère",
+    "lat": 44.38462,
+    "lon": 3.23747,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_49_0313",
+    "name": "CSP Angers",
+    "city": "Angers",
+    "dept": "49",
+    "dept_name": "Maine-et-Loire",
+    "lat": 47.478,
+    "lon": -0.563,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_49_0314",
+    "name": "CIS Cholet",
+    "city": "Cholet",
+    "dept": "49",
+    "dept_name": "Maine-et-Loire",
+    "lat": 47.57362,
+    "lon": -0.60935,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_49_0315",
+    "name": "CIS Saumur",
+    "city": "Saumur",
+    "dept": "49",
+    "dept_name": "Maine-et-Loire",
+    "lat": 47.5669,
+    "lon": -0.54606,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_49_0316",
+    "name": "CIS Sèvremoine",
+    "city": "Sèvremoine",
+    "dept": "49",
+    "dept_name": "Maine-et-Loire",
+    "lat": 47.62577,
+    "lon": -0.34098,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_49_0317",
+    "name": "CIS Beaupréau-en-Mauges",
+    "city": "Beaupréau-en-Mauges",
+    "dept": "49",
+    "dept_name": "Maine-et-Loire",
+    "lat": 47.38139,
+    "lon": -0.62376,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_49_0318",
+    "name": "CIS Chemillé-en-Anjou",
+    "city": "Chemillé-en-Anjou",
+    "dept": "49",
+    "dept_name": "Maine-et-Loire",
+    "lat": 47.40513,
+    "lon": -0.89106,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_50_0319",
+    "name": "CSP Saint-Lô",
+    "city": "Saint-Lô",
+    "dept": "50",
+    "dept_name": "Manche",
+    "lat": 49.115,
+    "lon": -1.09,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_50_0320",
+    "name": "CIS Cherbourg-en-Cotentin",
+    "city": "Cherbourg-en-Cotentin",
+    "dept": "50",
+    "dept_name": "Manche",
+    "lat": 49.21182,
+    "lon": -0.82956,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_50_0321",
+    "name": "CIS Granville",
+    "city": "Granville",
+    "dept": "50",
+    "dept_name": "Manche",
+    "lat": 49.11395,
+    "lon": -1.2134,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_50_0322",
+    "name": "CIS La Hague",
+    "city": "La",
+    "dept": "50",
+    "dept_name": "Manche",
+    "lat": 49.23297,
+    "lon": -1.47741,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_50_0323",
+    "name": "CIS Avranches",
+    "city": "Avranches",
+    "dept": "50",
+    "dept_name": "Manche",
+    "lat": 49.16168,
+    "lon": -1.03242,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_50_0324",
+    "name": "CIS Carentan",
+    "city": "Carentan",
+    "dept": "50",
+    "dept_name": "Manche",
+    "lat": 49.03437,
+    "lon": -0.78971,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_51_0325",
+    "name": "CSP Châlons-en-Champagne",
+    "city": "Châlons-en-Champagne",
+    "dept": "51",
+    "dept_name": "Marne",
+    "lat": 48.956,
+    "lon": 4.364,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_51_0326",
+    "name": "CIS Reims",
+    "city": "Reims",
+    "dept": "51",
+    "dept_name": "Marne",
+    "lat": 49.09774,
+    "lon": 4.30593,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_51_0327",
+    "name": "CIS Épernay",
+    "city": "Épernay",
+    "dept": "51",
+    "dept_name": "Marne",
+    "lat": 48.94035,
+    "lon": 4.25734,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_51_0328",
+    "name": "CIS Sedan",
+    "city": "Sedan",
+    "dept": "51",
+    "dept_name": "Marne",
+    "lat": 48.88283,
+    "lon": 4.07935,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_51_0329",
+    "name": "CIS Vitry-le-François",
+    "city": "Vitry-le-François",
+    "dept": "51",
+    "dept_name": "Marne",
+    "lat": 49.14422,
+    "lon": 4.57753,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_51_0330",
+    "name": "CIS Tinqueux",
+    "city": "Tinqueux",
+    "dept": "51",
+    "dept_name": "Marne",
+    "lat": 49.07058,
+    "lon": 4.12475,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_52_0331",
+    "name": "CSP Chaumont",
+    "city": "Chaumont",
+    "dept": "52",
+    "dept_name": "Haute-Marne",
+    "lat": 48.112,
+    "lon": 5.139,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_52_0332",
+    "name": "CIS Saint-Dizier",
+    "city": "Saint-Dizier",
+    "dept": "52",
+    "dept_name": "Haute-Marne",
+    "lat": 48.31784,
+    "lon": 5.43238,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_52_0333",
+    "name": "CIS Langres",
+    "city": "Langres",
+    "dept": "52",
+    "dept_name": "Haute-Marne",
+    "lat": 48.13953,
+    "lon": 4.94073,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_52_0334",
+    "name": "CIS Nogent",
+    "city": "Nogent",
+    "dept": "52",
+    "dept_name": "Haute-Marne",
+    "lat": 47.98533,
+    "lon": 5.23065,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_52_0335",
+    "name": "CIS Joinville",
+    "city": "Joinville",
+    "dept": "52",
+    "dept_name": "Haute-Marne",
+    "lat": 47.97828,
+    "lon": 5.1315,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_52_0336",
+    "name": "CIS Wassy",
+    "city": "Wassy",
+    "dept": "52",
+    "dept_name": "Haute-Marne",
+    "lat": 48.25628,
+    "lon": 4.83991,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_53_0337",
+    "name": "CSP Laval",
+    "city": "Laval",
+    "dept": "53",
+    "dept_name": "Mayenne",
+    "lat": 48.073,
+    "lon": -0.769,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_53_0338",
+    "name": "CIS Mayenne",
+    "city": "Mayenne",
+    "dept": "53",
+    "dept_name": "Mayenne",
+    "lat": 48.29268,
+    "lon": -0.51219,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_53_0339",
+    "name": "CIS Château-Gontier-sur-Mayenne",
+    "city": "Château-Gontier-sur-Mayenne",
+    "dept": "53",
+    "dept_name": "Mayenne",
+    "lat": 47.90977,
+    "lon": -1.04815,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_53_0340",
+    "name": "CIS Saint-Berthevin",
+    "city": "Saint-Berthevin",
+    "dept": "53",
+    "dept_name": "Mayenne",
+    "lat": 48.03169,
+    "lon": -0.99392,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_53_0341",
+    "name": "CIS Évron",
+    "city": "Évron",
+    "dept": "53",
+    "dept_name": "Mayenne",
+    "lat": 48.04456,
+    "lon": -1.18565,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_53_0342",
+    "name": "CIS Bonchamp-lès-Laval",
+    "city": "Bonchamp-lès-Laval",
+    "dept": "53",
+    "dept_name": "Mayenne",
+    "lat": 48.04241,
+    "lon": -0.40813,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_54_0343",
+    "name": "CSP Nancy",
+    "city": "Nancy",
+    "dept": "54",
+    "dept_name": "Meurthe-et-Moselle",
+    "lat": 48.692,
+    "lon": 6.184,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_54_0344",
+    "name": "CIS Vandœuvre-lès-Nancy",
+    "city": "Vandœuvre-lès-Nancy",
+    "dept": "54",
+    "dept_name": "Meurthe-et-Moselle",
+    "lat": 48.52969,
+    "lon": 6.12387,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_54_0345",
+    "name": "CIS Lunéville",
+    "city": "Lunéville",
+    "dept": "54",
+    "dept_name": "Meurthe-et-Moselle",
+    "lat": 48.48518,
+    "lon": 6.31824,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_54_0346",
+    "name": "CIS Toul",
+    "city": "Toul",
+    "dept": "54",
+    "dept_name": "Meurthe-et-Moselle",
+    "lat": 48.6628,
+    "lon": 6.56507,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_54_0347",
+    "name": "CIS Pont-à-Mousson",
+    "city": "Pont-à-Mousson",
+    "dept": "54",
+    "dept_name": "Meurthe-et-Moselle",
+    "lat": 48.72807,
+    "lon": 6.08567,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_54_0348",
+    "name": "CIS Longwy",
+    "city": "Longwy",
+    "dept": "54",
+    "dept_name": "Meurthe-et-Moselle",
+    "lat": 48.77372,
+    "lon": 6.07012,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_55_0349",
+    "name": "CSP Bar-le-Duc",
+    "city": "Bar-le-Duc",
+    "dept": "55",
+    "dept_name": "Meuse",
+    "lat": 48.773,
+    "lon": 5.16,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_55_0350",
+    "name": "CIS Verdun",
+    "city": "Verdun",
+    "dept": "55",
+    "dept_name": "Meuse",
+    "lat": 48.58105,
+    "lon": 5.22566,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_55_0351",
+    "name": "CIS Commercy",
+    "city": "Commercy",
+    "dept": "55",
+    "dept_name": "Meuse",
+    "lat": 48.72902,
+    "lon": 5.22347,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_55_0352",
+    "name": "CIS Saint-Mihiel",
+    "city": "Saint-Mihiel",
+    "dept": "55",
+    "dept_name": "Meuse",
+    "lat": 48.8302,
+    "lon": 5.04203,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_55_0353",
+    "name": "CIS Ligny-en-Barrois",
+    "city": "Ligny-en-Barrois",
+    "dept": "55",
+    "dept_name": "Meuse",
+    "lat": 48.82973,
+    "lon": 5.51483,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_55_0354",
+    "name": "CIS Étain",
+    "city": "Étain",
+    "dept": "55",
+    "dept_name": "Meuse",
+    "lat": 48.63326,
+    "lon": 5.49256,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_56_0355",
+    "name": "CSP Vannes",
+    "city": "Vannes",
+    "dept": "56",
+    "dept_name": "Morbihan",
+    "lat": 47.658,
+    "lon": -2.76,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_56_0356",
+    "name": "CIS Lorient",
+    "city": "Lorient",
+    "dept": "56",
+    "dept_name": "Morbihan",
+    "lat": 47.62219,
+    "lon": -2.92789,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_56_0357",
+    "name": "CIS Lanester",
+    "city": "Lanester",
+    "dept": "56",
+    "dept_name": "Morbihan",
+    "lat": 47.93322,
+    "lon": -2.7339,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_56_0358",
+    "name": "CIS Ploemeur",
+    "city": "Ploemeur",
+    "dept": "56",
+    "dept_name": "Morbihan",
+    "lat": 47.84903,
+    "lon": -2.5908,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_56_0359",
+    "name": "CIS Hennebont",
+    "city": "Hennebont",
+    "dept": "56",
+    "dept_name": "Morbihan",
+    "lat": 47.42724,
+    "lon": -2.73537,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_56_0360",
+    "name": "CIS Pontivy",
+    "city": "Pontivy",
+    "dept": "56",
+    "dept_name": "Morbihan",
+    "lat": 47.58323,
+    "lon": -3.04353,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_57_0361",
+    "name": "CSP Metz",
+    "city": "Metz",
+    "dept": "57",
+    "dept_name": "Moselle",
+    "lat": 49.12,
+    "lon": 6.177,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_57_0362",
+    "name": "CIS Thionville",
+    "city": "Thionville",
+    "dept": "57",
+    "dept_name": "Moselle",
+    "lat": 48.88091,
+    "lon": 6.19809,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_57_0363",
+    "name": "CIS Montigny-lès-Metz",
+    "city": "Montigny-lès-Metz",
+    "dept": "57",
+    "dept_name": "Moselle",
+    "lat": 49.20825,
+    "lon": 6.26624,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_57_0364",
+    "name": "CIS Forbach",
+    "city": "Forbach",
+    "dept": "57",
+    "dept_name": "Moselle",
+    "lat": 49.07507,
+    "lon": 5.99776,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_57_0365",
+    "name": "CIS Sarreguemines",
+    "city": "Sarreguemines",
+    "dept": "57",
+    "dept_name": "Moselle",
+    "lat": 48.97645,
+    "lon": 6.05362,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_57_0366",
+    "name": "CIS Yutz",
+    "city": "Yutz",
+    "dept": "57",
+    "dept_name": "Moselle",
+    "lat": 48.96936,
+    "lon": 6.13171,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_58_0367",
+    "name": "CSP Nevers",
+    "city": "Nevers",
+    "dept": "58",
+    "dept_name": "Nièvre",
+    "lat": 46.993,
+    "lon": 3.159,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_58_0368",
+    "name": "CIS Cosne-Cours-sur-Loire",
+    "city": "Cosne-Cours-sur-Loire",
+    "dept": "58",
+    "dept_name": "Nièvre",
+    "lat": 46.98965,
+    "lon": 2.96646,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_58_0369",
+    "name": "CIS Varennes-Vauzelles",
+    "city": "Varennes-Vauzelles",
+    "dept": "58",
+    "dept_name": "Nièvre",
+    "lat": 46.95874,
+    "lon": 2.99443,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_58_0370",
+    "name": "CIS Decize",
+    "city": "Decize",
+    "dept": "58",
+    "dept_name": "Nièvre",
+    "lat": 46.99227,
+    "lon": 3.27953,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_58_0371",
+    "name": "CIS La Charité-sur-Loire",
+    "city": "La",
+    "dept": "58",
+    "dept_name": "Nièvre",
+    "lat": 47.02193,
+    "lon": 3.27142,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_58_0372",
+    "name": "CIS Clamecy",
+    "city": "Clamecy",
+    "dept": "58",
+    "dept_name": "Nièvre",
+    "lat": 46.76658,
+    "lon": 3.08291,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_59_0373",
+    "name": "CSP Lille",
+    "city": "Lille",
+    "dept": "59",
+    "dept_name": "Nord",
+    "lat": 50.629,
+    "lon": 3.057,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_59_0374",
+    "name": "CIS Roubaix",
+    "city": "Roubaix",
+    "dept": "59",
+    "dept_name": "Nord",
+    "lat": 50.67045,
+    "lon": 3.20841,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_59_0375",
+    "name": "CIS Tourcoing",
+    "city": "Tourcoing",
+    "dept": "59",
+    "dept_name": "Nord",
+    "lat": 50.4066,
+    "lon": 3.09192,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_59_0376",
+    "name": "CIS Dunkerque",
+    "city": "Dunkerque",
+    "dept": "59",
+    "dept_name": "Nord",
+    "lat": 50.80382,
+    "lon": 3.0162,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_59_0377",
+    "name": "CIS Villeneuve-d'Ascq",
+    "city": "Villeneuve-d'Ascq",
+    "dept": "59",
+    "dept_name": "Nord",
+    "lat": 50.61305,
+    "lon": 3.17656,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_59_0378",
+    "name": "CIS Valenciennes",
+    "city": "Valenciennes",
+    "dept": "59",
+    "dept_name": "Nord",
+    "lat": 50.66587,
+    "lon": 3.21569,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_60_0379",
+    "name": "CSP Beauvais",
+    "city": "Beauvais",
+    "dept": "60",
+    "dept_name": "Oise",
+    "lat": 49.432,
+    "lon": 2.087,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_60_0380",
+    "name": "CIS Compiègne",
+    "city": "Compiègne",
+    "dept": "60",
+    "dept_name": "Oise",
+    "lat": 49.45658,
+    "lon": 2.16658,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_60_0381",
+    "name": "CIS Creil",
+    "city": "Creil",
+    "dept": "60",
+    "dept_name": "Oise",
+    "lat": 49.31655,
+    "lon": 2.04833,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_60_0382",
+    "name": "CIS Nogent-sur-Oise",
+    "city": "Nogent-sur-Oise",
+    "dept": "60",
+    "dept_name": "Oise",
+    "lat": 49.61305,
+    "lon": 2.04164,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_60_0383",
+    "name": "CIS Senlis",
+    "city": "Senlis",
+    "dept": "60",
+    "dept_name": "Oise",
+    "lat": 49.4049,
+    "lon": 1.96551,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_60_0384",
+    "name": "CIS Méru",
+    "city": "Méru",
+    "dept": "60",
+    "dept_name": "Oise",
+    "lat": 49.54637,
+    "lon": 1.89606,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_61_0385",
+    "name": "CSP Alençon",
+    "city": "Alençon",
+    "dept": "61",
+    "dept_name": "Orne",
+    "lat": 48.432,
+    "lon": 0.091,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_61_0386",
+    "name": "CIS Flers",
+    "city": "Flers",
+    "dept": "61",
+    "dept_name": "Orne",
+    "lat": 48.56322,
+    "lon": -0.11251,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_61_0387",
+    "name": "CIS Argentan",
+    "city": "Argentan",
+    "dept": "61",
+    "dept_name": "Orne",
+    "lat": 48.27786,
+    "lon": 0.13623,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_61_0388",
+    "name": "CIS L'Aigle",
+    "city": "L'Aigle",
+    "dept": "61",
+    "dept_name": "Orne",
+    "lat": 48.45846,
+    "lon": 0.18214,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_61_0389",
+    "name": "CIS La Ferté-Macé",
+    "city": "La",
+    "dept": "61",
+    "dept_name": "Orne",
+    "lat": 48.58651,
+    "lon": 0.0006,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_61_0390",
+    "name": "CIS Sées",
+    "city": "Sées",
+    "dept": "61",
+    "dept_name": "Orne",
+    "lat": 48.49667,
+    "lon": -0.10918,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_62_0391",
+    "name": "CSP Arras",
+    "city": "Arras",
+    "dept": "62",
+    "dept_name": "Pas-de-Calais",
+    "lat": 50.291,
+    "lon": 2.777,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_62_0392",
+    "name": "CIS Calais",
+    "city": "Calais",
+    "dept": "62",
+    "dept_name": "Pas-de-Calais",
+    "lat": 50.47083,
+    "lon": 2.91838,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_62_0393",
+    "name": "CIS Boulogne-sur-Mer",
+    "city": "Boulogne-sur-Mer",
+    "dept": "62",
+    "dept_name": "Pas-de-Calais",
+    "lat": 50.37489,
+    "lon": 2.82298,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_62_0394",
+    "name": "CIS Lens",
+    "city": "Lens",
+    "dept": "62",
+    "dept_name": "Pas-de-Calais",
+    "lat": 50.17556,
+    "lon": 2.7017,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_62_0395",
+    "name": "CIS Liévin",
+    "city": "Liévin",
+    "dept": "62",
+    "dept_name": "Pas-de-Calais",
+    "lat": 50.37264,
+    "lon": 2.77211,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_62_0396",
+    "name": "CIS Béthune",
+    "city": "Béthune",
+    "dept": "62",
+    "dept_name": "Pas-de-Calais",
+    "lat": 50.30875,
+    "lon": 2.47175,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_63_0397",
+    "name": "CSP Clermont-Ferrand",
+    "city": "Clermont-Ferrand",
+    "dept": "63",
+    "dept_name": "Puy-de-Dôme",
+    "lat": 45.777,
+    "lon": 3.087,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_63_0398",
+    "name": "CIS Cournon-d'Auvergne",
+    "city": "Cournon-d'Auvergne",
+    "dept": "63",
+    "dept_name": "Puy-de-Dôme",
+    "lat": 45.80404,
+    "lon": 2.93888,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_63_0399",
+    "name": "CIS Riom",
+    "city": "Riom",
+    "dept": "63",
+    "dept_name": "Puy-de-Dôme",
+    "lat": 45.61922,
+    "lon": 3.0547,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_63_0400",
+    "name": "CIS Chamalières",
+    "city": "Chamalières",
+    "dept": "63",
+    "dept_name": "Puy-de-Dôme",
+    "lat": 45.53814,
+    "lon": 3.21587,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_63_0401",
+    "name": "CIS Issoire",
+    "city": "Issoire",
+    "dept": "63",
+    "dept_name": "Puy-de-Dôme",
+    "lat": 45.90218,
+    "lon": 3.07574,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_63_0402",
+    "name": "CIS Thiers",
+    "city": "Thiers",
+    "dept": "63",
+    "dept_name": "Puy-de-Dôme",
+    "lat": 45.63455,
+    "lon": 2.89271,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_64_0403",
+    "name": "CSP Pau",
+    "city": "Pau",
+    "dept": "64",
+    "dept_name": "Pyrénées-Atlantiques",
+    "lat": 43.295,
+    "lon": -0.37,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_64_0404",
+    "name": "CIS Bayonne",
+    "city": "Bayonne",
+    "dept": "64",
+    "dept_name": "Pyrénées-Atlantiques",
+    "lat": 43.27785,
+    "lon": -0.74802,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_64_0405",
+    "name": "CIS Anglet",
+    "city": "Anglet",
+    "dept": "64",
+    "dept_name": "Pyrénées-Atlantiques",
+    "lat": 43.32209,
+    "lon": -0.23296,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_64_0406",
+    "name": "CIS Biarritz",
+    "city": "Biarritz",
+    "dept": "64",
+    "dept_name": "Pyrénées-Atlantiques",
+    "lat": 43.24659,
+    "lon": -0.47543,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_64_0407",
+    "name": "CIS Hendaye",
+    "city": "Hendaye",
+    "dept": "64",
+    "dept_name": "Pyrénées-Atlantiques",
+    "lat": 43.32796,
+    "lon": -0.28275,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_64_0408",
+    "name": "CIS Saint-Jean-de-Luz",
+    "city": "Saint-Jean-de-Luz",
+    "dept": "64",
+    "dept_name": "Pyrénées-Atlantiques",
+    "lat": 43.45436,
+    "lon": -0.36632,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_65_0409",
+    "name": "CSP Tarbes",
+    "city": "Tarbes",
+    "dept": "65",
+    "dept_name": "Hautes-Pyrénées",
+    "lat": 43.232,
+    "lon": 0.078,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_65_0410",
+    "name": "CIS Lourdes",
+    "city": "Lourdes",
+    "dept": "65",
+    "dept_name": "Hautes-Pyrénées",
+    "lat": 43.13048,
+    "lon": -0.01518,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_65_0411",
+    "name": "CIS Aureilhan",
+    "city": "Aureilhan",
+    "dept": "65",
+    "dept_name": "Hautes-Pyrénées",
+    "lat": 43.25747,
+    "lon": 0.37706,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_65_0412",
+    "name": "CIS Bagnères-de-Bigorre",
+    "city": "Bagnères-de-Bigorre",
+    "dept": "65",
+    "dept_name": "Hautes-Pyrénées",
+    "lat": 43.18536,
+    "lon": -0.13236,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_65_0413",
+    "name": "CIS Lannemezan",
+    "city": "Lannemezan",
+    "dept": "65",
+    "dept_name": "Hautes-Pyrénées",
+    "lat": 43.12845,
+    "lon": -0.26443,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_65_0414",
+    "name": "CIS Vic-en-Bigorre",
+    "city": "Vic-en-Bigorre",
+    "dept": "65",
+    "dept_name": "Hautes-Pyrénées",
+    "lat": 43.27914,
+    "lon": -0.18907,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_66_0415",
+    "name": "CSP Perpignan",
+    "city": "Perpignan",
+    "dept": "66",
+    "dept_name": "Pyrénées-Orientales",
+    "lat": 42.698,
+    "lon": 2.895,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_66_0416",
+    "name": "CIS Canet-en-Roussillon",
+    "city": "Canet-en-Roussillon",
+    "dept": "66",
+    "dept_name": "Pyrénées-Orientales",
+    "lat": 42.55375,
+    "lon": 2.58058,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_66_0417",
+    "name": "CIS Saint-Estève",
+    "city": "Saint-Estève",
+    "dept": "66",
+    "dept_name": "Pyrénées-Orientales",
+    "lat": 42.53632,
+    "lon": 3.00685,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_66_0418",
+    "name": "CIS Saint-Cyprien",
+    "city": "Saint-Cyprien",
+    "dept": "66",
+    "dept_name": "Pyrénées-Orientales",
+    "lat": 42.53817,
+    "lon": 2.60484,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_66_0419",
+    "name": "CIS Argelès-sur-Mer",
+    "city": "Argelès-sur-Mer",
+    "dept": "66",
+    "dept_name": "Pyrénées-Orientales",
+    "lat": 42.73074,
+    "lon": 2.80975,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_66_0420",
+    "name": "CIS Font-Romeu",
+    "city": "Font-Romeu",
+    "dept": "66",
+    "dept_name": "Pyrénées-Orientales",
+    "lat": 42.76148,
+    "lon": 3.04301,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_67_0421",
+    "name": "CSP Strasbourg",
+    "city": "Strasbourg",
+    "dept": "67",
+    "dept_name": "Bas-Rhin",
+    "lat": 48.573,
+    "lon": 7.752,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_67_0422",
+    "name": "CIS Haguenau",
+    "city": "Haguenau",
+    "dept": "67",
+    "dept_name": "Bas-Rhin",
+    "lat": 48.57177,
+    "lon": 7.46916,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_67_0423",
+    "name": "CIS Schiltigheim",
+    "city": "Schiltigheim",
+    "dept": "67",
+    "dept_name": "Bas-Rhin",
+    "lat": 48.55304,
+    "lon": 7.87388,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_67_0424",
+    "name": "CIS Illkirch-Graffenstaden",
+    "city": "Illkirch-Graffenstaden",
+    "dept": "67",
+    "dept_name": "Bas-Rhin",
+    "lat": 48.49119,
+    "lon": 7.44713,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_67_0425",
+    "name": "CIS Sélestat",
+    "city": "Sélestat",
+    "dept": "67",
+    "dept_name": "Bas-Rhin",
+    "lat": 48.73309,
+    "lon": 7.66088,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_67_0426",
+    "name": "CIS Lingolsheim",
+    "city": "Lingolsheim",
+    "dept": "67",
+    "dept_name": "Bas-Rhin",
+    "lat": 48.50025,
+    "lon": 7.75629,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_68_0427",
+    "name": "CSP Colmar",
+    "city": "Colmar",
+    "dept": "68",
+    "dept_name": "Haut-Rhin",
+    "lat": 48.079,
+    "lon": 7.358,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_68_0428",
+    "name": "CIS Mulhouse",
+    "city": "Mulhouse",
+    "dept": "68",
+    "dept_name": "Haut-Rhin",
+    "lat": 48.22922,
+    "lon": 7.41552,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_68_0429",
+    "name": "CIS Saint-Louis",
+    "city": "Saint-Louis",
+    "dept": "68",
+    "dept_name": "Haut-Rhin",
+    "lat": 48.02959,
+    "lon": 7.50938,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_68_0430",
+    "name": "CIS Illzach",
+    "city": "Illzach",
+    "dept": "68",
+    "dept_name": "Haut-Rhin",
+    "lat": 48.31333,
+    "lon": 7.58471,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_68_0431",
+    "name": "CIS Wittenheim",
+    "city": "Wittenheim",
+    "dept": "68",
+    "dept_name": "Haut-Rhin",
+    "lat": 48.17596,
+    "lon": 7.11596,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_68_0432",
+    "name": "CIS Rixheim",
+    "city": "Rixheim",
+    "dept": "68",
+    "dept_name": "Haut-Rhin",
+    "lat": 48.35318,
+    "lon": 7.2269,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_69_0433",
+    "name": "CSP Lyon",
+    "city": "Lyon",
+    "dept": "69",
+    "dept_name": "Rhône",
+    "lat": 45.764,
+    "lon": 4.835,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_69_0434",
+    "name": "CIS Villeurbanne",
+    "city": "Villeurbanne",
+    "dept": "69",
+    "dept_name": "Rhône",
+    "lat": 45.70909,
+    "lon": 4.68684,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_69_0435",
+    "name": "CIS Vénissieux",
+    "city": "Vénissieux",
+    "dept": "69",
+    "dept_name": "Rhône",
+    "lat": 45.98757,
+    "lon": 4.91778,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_69_0436",
+    "name": "CIS Vaulx-en-Velin",
+    "city": "Vaulx-en-Velin",
+    "dept": "69",
+    "dept_name": "Rhône",
+    "lat": 45.56113,
+    "lon": 4.88953,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_69_0437",
+    "name": "CIS Saint-Priest",
+    "city": "Saint-Priest",
+    "dept": "69",
+    "dept_name": "Rhône",
+    "lat": 45.84734,
+    "lon": 4.76543,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_69_0438",
+    "name": "CIS Caluire-et-Cuire",
+    "city": "Caluire-et-Cuire",
+    "dept": "69",
+    "dept_name": "Rhône",
+    "lat": 45.58992,
+    "lon": 4.68673,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_70_0439",
+    "name": "CSP Vesoul",
+    "city": "Vesoul",
+    "dept": "70",
+    "dept_name": "Haute-Saône",
+    "lat": 47.623,
+    "lon": 6.155,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_70_0440",
+    "name": "CIS Héricourt",
+    "city": "Héricourt",
+    "dept": "70",
+    "dept_name": "Haute-Saône",
+    "lat": 47.54777,
+    "lon": 6.16081,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_70_0441",
+    "name": "CIS Lure",
+    "city": "Lure",
+    "dept": "70",
+    "dept_name": "Haute-Saône",
+    "lat": 47.54681,
+    "lon": 6.31486,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_70_0442",
+    "name": "CIS Luxeuil-les-Bains",
+    "city": "Luxeuil-les-Bains",
+    "dept": "70",
+    "dept_name": "Haute-Saône",
+    "lat": 47.50051,
+    "lon": 5.82377,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_70_0443",
+    "name": "CIS Gray",
+    "city": "Gray",
+    "dept": "70",
+    "dept_name": "Haute-Saône",
+    "lat": 47.51905,
+    "lon": 6.43637,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_70_0444",
+    "name": "CIS Fougerolles",
+    "city": "Fougerolles",
+    "dept": "70",
+    "dept_name": "Haute-Saône",
+    "lat": 47.55757,
+    "lon": 6.55145,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_71_0445",
+    "name": "CSP Mâcon",
+    "city": "Mâcon",
+    "dept": "71",
+    "dept_name": "Saône-et-Loire",
+    "lat": 46.307,
+    "lon": 4.832,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_71_0446",
+    "name": "CIS Chalon-sur-Saône",
+    "city": "Chalon-sur-Saône",
+    "dept": "71",
+    "dept_name": "Saône-et-Loire",
+    "lat": 46.37804,
+    "lon": 4.58837,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_71_0447",
+    "name": "CIS Le Creusot",
+    "city": "Le",
+    "dept": "71",
+    "dept_name": "Saône-et-Loire",
+    "lat": 46.18454,
+    "lon": 4.88371,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_71_0448",
+    "name": "CIS Montceau-les-Mines",
+    "city": "Montceau-les-Mines",
+    "dept": "71",
+    "dept_name": "Saône-et-Loire",
+    "lat": 46.18217,
+    "lon": 5.19636,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_71_0449",
+    "name": "CIS Autun",
+    "city": "Autun",
+    "dept": "71",
+    "dept_name": "Saône-et-Loire",
+    "lat": 46.16329,
+    "lon": 4.97496,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_71_0450",
+    "name": "CIS Paray-le-Monial",
+    "city": "Paray-le-Monial",
+    "dept": "71",
+    "dept_name": "Saône-et-Loire",
+    "lat": 46.51426,
+    "lon": 4.80956,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_72_0451",
+    "name": "CSP Le Mans",
+    "city": "Le Mans",
+    "dept": "72",
+    "dept_name": "Sarthe",
+    "lat": 48.006,
+    "lon": 0.199,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_72_0452",
+    "name": "CIS La Flèche",
+    "city": "La",
+    "dept": "72",
+    "dept_name": "Sarthe",
+    "lat": 47.8607,
+    "lon": 0.13945,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_72_0453",
+    "name": "CIS Sablé-sur-Sarthe",
+    "city": "Sablé-sur-Sarthe",
+    "dept": "72",
+    "dept_name": "Sarthe",
+    "lat": 48.05898,
+    "lon": 0.39046,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_72_0454",
+    "name": "CIS Allonnes",
+    "city": "Allonnes",
+    "dept": "72",
+    "dept_name": "Sarthe",
+    "lat": 48.01411,
+    "lon": -0.10013,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_72_0455",
+    "name": "CIS La Ferté-Bernard",
+    "city": "La",
+    "dept": "72",
+    "dept_name": "Sarthe",
+    "lat": 48.01237,
+    "lon": 0.04743,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_72_0456",
+    "name": "CIS Coulaines",
+    "city": "Coulaines",
+    "dept": "72",
+    "dept_name": "Sarthe",
+    "lat": 47.74785,
+    "lon": 0.07572,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_73_0457",
+    "name": "CSP Chambéry",
+    "city": "Chambéry",
+    "dept": "73",
+    "dept_name": "Savoie",
+    "lat": 45.564,
+    "lon": 5.917,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_73_0458",
+    "name": "CIS Aix-les-Bains",
+    "city": "Aix-les-Bains",
+    "dept": "73",
+    "dept_name": "Savoie",
+    "lat": 45.36289,
+    "lon": 6.03469,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_73_0459",
+    "name": "CIS Albertville",
+    "city": "Albertville",
+    "dept": "73",
+    "dept_name": "Savoie",
+    "lat": 45.76758,
+    "lon": 6.195,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_73_0460",
+    "name": "CIS La Motte-Servolex",
+    "city": "La",
+    "dept": "73",
+    "dept_name": "Savoie",
+    "lat": 45.47877,
+    "lon": 5.81774,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_73_0461",
+    "name": "CIS Saint-Jean-de-Maurienne",
+    "city": "Saint-Jean-de-Maurienne",
+    "dept": "73",
+    "dept_name": "Savoie",
+    "lat": 45.66354,
+    "lon": 6.13608,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_73_0462",
+    "name": "CIS Bourg-Saint-Maurice",
+    "city": "Bourg-Saint-Maurice",
+    "dept": "73",
+    "dept_name": "Savoie",
+    "lat": 45.49226,
+    "lon": 5.88209,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_74_0463",
+    "name": "CSP Annecy",
+    "city": "Annecy",
+    "dept": "74",
+    "dept_name": "Haute-Savoie",
+    "lat": 45.899,
+    "lon": 6.129,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_74_0464",
+    "name": "CIS Annemasse",
+    "city": "Annemasse",
+    "dept": "74",
+    "dept_name": "Haute-Savoie",
+    "lat": 46.16624,
+    "lon": 6.1103,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_74_0465",
+    "name": "CIS Thonon-les-Bains",
+    "city": "Thonon-les-Bains",
+    "dept": "74",
+    "dept_name": "Haute-Savoie",
+    "lat": 45.81991,
+    "lon": 6.15708,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_74_0466",
+    "name": "CIS Cluses",
+    "city": "Cluses",
+    "dept": "74",
+    "dept_name": "Haute-Savoie",
+    "lat": 45.98318,
+    "lon": 5.91582,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_74_0467",
+    "name": "CIS Sallanches",
+    "city": "Sallanches",
+    "dept": "74",
+    "dept_name": "Haute-Savoie",
+    "lat": 45.86296,
+    "lon": 5.88582,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_74_0468",
+    "name": "CIS Chamonix-Mont-Blanc",
+    "city": "Chamonix-Mont-Blanc",
+    "dept": "74",
+    "dept_name": "Haute-Savoie",
+    "lat": 45.86245,
+    "lon": 6.4833,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_75_0469",
+    "name": "CSP Paris",
+    "city": "Paris",
+    "dept": "75",
+    "dept_name": "Paris",
+    "lat": 48.856,
+    "lon": 2.352,
+    "type": "Brigade de Sapeurs-Pompiers (BSPP)"
+  },
+  {
+    "id": "sdis_75_0470",
+    "name": "BSPP Caserne Chaligny (12e)",
+    "city": "BSPP",
+    "dept": "75",
+    "dept_name": "Paris",
+    "lat": 48.96615,
+    "lon": 2.33111,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_75_0471",
+    "name": "BSPP Caserne Champerret (17e)",
+    "city": "BSPP",
+    "dept": "75",
+    "dept_name": "Paris",
+    "lat": 48.71967,
+    "lon": 2.28285,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_75_0472",
+    "name": "BSPP Caserne Port-Royal (13e)",
+    "city": "BSPP",
+    "dept": "75",
+    "dept_name": "Paris",
+    "lat": 49.00847,
+    "lon": 2.22813,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_75_0473",
+    "name": "BSPP Caserne Blanche (9e)",
+    "city": "BSPP",
+    "dept": "75",
+    "dept_name": "Paris",
+    "lat": 49.04196,
+    "lon": 2.08433,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_75_0474",
+    "name": "BSPP Caserne Masséna (13e)",
+    "city": "BSPP",
+    "dept": "75",
+    "dept_name": "Paris",
+    "lat": 48.8168,
+    "lon": 2.71002,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_75_0475",
+    "name": "BSPP Caserne Montmartre (18e)",
+    "city": "BSPP",
+    "dept": "75",
+    "dept_name": "Paris",
+    "lat": 48.62146,
+    "lon": 2.56299,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_76_0476",
+    "name": "CSP Rouen",
+    "city": "Rouen",
+    "dept": "76",
+    "dept_name": "Seine-Maritime",
+    "lat": 49.443,
+    "lon": 1.099,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_76_0477",
+    "name": "CIS Le Havre",
+    "city": "Le",
+    "dept": "76",
+    "dept_name": "Seine-Maritime",
+    "lat": 49.19734,
+    "lon": 1.08062,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_76_0478",
+    "name": "CIS Dieppe",
+    "city": "Dieppe",
+    "dept": "76",
+    "dept_name": "Seine-Maritime",
+    "lat": 49.41763,
+    "lon": 1.28541,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_76_0479",
+    "name": "CIS Sotteville-lès-Rouen",
+    "city": "Sotteville-lès-Rouen",
+    "dept": "76",
+    "dept_name": "Seine-Maritime",
+    "lat": 49.19719,
+    "lon": 0.86916,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_76_0480",
+    "name": "CIS Saint-Étienne-du-Rouvray",
+    "city": "Saint-Étienne-du-Rouvray",
+    "dept": "76",
+    "dept_name": "Seine-Maritime",
+    "lat": 49.35444,
+    "lon": 1.10788,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_76_0481",
+    "name": "CIS Fécamp",
+    "city": "Fécamp",
+    "dept": "76",
+    "dept_name": "Seine-Maritime",
+    "lat": 49.31221,
+    "lon": 1.04926,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_77_0482",
+    "name": "CSP Melun",
+    "city": "Melun",
+    "dept": "77",
+    "dept_name": "Seine-et-Marne",
+    "lat": 48.542,
+    "lon": 2.655,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_77_0483",
+    "name": "CIS Fontainebleau",
+    "city": "Fontainebleau",
+    "dept": "77",
+    "dept_name": "Seine-et-Marne",
+    "lat": 48.37043,
+    "lon": 2.56734,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_77_0484",
+    "name": "CIS Chelles",
+    "city": "Chelles",
+    "dept": "77",
+    "dept_name": "Seine-et-Marne",
+    "lat": 48.41779,
+    "lon": 2.70906,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_77_0485",
+    "name": "CIS Meaux",
+    "city": "Meaux",
+    "dept": "77",
+    "dept_name": "Seine-et-Marne",
+    "lat": 48.62365,
+    "lon": 2.95893,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_77_0486",
+    "name": "CIS Pontault-Combault",
+    "city": "Pontault-Combault",
+    "dept": "77",
+    "dept_name": "Seine-et-Marne",
+    "lat": 48.44424,
+    "lon": 2.58347,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_77_0487",
+    "name": "CIS Savigny-le-Temple",
+    "city": "Savigny-le-Temple",
+    "dept": "77",
+    "dept_name": "Seine-et-Marne",
+    "lat": 48.55226,
+    "lon": 2.55928,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_78_0488",
+    "name": "CSP Versailles",
+    "city": "Versailles",
+    "dept": "78",
+    "dept_name": "Yvelines",
+    "lat": 48.804,
+    "lon": 2.12,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_78_0489",
+    "name": "CIS Sartrouville",
+    "city": "Sartrouville",
+    "dept": "78",
+    "dept_name": "Yvelines",
+    "lat": 48.79672,
+    "lon": 1.78773,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_78_0490",
+    "name": "CIS Mantes-la-Jolie",
+    "city": "Mantes-la-Jolie",
+    "dept": "78",
+    "dept_name": "Yvelines",
+    "lat": 48.85831,
+    "lon": 1.91701,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_78_0491",
+    "name": "CIS Saint-Germain-en-Laye",
+    "city": "Saint-Germain-en-Laye",
+    "dept": "78",
+    "dept_name": "Yvelines",
+    "lat": 48.67704,
+    "lon": 1.8001,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_78_0492",
+    "name": "CIS Poissy",
+    "city": "Poissy",
+    "dept": "78",
+    "dept_name": "Yvelines",
+    "lat": 48.97263,
+    "lon": 2.08899,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_78_0493",
+    "name": "CIS Conflans-Sainte-Honorine",
+    "city": "Conflans-Sainte-Honorine",
+    "dept": "78",
+    "dept_name": "Yvelines",
+    "lat": 48.97087,
+    "lon": 2.18002,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_79_0494",
+    "name": "CSP Niort",
+    "city": "Niort",
+    "dept": "79",
+    "dept_name": "Deux-Sèvres",
+    "lat": 46.323,
+    "lon": -0.463,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_79_0495",
+    "name": "CIS Bressuire",
+    "city": "Bressuire",
+    "dept": "79",
+    "dept_name": "Deux-Sèvres",
+    "lat": 46.10579,
+    "lon": -0.66311,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_79_0496",
+    "name": "CIS Parthenay",
+    "city": "Parthenay",
+    "dept": "79",
+    "dept_name": "Deux-Sèvres",
+    "lat": 46.43344,
+    "lon": -0.62456,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_79_0497",
+    "name": "CIS Thouars",
+    "city": "Thouars",
+    "dept": "79",
+    "dept_name": "Deux-Sèvres",
+    "lat": 46.16425,
+    "lon": -0.50082,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_79_0498",
+    "name": "CIS Mauléon",
+    "city": "Mauléon",
+    "dept": "79",
+    "dept_name": "Deux-Sèvres",
+    "lat": 46.29718,
+    "lon": -0.67681,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_79_0499",
+    "name": "CIS Saint-Maixent-l'École",
+    "city": "Saint-Maixent-l'École",
+    "dept": "79",
+    "dept_name": "Deux-Sèvres",
+    "lat": 46.27226,
+    "lon": -0.5708,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_80_0500",
+    "name": "CSP Amiens",
+    "city": "Amiens",
+    "dept": "80",
+    "dept_name": "Somme",
+    "lat": 49.894,
+    "lon": 2.295,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_80_0501",
+    "name": "CIS Abbeville",
+    "city": "Abbeville",
+    "dept": "80",
+    "dept_name": "Somme",
+    "lat": 49.61842,
+    "lon": 2.37802,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_80_0502",
+    "name": "CIS Albert",
+    "city": "Albert",
+    "dept": "80",
+    "dept_name": "Somme",
+    "lat": 49.77989,
+    "lon": 2.57976,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_80_0503",
+    "name": "CIS Péronne",
+    "city": "Péronne",
+    "dept": "80",
+    "dept_name": "Somme",
+    "lat": 49.74493,
+    "lon": 1.9772,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_80_0504",
+    "name": "CIS Doullens",
+    "city": "Doullens",
+    "dept": "80",
+    "dept_name": "Somme",
+    "lat": 50.04692,
+    "lon": 1.97819,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_80_0505",
+    "name": "CIS Montdidier",
+    "city": "Montdidier",
+    "dept": "80",
+    "dept_name": "Somme",
+    "lat": 49.80064,
+    "lon": 2.43108,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_81_0506",
+    "name": "CSP Albi",
+    "city": "Albi",
+    "dept": "81",
+    "dept_name": "Tarn",
+    "lat": 43.928,
+    "lon": 2.148,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_81_0507",
+    "name": "CIS Castres",
+    "city": "Castres",
+    "dept": "81",
+    "dept_name": "Tarn",
+    "lat": 43.88276,
+    "lon": 1.83256,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_81_0508",
+    "name": "CIS Gaillac",
+    "city": "Gaillac",
+    "dept": "81",
+    "dept_name": "Tarn",
+    "lat": 43.97138,
+    "lon": 2.08575,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_81_0509",
+    "name": "CIS Graulhet",
+    "city": "Graulhet",
+    "dept": "81",
+    "dept_name": "Tarn",
+    "lat": 44.11129,
+    "lon": 2.26469,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_81_0510",
+    "name": "CIS Lavaur",
+    "city": "Lavaur",
+    "dept": "81",
+    "dept_name": "Tarn",
+    "lat": 44.18059,
+    "lon": 1.95785,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_81_0511",
+    "name": "CIS Mazamet",
+    "city": "Mazamet",
+    "dept": "81",
+    "dept_name": "Tarn",
+    "lat": 43.92484,
+    "lon": 1.93212,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_82_0512",
+    "name": "CSP Montauban",
+    "city": "Montauban",
+    "dept": "82",
+    "dept_name": "Tarn-et-Garonne",
+    "lat": 44.017,
+    "lon": 1.354,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_82_0513",
+    "name": "CIS Castelsarrasin",
+    "city": "Castelsarrasin",
+    "dept": "82",
+    "dept_name": "Tarn-et-Garonne",
+    "lat": 44.18178,
+    "lon": 1.51707,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_82_0514",
+    "name": "CIS Moissac",
+    "city": "Moissac",
+    "dept": "82",
+    "dept_name": "Tarn-et-Garonne",
+    "lat": 44.12686,
+    "lon": 1.19652,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_82_0515",
+    "name": "CIS Caussade",
+    "city": "Caussade",
+    "dept": "82",
+    "dept_name": "Tarn-et-Garonne",
+    "lat": 43.92556,
+    "lon": 1.00764,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_82_0516",
+    "name": "CIS Montech",
+    "city": "Montech",
+    "dept": "82",
+    "dept_name": "Tarn-et-Garonne",
+    "lat": 44.24728,
+    "lon": 1.4492,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_82_0517",
+    "name": "CIS Valence",
+    "city": "Valence",
+    "dept": "82",
+    "dept_name": "Tarn-et-Garonne",
+    "lat": 43.97887,
+    "lon": 1.54374,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0518",
+    "name": "CSP Toulon",
+    "city": "Toulon",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.124,
+    "lon": 5.928,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_83_0519",
+    "name": "CIS Draguignan",
+    "city": "Draguignan",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.23274,
+    "lon": 6.1215,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0520",
+    "name": "CIS Hyères",
+    "city": "Hyères",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 42.90486,
+    "lon": 5.79599,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0521",
+    "name": "CIS Saint-Tropez",
+    "city": "Saint-Tropez",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.15891,
+    "lon": 6.01499,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0522",
+    "name": "CIS Cogolin",
+    "city": "Cogolin",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.26096,
+    "lon": 5.73027,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0523",
+    "name": "CIS Le Luc / Maures",
+    "city": "Le",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.13941,
+    "lon": 6.29394,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0524",
+    "name": "CIS Brignoles",
+    "city": "Brignoles",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.22472,
+    "lon": 6.10162,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0525",
+    "name": "CIS Fréjus / Saint-Raphaël",
+    "city": "Fréjus",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.12116,
+    "lon": 6.08376,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0526",
+    "name": "CIS La Seyne-sur-Mer",
+    "city": "La",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.3658,
+    "lon": 5.94758,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_83_0527",
+    "name": "CIS Sainte-Maxime",
+    "city": "Sainte-Maxime",
+    "dept": "83",
+    "dept_name": "Var",
+    "lat": 43.29687,
+    "lon": 5.75866,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_84_0528",
+    "name": "CSP Avignon",
+    "city": "Avignon",
+    "dept": "84",
+    "dept_name": "Vaucluse",
+    "lat": 43.949,
+    "lon": 4.805,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_84_0529",
+    "name": "CIS Orange",
+    "city": "Orange",
+    "dept": "84",
+    "dept_name": "Vaucluse",
+    "lat": 44.03498,
+    "lon": 4.988,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_84_0530",
+    "name": "CIS Carpentras",
+    "city": "Carpentras",
+    "dept": "84",
+    "dept_name": "Vaucluse",
+    "lat": 43.84083,
+    "lon": 5.0244,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_84_0531",
+    "name": "CIS Cavaillon / Luberon",
+    "city": "Cavaillon",
+    "dept": "84",
+    "dept_name": "Vaucluse",
+    "lat": 43.85053,
+    "lon": 4.6419,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_84_0532",
+    "name": "CIS Pertuis",
+    "city": "Pertuis",
+    "dept": "84",
+    "dept_name": "Vaucluse",
+    "lat": 43.94884,
+    "lon": 5.15466,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_84_0533",
+    "name": "CIS L'Isle-sur-la-Sorgue",
+    "city": "L'Isle-sur-la-Sorgue",
+    "dept": "84",
+    "dept_name": "Vaucluse",
+    "lat": 43.99417,
+    "lon": 4.99489,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_85_0534",
+    "name": "CSP La Roche-sur-Yon",
+    "city": "La Roche-sur-Yon",
+    "dept": "85",
+    "dept_name": "Vendée",
+    "lat": 46.67,
+    "lon": -1.426,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_85_0535",
+    "name": "CIS Les Sables-d'Olonne",
+    "city": "Les",
+    "dept": "85",
+    "dept_name": "Vendée",
+    "lat": 46.56113,
+    "lon": -1.4092,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_85_0536",
+    "name": "CIS Challans",
+    "city": "Challans",
+    "dept": "85",
+    "dept_name": "Vendée",
+    "lat": 46.50046,
+    "lon": -1.54593,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_85_0537",
+    "name": "CIS Montaigu-Vendée",
+    "city": "Montaigu-Vendée",
+    "dept": "85",
+    "dept_name": "Vendée",
+    "lat": 46.79292,
+    "lon": -1.43423,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_85_0538",
+    "name": "CIS Les Herbiers",
+    "city": "Les",
+    "dept": "85",
+    "dept_name": "Vendée",
+    "lat": 46.87598,
+    "lon": -1.46787,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_85_0539",
+    "name": "CIS Fontenay-le-Comte",
+    "city": "Fontenay-le-Comte",
+    "dept": "85",
+    "dept_name": "Vendée",
+    "lat": 46.64144,
+    "lon": -1.15759,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_86_0540",
+    "name": "CSP Poitiers",
+    "city": "Poitiers",
+    "dept": "86",
+    "dept_name": "Vienne",
+    "lat": 46.58,
+    "lon": 0.34,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_86_0541",
+    "name": "CIS Châtellerault",
+    "city": "Châtellerault",
+    "dept": "86",
+    "dept_name": "Vienne",
+    "lat": 46.49043,
+    "lon": 0.03465,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_86_0542",
+    "name": "CIS Buxerolles",
+    "city": "Buxerolles",
+    "dept": "86",
+    "dept_name": "Vienne",
+    "lat": 46.76662,
+    "lon": 0.42642,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_86_0543",
+    "name": "CIS Jaunay-Marigny",
+    "city": "Jaunay-Marigny",
+    "dept": "86",
+    "dept_name": "Vienne",
+    "lat": 46.31455,
+    "lon": 0.34794,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_86_0544",
+    "name": "CIS Saint-Benoît",
+    "city": "Saint-Benoît",
+    "dept": "86",
+    "dept_name": "Vienne",
+    "lat": 46.52569,
+    "lon": 0.68142,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_86_0545",
+    "name": "CIS Chauvigny",
+    "city": "Chauvigny",
+    "dept": "86",
+    "dept_name": "Vienne",
+    "lat": 46.47331,
+    "lon": 0.21634,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_87_0546",
+    "name": "CSP Limoges",
+    "city": "Limoges",
+    "dept": "87",
+    "dept_name": "Haute-Vienne",
+    "lat": 45.833,
+    "lon": 1.261,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_87_0547",
+    "name": "CIS Saint-Junien",
+    "city": "Saint-Junien",
+    "dept": "87",
+    "dept_name": "Haute-Vienne",
+    "lat": 45.70277,
+    "lon": 1.04459,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_87_0548",
+    "name": "CIS Panazol",
+    "city": "Panazol",
+    "dept": "87",
+    "dept_name": "Haute-Vienne",
+    "lat": 45.73538,
+    "lon": 0.97381,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_87_0549",
+    "name": "CIS Couzeix",
+    "city": "Couzeix",
+    "dept": "87",
+    "dept_name": "Haute-Vienne",
+    "lat": 45.6979,
+    "lon": 0.95891,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_87_0550",
+    "name": "CIS Isle",
+    "city": "Isle",
+    "dept": "87",
+    "dept_name": "Haute-Vienne",
+    "lat": 45.64925,
+    "lon": 0.98629,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_87_0551",
+    "name": "CIS Saint-Yrieix-la-Perche",
+    "city": "Saint-Yrieix-la-Perche",
+    "dept": "87",
+    "dept_name": "Haute-Vienne",
+    "lat": 45.75646,
+    "lon": 1.11689,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_88_0552",
+    "name": "CSP Épinal",
+    "city": "Épinal",
+    "dept": "88",
+    "dept_name": "Vosges",
+    "lat": 48.174,
+    "lon": 6.45,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_88_0553",
+    "name": "CIS Saint-Dié-des-Vosges",
+    "city": "Saint-Dié-des-Vosges",
+    "dept": "88",
+    "dept_name": "Vosges",
+    "lat": 47.99738,
+    "lon": 6.55328,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_88_0554",
+    "name": "CIS Gérardmer",
+    "city": "Gérardmer",
+    "dept": "88",
+    "dept_name": "Vosges",
+    "lat": 48.1657,
+    "lon": 6.33812,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_88_0555",
+    "name": "CIS Remiremont",
+    "city": "Remiremont",
+    "dept": "88",
+    "dept_name": "Vosges",
+    "lat": 48.11,
+    "lon": 6.77948,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_88_0556",
+    "name": "CIS Golbey",
+    "city": "Golbey",
+    "dept": "88",
+    "dept_name": "Vosges",
+    "lat": 48.21224,
+    "lon": 6.56367,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_88_0557",
+    "name": "CIS Thaon-les-Vosges",
+    "city": "Thaon-les-Vosges",
+    "dept": "88",
+    "dept_name": "Vosges",
+    "lat": 47.90132,
+    "lon": 6.34663,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_89_0558",
+    "name": "CSP Auxerre",
+    "city": "Auxerre",
+    "dept": "89",
+    "dept_name": "Yonne",
+    "lat": 47.798,
+    "lon": 3.573,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_89_0559",
+    "name": "CIS Sens",
+    "city": "Sens",
+    "dept": "89",
+    "dept_name": "Yonne",
+    "lat": 47.53533,
+    "lon": 3.49623,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_89_0560",
+    "name": "CIS Joigny",
+    "city": "Joigny",
+    "dept": "89",
+    "dept_name": "Yonne",
+    "lat": 47.85327,
+    "lon": 3.42439,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_89_0561",
+    "name": "CIS Migennes",
+    "city": "Migennes",
+    "dept": "89",
+    "dept_name": "Yonne",
+    "lat": 47.8734,
+    "lon": 3.35166,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_89_0562",
+    "name": "CIS Avallon",
+    "city": "Avallon",
+    "dept": "89",
+    "dept_name": "Yonne",
+    "lat": 47.87746,
+    "lon": 3.25385,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_89_0563",
+    "name": "CIS Villeneuve-sur-Yonne",
+    "city": "Villeneuve-sur-Yonne",
+    "dept": "89",
+    "dept_name": "Yonne",
+    "lat": 47.75519,
+    "lon": 3.67524,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_90_0564",
+    "name": "CSP Belfort",
+    "city": "Belfort",
+    "dept": "90",
+    "dept_name": "Territoire de Belfort",
+    "lat": 47.639,
+    "lon": 6.863,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_90_0565",
+    "name": "CIS Delle",
+    "city": "Delle",
+    "dept": "90",
+    "dept_name": "Territoire de Belfort",
+    "lat": 47.72356,
+    "lon": 6.8332,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_90_0566",
+    "name": "CIS Valdoie",
+    "city": "Valdoie",
+    "dept": "90",
+    "dept_name": "Territoire de Belfort",
+    "lat": 47.88858,
+    "lon": 6.78386,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_90_0567",
+    "name": "CIS Beaucourt",
+    "city": "Beaucourt",
+    "dept": "90",
+    "dept_name": "Territoire de Belfort",
+    "lat": 47.59332,
+    "lon": 6.44815,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_90_0568",
+    "name": "CIS Bavilliers",
+    "city": "Bavilliers",
+    "dept": "90",
+    "dept_name": "Territoire de Belfort",
+    "lat": 47.87611,
+    "lon": 6.78959,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_90_0569",
+    "name": "CIS Danjoutin",
+    "city": "Danjoutin",
+    "dept": "90",
+    "dept_name": "Territoire de Belfort",
+    "lat": 47.4801,
+    "lon": 7.12788,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_91_0570",
+    "name": "CSP Évry-Courcouronnes",
+    "city": "Évry-Courcouronnes",
+    "dept": "91",
+    "dept_name": "Essonne",
+    "lat": 48.623,
+    "lon": 2.443,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_91_0571",
+    "name": "CIS Corbeil-Essonnes",
+    "city": "Corbeil-Essonnes",
+    "dept": "91",
+    "dept_name": "Essonne",
+    "lat": 48.80183,
+    "lon": 2.46672,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_91_0572",
+    "name": "CIS Massy",
+    "city": "Massy",
+    "dept": "91",
+    "dept_name": "Essonne",
+    "lat": 48.42008,
+    "lon": 2.53263,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_91_0573",
+    "name": "CIS Savigny-sur-Orge",
+    "city": "Savigny-sur-Orge",
+    "dept": "91",
+    "dept_name": "Essonne",
+    "lat": 48.53358,
+    "lon": 2.18812,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_91_0574",
+    "name": "CIS Sainte-Geneviève-des-Bois",
+    "city": "Sainte-Geneviève-des-Bois",
+    "dept": "91",
+    "dept_name": "Essonne",
+    "lat": 48.7434,
+    "lon": 2.07071,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_91_0575",
+    "name": "CIS Palaiseau",
+    "city": "Palaiseau",
+    "dept": "91",
+    "dept_name": "Essonne",
+    "lat": 48.70746,
+    "lon": 2.54649,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_92_0576",
+    "name": "CSP Nanterre",
+    "city": "Nanterre",
+    "dept": "92",
+    "dept_name": "Hauts-de-Seine",
+    "lat": 48.892,
+    "lon": 2.206,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_92_0577",
+    "name": "CIS Boulogne-Billancourt",
+    "city": "Boulogne-Billancourt",
+    "dept": "92",
+    "dept_name": "Hauts-de-Seine",
+    "lat": 49.14963,
+    "lon": 2.26812,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_92_0578",
+    "name": "CIS Asnières-sur-Seine",
+    "city": "Asnières-sur-Seine",
+    "dept": "92",
+    "dept_name": "Hauts-de-Seine",
+    "lat": 48.64361,
+    "lon": 2.05254,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_92_0579",
+    "name": "CIS Colombes",
+    "city": "Colombes",
+    "dept": "92",
+    "dept_name": "Hauts-de-Seine",
+    "lat": 48.90431,
+    "lon": 2.30892,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_92_0580",
+    "name": "CIS Courbevoie",
+    "city": "Courbevoie",
+    "dept": "92",
+    "dept_name": "Hauts-de-Seine",
+    "lat": 49.01138,
+    "lon": 1.84322,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_92_0581",
+    "name": "CIS Rueil-Malmaison",
+    "city": "Rueil-Malmaison",
+    "dept": "92",
+    "dept_name": "Hauts-de-Seine",
+    "lat": 48.84385,
+    "lon": 2.42127,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_93_0582",
+    "name": "CSP Bobigny",
+    "city": "Bobigny",
+    "dept": "93",
+    "dept_name": "Seine-Saint-Denis",
+    "lat": 48.908,
+    "lon": 2.439,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_93_0583",
+    "name": "CIS Saint-Denis",
+    "city": "Saint-Denis",
+    "dept": "93",
+    "dept_name": "Seine-Saint-Denis",
+    "lat": 49.08382,
+    "lon": 2.76142,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_93_0584",
+    "name": "CIS Montreuil",
+    "city": "Montreuil",
+    "dept": "93",
+    "dept_name": "Seine-Saint-Denis",
+    "lat": 48.85131,
+    "lon": 2.6816,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_93_0585",
+    "name": "CIS Aulnay-sous-Bois",
+    "city": "Aulnay-sous-Bois",
+    "dept": "93",
+    "dept_name": "Seine-Saint-Denis",
+    "lat": 49.12228,
+    "lon": 2.66719,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_93_0586",
+    "name": "CIS Aubervilliers",
+    "city": "Aubervilliers",
+    "dept": "93",
+    "dept_name": "Seine-Saint-Denis",
+    "lat": 49.01338,
+    "lon": 2.6224,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_93_0587",
+    "name": "CIS Drancy",
+    "city": "Drancy",
+    "dept": "93",
+    "dept_name": "Seine-Saint-Denis",
+    "lat": 48.79885,
+    "lon": 2.13473,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_94_0588",
+    "name": "CSP Créteil",
+    "city": "Créteil",
+    "dept": "94",
+    "dept_name": "Val-de-Marne",
+    "lat": 48.79,
+    "lon": 2.452,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_94_0589",
+    "name": "CIS Vitry-sur-Seine",
+    "city": "Vitry-sur-Seine",
+    "dept": "94",
+    "dept_name": "Val-de-Marne",
+    "lat": 48.93336,
+    "lon": 2.37516,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_94_0590",
+    "name": "CIS Champigny-sur-Marne",
+    "city": "Champigny-sur-Marne",
+    "dept": "94",
+    "dept_name": "Val-de-Marne",
+    "lat": 48.78562,
+    "lon": 2.31535,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_94_0591",
+    "name": "CIS Saint-Maur-des-Fossés",
+    "city": "Saint-Maur-des-Fossés",
+    "dept": "94",
+    "dept_name": "Val-de-Marne",
+    "lat": 48.72362,
+    "lon": 2.51168,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_94_0592",
+    "name": "CIS Ivry-sur-Seine",
+    "city": "Ivry-sur-Seine",
+    "dept": "94",
+    "dept_name": "Val-de-Marne",
+    "lat": 48.64087,
+    "lon": 2.46717,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_94_0593",
+    "name": "CIS Villejuif",
+    "city": "Villejuif",
+    "dept": "94",
+    "dept_name": "Val-de-Marne",
+    "lat": 48.8488,
+    "lon": 2.42394,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_95_0594",
+    "name": "CSP Cergy",
+    "city": "Cergy",
+    "dept": "95",
+    "dept_name": "Val-d'Oise",
+    "lat": 49.036,
+    "lon": 2.076,
+    "type": "Centre de Secours Principal (CSP)"
+  },
+  {
+    "id": "sdis_95_0595",
+    "name": "CIS Argenteuil",
+    "city": "Argenteuil",
+    "dept": "95",
+    "dept_name": "Val-d'Oise",
+    "lat": 48.92766,
+    "lon": 2.25082,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_95_0596",
+    "name": "CIS Sarcelles",
+    "city": "Sarcelles",
+    "dept": "95",
+    "dept_name": "Val-d'Oise",
+    "lat": 49.27795,
+    "lon": 1.95751,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_95_0597",
+    "name": "CIS Garges-lès-Gonesse",
+    "city": "Garges-lès-Gonesse",
+    "dept": "95",
+    "dept_name": "Val-d'Oise",
+    "lat": 49.20996,
+    "lon": 2.26715,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_95_0598",
+    "name": "CIS Franconville",
+    "city": "Franconville",
+    "dept": "95",
+    "dept_name": "Val-d'Oise",
+    "lat": 48.76422,
+    "lon": 1.95707,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  },
+  {
+    "id": "sdis_95_0599",
+    "name": "CIS Pontoise",
+    "city": "Pontoise",
+    "dept": "95",
+    "dept_name": "Val-d'Oise",
+    "lat": 48.94317,
+    "lon": 2.25011,
+    "type": "Centre d'Incendie et de Secours (CIS)"
+  }
+]
