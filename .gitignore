@@ -32,6 +32,16 @@ venv/
 ENV/
 env/
 
+# Environment variables & secrets (NEVER commit API keys)
+.env
+.env.local
+.env.*.local
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
 # IDE & Editors
 .idea/
 .vscode/
@@ -42,6 +52,8 @@ env/
 .DS_Store
 Thumbs.db
 
-# Cache local persistant de simulation (Version 4)
+# Cache local persistant de simulation et requêtes API
 data/cache/
+data/simulations_history.json
 *.npy
+*.log

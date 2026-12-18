@@ -1,1447 +1,528 @@
 """
-app.py - Serveur Web et Interface Utilisateur (SDIS PyroSim Version 4).
-Projet : SDIS PyroSim - Outil d'aide à la décision (Version 4 - Réalisme physique, BDIFF & Chatbot).
+app.py - Serveur Web Flask et API REST (SDIS PyroSim — Appel à projets Sécurité Civile).
 
 Responsabilité :
-Ce module orchestre l'interface web opérationnelle :
-1. Fond cartographique OpenStreetMap + Estompage permanent du relief (Hillshade RGE ALTI®).
-2. Verrouillage strict de la navigation sur la France métropolitaine.
-3. Casernes SDIS de France consolidées en MarkerCluster.
-4. Moteur physique biophysique sans périmètre fixe, éliminant la sur-combustion « tout noir ».
-5. Timeline interactive jusqu'à 10 jours (240 h) avec résolution fixe 100 m / 1 ha.
-6. Onglet d'inspection GPS avec justification biophysique causale complète (pourquoi ça brûle ou non).
-7. Onglet Chatbot IA expert connecté aux données réelles BDIFF, à la télémétrie active et aux points GPS.
+Expose l'interface web interactive (templates/index.html, static/) et l'ensemble des routes API :
+- Socle V4 préservé à 100 % : /, /api/stations, /api/simulate, /api/inspector/*, /api/chatbot/query, /api/historical/synthesis.
+- IGN Géoplateforme : /api/ign/geocode, WMTS Plan IGN V2 / BD ORTHO / Carroyage DFCI, WFS BD Forêt V2 & BD TOPO V3.
+- Météo & Air : /api/meteo (Open-Meteo AROME 1,3 km / ECMWF + CAMS + FWI Van Wagner).
+- Validation & BDIFF : /api/validation/scenarios, /api/validation/run (ERA5 + EFFIS + IoU/Dice), /api/historical/import_bdiff.
+- Satellites : /api/satellites/firms (NASA FIRMS MODIS/VIIRS via .env), /api/satellites/effis (EFFIS WFS).
+- Moyens SDIS : /api/ops/hydraulics (Overpass hydrants + BD TOPO eau + bilan hydraulique + norias + ARI/relèves).
+- Prévention : /api/prevention/analyze (WUI BD TOPO × BD Forêt V2 + évacuation A* + accès secours IGN).
+- Historique des simulations : /api/history/list, /api/history/<sim_id>, /api/history/delete, /api/history/clear.
+- Points sensibles au départ de feu : /api/ignition/detect.
+- Arrivée claire des pompiers : /api/rescue/arrival.
+- Mode Alerte Caserne SDIS : /api/alert/config, /api/alert/evaluate.
 """
 
+import io
 import os
+import random
+import socket
 import logging
 from typing import Dict, Any, Optional
 
-from flask import Flask, jsonify, request, render_template_string
+import segno
+from flask import Flask, jsonify, request, render_template, Response
 
 import config
 from map_loader import create_initial_geogrid, GeoGrid
-from fire_model import FireSimulation, format_duration_str
+from fire_model import FireSimulation
 from stations_loader import get_fire_stations
 from gps_inspector import GPSInspector
-from historical_data import get_historical_synthesis, get_fire_by_id_or_name
+from historical_data import (
+    get_historical_synthesis,
+    import_bdiff_csv_text,
+    import_bdiff_csv_file,
+)
 from chatbot import FireChatbot
+from ign_connector import geocode_address
+from meteo_loader import fetch_current_weather, fetch_air_quality_cams
+from effis_loader import fetch_effis_burnt_areas, list_validation_scenarios
+from firms_loader import fetch_firms_hotspots
+from overpass_loader import fetch_water_points
+from validation_engine import run_historical_validation
+from hydraulics_ops import (
+    compute_hydraulic_balance,
+    compute_noria_plan,
+    compute_ari_and_rotations,
+)
+from prevention_routing import (
+    analyze_wui_interfaces,
+    compute_evacuation_and_access_routes,
+)
+from simulation_history import SimulationHistoryManager
+from ignition_risk import detect_sensitive_ignition_points
+from station_alert import (
+    compute_rescue_arrival_plan,
+    compute_multi_station_intervention_plan,
+    StationAlertManager,
+)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("app")
 
 app = Flask(__name__)
 
-# État global de session
+# État global de session locale
 current_geogrid: Optional[GeoGrid] = None
 current_simulation: Optional[FireSimulation] = None
 current_keyframes: list = []
 current_explanation: Optional[Dict[str, Any]] = None
+last_ops_context: Dict[str, Any] = {}
 inspector: GPSInspector = GPSInspector()
 chatbot: FireChatbot = FireChatbot()
+history_manager: SimulationHistoryManager = SimulationHistoryManager()
+alert_manager: StationAlertManager = StationAlertManager()
 
-# ==============================================================================
-# TEMPLATE HTML / CSS / JAVASCRIPT (INTERFACE SDIS VERSION 4)
-# ==============================================================================
-INDEX_HTML = """<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SDIS PyroSim - Version 4 (BDIFF & Chatbot IA)</title>
-    <!-- Leaflet CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <!-- Leaflet MarkerCluster CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <style>
-        :root {
-            --sdis-red: #c0392b;
-            --sdis-dark-red: #962d22;
-            --fire-orange: #e67e22;
-            --dark-navy: #1e272e;
-            --panel-bg: rgba(30, 39, 46, 0.96);
-            --border-color: rgba(255, 255, 255, 0.15);
-            --text-light: #f5f6fa;
-            --text-muted: #d2dae2;
-            --blue-accent: #2980b9;
-            --green-accent: #27ae60;
-            --purple-accent: #8e44ad;
-        }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body, html {
-            height: 100%;
-            width: 100%;
-            overflow: hidden;
-            background: #000;
-        }
-
-        #map {
-            height: 100vh;
-            width: 100vw;
-            z-index: 1;
-        }
-
-        /* Panneau latéral SDIS */
-        .sidebar {
-            position: absolute;
-            top: 18px;
-            left: 18px;
-            width: 460px;
-            max-height: calc(100vh - 36px);
-            background: var(--panel-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            z-index: 1000;
-            color: var(--text-light);
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 14px 40px rgba(0,0,0,0.65);
-            overflow: hidden;
-        }
-
-        .header {
-            padding: 14px 18px;
-            background: linear-gradient(135deg, var(--sdis-dark-red), var(--sdis-red));
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .header h1 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .header .badge {
-            background: rgba(0, 0, 0, 0.4);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        /* Barre d'onglets (3 Onglets) */
-        .tab-bar {
-            display: flex;
-            background: rgba(0, 0, 0, 0.45);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 11px 8px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            background: none;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.2s ease;
-            border-bottom: 3px solid transparent;
-        }
-
-        .tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
-        .tab-btn.active {
-            color: #fff;
-            border-bottom-color: var(--sdis-red);
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        /* Mode de clic */
-        .click-mode-selector {
-            display: flex;
-            background: rgba(0, 0, 0, 0.35);
-            padding: 3px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 10px;
-        }
-
-        .mode-btn {
-            flex: 1;
-            padding: 7px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.2s;
-        }
-
-        .mode-btn.active { background: var(--sdis-red); color: #fff; }
-        .mode-btn.mode-inspect.active { background: var(--blue-accent); }
-
-        .content {
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            overflow-y: auto;
-            max-height: calc(100vh - 165px);
-        }
-
-        .tab-pane { display: none; flex-direction: column; gap: 12px; }
-        .tab-pane.active { display: flex; }
-
-        .section-title {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 12px 14px;
-        }
-
-        /* Télémétrie */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .metric-box {
-            background: rgba(0, 0, 0, 0.35);
-            border-radius: 6px;
-            padding: 9px;
-            text-align: center;
-            border-left: 3px solid var(--sdis-red);
-        }
-
-        .metric-value {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #fff;
-            margin-top: 2px;
-        }
-
-        .metric-label {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-        }
-
-        /* Boutons */
-        .btn {
-            border: none;
-            border-radius: 6px;
-            padding: 10px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            color: #fff;
-        }
-
-        .btn-primary { background: #27ae60; }
-        .btn-primary:hover { background: #2ecc71; }
-        .btn-warning { background: #d35400; }
-        .btn-warning:hover { background: #e67e22; }
-        .btn-secondary { background: #4b6584; }
-        .btn-secondary:hover { background: #778ca3; }
-        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-        .form-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 6px;
-            font-size: 0.82rem;
-        }
-
-        input[type="number"], input[type="range"] {
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid var(--border-color);
-            color: #fff;
-            padding: 5px 8px;
-            border-radius: 6px;
-            outline: none;
-        }
-
-        /* Timeline Player */
-        .timeline-controls {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 8px;
-        }
-
-        .timeline-slider {
-            width: 100%;
-            cursor: pointer;
-        }
-
-        /* Cartes d'inspection */
-        .point-card {
-            background: rgba(0, 0, 0, 0.35);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 11px;
-            margin-bottom: 10px;
-            border-left: 4px solid var(--blue-accent);
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            cursor: pointer;
-        }
-
-        .point-card.state-sain { border-left-color: #27ae60; }
-        .point-card.state-en_feu { border-left-color: #e74c3c; }
-        .point-card.state-brule { border-left-color: #7f8c8d; }
-
-        .point-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .point-title { font-weight: 700; font-size: 0.86rem; color: #fff; }
-
-        .point-badge {
-            font-size: 0.7rem;
-            padding: 2px 7px;
-            border-radius: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .badge-sain { background: rgba(39, 174, 96, 0.25); color: #2ecc71; border: 1px solid #27ae60; }
-        .badge-en_feu { background: rgba(231, 76, 60, 0.25); color: #e74c3c; border: 1px solid #e74c3c; }
-        .badge-brule { background: rgba(127, 140, 141, 0.25); color: #bdc3c7; border: 1px solid #7f8c8d; }
-        .badge-hors_zone { background: rgba(243, 156, 18, 0.25); color: #f39c12; border: 1px solid #f39c12; }
-
-        .timeline-box {
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 6px;
-            padding: 7px 9px;
-            font-size: 0.76rem;
-            line-height: 1.35;
-            color: #ecf0f1;
-            border: 1px dashed var(--border-color);
-        }
-
-        .justif-box {
-            background: rgba(41, 128, 185, 0.12);
-            border-left: 3px solid var(--blue-accent);
-            border-radius: 4px;
-            padding: 7px 9px;
-            font-size: 0.75rem;
-            line-height: 1.4;
-            color: #dff9fb;
-        }
-
-        .justif-box.justif-burned {
-            background: rgba(231, 76, 60, 0.12);
-            border-left-color: var(--sdis-red);
-            color: #ffcccc;
-        }
-
-        .btn-delete-point {
-            background: none;
-            border: none;
-            color: #e74c3c;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-
-        /* Bannière d'état */
-        .status-banner {
-            padding: 8px 11px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(230, 126, 34, 0.15);
-            border: 1px solid var(--fire-orange);
-            color: #f39c12;
-        }
-
-        /* Icônes de carte */
-        .station-icon {
-            background: #c0392b;
-            color: white;
-            border-radius: 50%;
-            width: 22px;
-            height: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-            border: 2px solid #ffffff;
-        }
-
-        .inspect-marker-icon {
-            background: #2980b9;
-            color: white;
-            border-radius: 50%;
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: bold;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
-            border: 2px solid #ffffff;
-        }
-
-        .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
-            background-color: rgba(192, 57, 43, 0.4) !important;
-        }
-        .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div {
-            background-color: rgba(192, 57, 43, 0.85) !important;
-            color: #fff !important;
-            font-weight: 700 !important;
-        }
-
-        /* ========================================================= */
-        /* INTERFACE CHATBOT IA (NOUVEAU DANS VERSION 4)             */
-        /* ========================================================= */
-        .chat-container {
-            display: flex;
-            flex-direction: column;
-            height: 520px;
-            gap: 10px;
-        }
-
-        .chat-messages {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding-right: 4px;
-        }
-
-        .chat-bubble {
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 0.81rem;
-            line-height: 1.45;
-            max-width: 90%;
-            word-wrap: break-word;
-        }
-
-        .chat-bubble-user {
-            align-self: flex-end;
-            background: #2980b9;
-            color: #fff;
-            border-bottom-right-radius: 2px;
-        }
-
-        .chat-bubble-bot {
-            align-self: flex-start;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-color);
-            color: #f5f6fa;
-            border-bottom-left-radius: 2px;
-        }
-
-        .chat-bubble-bot strong { color: #f39c12; }
-        .chat-bubble-bot code { background: rgba(0,0,0,0.4); padding: 1px 4px; border-radius: 3px; font-family: monospace; }
-        .chat-bubble-bot ul { margin-left: 16px; margin-top: 4px; }
-
-        .chat-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .chat-pill {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            border-radius: 14px;
-            padding: 4px 10px;
-            font-size: 0.72rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .chat-pill:hover {
-            background: var(--sdis-red);
-            color: #fff;
-            border-color: var(--sdis-red);
-        }
-
-        .chat-input-row {
-            display: flex;
-            gap: 6px;
-        }
-
-        .chat-input {
-            flex: 1;
-            background: rgba(0, 0, 0, 0.45);
-            border: 1px solid var(--border-color);
-            color: #fff;
-            padding: 8px 12px;
-            border-radius: 6px;
-            outline: none;
-            font-size: 0.82rem;
-        }
-
-        .chat-send-btn {
-            background: var(--sdis-red);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            padding: 0 14px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .chat-send-btn:hover { background: var(--sdis-dark-red); }
-
-        /* Carte d'explication globale */
-        .explanation-card {
-            background: rgba(230, 126, 34, 0.12);
-            border: 1px solid var(--fire-orange);
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-size: 0.78rem;
-            line-height: 1.45;
-            color: #f8c291;
-        }
-    </style>
-</head>
-<body>
-
-    <div id="map"></div>
-
-    <div class="sidebar">
-        <div class="header">
-            <h1><i class="fa-solid fa-fire-flame-curved"></i> SDIS PyroSim</h1>
-            <span class="badge">V4 BDIFF & IA</span>
-        </div>
-
-        <!-- Barre d'onglets (3 Onglets) -->
-        <div class="tab-bar">
-            <button class="tab-btn active" id="btnTabSim" onclick="switchTab('tabSim')">
-                <i class="fa-solid fa-gamepad"></i> Simulation
-            </button>
-            <button class="tab-btn" id="btnTabInspect" onclick="switchTab('tabInspect')">
-                <i class="fa-solid fa-crosshairs"></i> Analyse GPS (<span id="inspectCountBadge">0</span>)
-            </button>
-            <button class="tab-btn" id="btnTabChat" onclick="switchTab('tabChat')">
-                <i class="fa-solid fa-robot"></i> Chatbot IA
-            </button>
-        </div>
-
-        <div class="content">
-            <!-- Sélecteur de mode de clic -->
-            <div class="click-mode-selector">
-                <button id="modeFireBtn" class="mode-btn active" onclick="setClickMode('fire')">
-                    <i class="fa-solid fa-fire"></i> Mode Départ Feu
-                </button>
-                <button id="modeInspectBtn" class="mode-btn mode-inspect" onclick="setClickMode('inspect')">
-                    <i class="fa-solid fa-location-crosshairs"></i> Mode Inspection GPS
-                </button>
-            </div>
-
-            <div id="statusBanner" class="status-banner">
-                <i class="fa-solid fa-info-circle"></i>
-                <span id="statusText">Placez le départ sur la carte, réglez la durée (jusqu'à 10 jours) et cliquez sur « Lancer la simulation ».</span>
-            </div>
-
-            <!-- ======================================================= -->
-            <!-- ONGLET 1 : SIMULATION & CONTRÔLES                       -->
-            <!-- ======================================================= -->
-            <div id="tabSim" class="tab-pane active">
-                <div class="card">
-                    <div class="section-title"><i class="fa-solid fa-stopwatch"></i> Durée de la Simulation (Option B)</div>
-                    <div class="form-row">
-                        <span>Jours (0 à 10) :</span>
-                        <input type="number" id="inputDays" min="0" max="10" value="1" style="width:70px;" onchange="onDurationInputsChange()">
-                    </div>
-                    <div class="form-row">
-                        <span>Heures (0 à 23) :</span>
-                        <input type="number" id="inputHours" min="0" max="23" value="0" style="width:70px;" onchange="onDurationInputsChange()">
-                    </div>
-                    <div class="form-row" style="margin-top:4px;">
-                        <span>Curseur continu (1h - 240h) :</span>
-                        <span id="totalDurationLabel" style="font-weight:700; color:#e67e22;">24 h (1j 00h)</span>
-                    </div>
-                    <input type="range" id="durationRange" min="1" max="240" value="24" style="width:100%;" oninput="onDurationSliderChange(this.value)">
-                    <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">
-                        Résolution fixe : <b>100 m / cellule (1 ha)</b>. Calibré sur les vitesses réelles BDIFF.
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="section-title"><i class="fa-solid fa-play"></i> Lancement du Calcul</div>
-                    <!-- Bouton explicite : la simulation ne démarre jamais automatiquement -->
-                    <button id="btnLaunch" class="btn btn-primary" style="width:100%;" onclick="launchSimulation()">
-                        <i class="fa-solid fa-fire-burner"></i> Lancer la simulation
-                    </button>
-
-                    <!-- Curseur temporel (Timeline interactive Option A) -->
-                    <div class="timeline-slider-container" style="margin-top:12px;">
-                        <div class="form-row" style="margin-bottom:4px;">
-                            <span style="font-weight:600;"><i class="fa-solid fa-timeline"></i> Curseur Temporel :</span>
-                            <span id="sliderTimeLabel" style="font-weight:700; color:#e67e22;">T+00h 00min</span>
-                        </div>
-                        <input type="range" id="timelineSlider" class="timeline-slider" min="0" max="0" value="0" disabled oninput="onTimelineSliderChange(this.value)">
-                    </div>
-
-                    <div class="timeline-controls">
-                        <button id="btnPlayTimeline" class="btn btn-warning" style="flex:1;" disabled onclick="toggleTimelinePlay()">
-                            <i class="fa-solid fa-play"></i> <span id="playTimelineText">Lecture</span>
-                        </button>
-                        <button id="btnStepBack" class="btn btn-secondary" style="padding:9px 12px;" disabled onclick="stepTimeline(-1)">
-                            <i class="fa-solid fa-backward-step"></i>
-                        </button>
-                        <button id="btnStepForward" class="btn btn-secondary" style="padding:9px 12px;" disabled onclick="stepTimeline(1)">
-                            <i class="fa-solid fa-forward-step"></i>
-                        </button>
-                    </div>
-
-                    <div class="form-row" style="margin-top:10px;">
-                        <span>Vitesse de lecture :</span>
-                        <input type="range" id="speedSlider" min="1" max="10" value="5" style="width:120px;">
-                    </div>
-                </div>
-
-                <!-- Télémétrie SDIS -->
-                <div class="card">
-                    <div class="section-title"><i class="fa-solid fa-chart-line"></i> Télémétrie SDIS (au curseur T)</div>
-                    <div class="metrics-grid">
-                        <div class="metric-box">
-                            <div class="metric-label">Temps Écoulé</div>
-                            <div class="metric-value" id="valTime">00h 00min</div>
-                        </div>
-                        <div class="metric-box" style="border-left-color: #e74c3c;">
-                            <div class="metric-label">Surface Brûlée</div>
-                            <div class="metric-value" id="valArea">0.0 ha</div>
-                        </div>
-                        <div class="metric-box" style="border-left-color: #f39c12;">
-                            <div class="metric-label">Front Actif</div>
-                            <div class="metric-value" id="valActive">0 foyers</div>
-                        </div>
-                        <div class="metric-box" style="border-left-color: #27ae60;">
-                            <div class="metric-label">Îlots Préservés</div>
-                            <div class="metric-value" id="valSpared">0 ha</div>
-                        </div>
-                    </div>
-                    <div id="geoStats" style="margin-top:8px; font-size:0.73rem; color:var(--text-muted); line-height: 1.35;">
-                        Altimétrie : -- | Relief : --
-                    </div>
-                </div>
-
-                <!-- Résumé Explicatif Biophysique (Nouveau V4) -->
-                <div id="explanationContainer" style="display:none;">
-                    <div class="explanation-card">
-                        <div style="font-weight:700; margin-bottom:4px;"><i class="fa-solid fa-brain"></i> Synthèse Biophysique de la Propagation :</div>
-                        <div id="explanationText">--</div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="section-title"><i class="fa-solid fa-layer-group"></i> Couches Cartographiques</div>
-                    <div class="form-row">
-                        <label><input type="checkbox" id="layerFireCheck" checked onchange="updateLayersVisibility()"> Nappe de propagation du feu</label>
-                    </div>
-                    <div class="form-row">
-                        <label><input type="checkbox" id="layerReliefCheck" checked onchange="updateLayersVisibility()"> Estompage du relief IGN (Hillshade)</label>
-                    </div>
-                    <div class="form-row">
-                        <label><input type="checkbox" id="layerStationsCheck" checked onchange="updateLayersVisibility()"> Casernes SDIS de France</label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ======================================================= -->
-            <!-- ONGLET 2 : ANALYSE GPS & JUSTIFICATION DÉTAILLÉE       -->
-            <!-- ======================================================= -->
-            <div id="tabInspect" class="tab-pane">
-                <div class="card" style="border-left: 3px solid var(--blue-accent);">
-                    <div class="section-title"><i class="fa-solid fa-crosshairs"></i> Justification Biophysique par Point</div>
-                    <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.4;">
-                        1. Activez <b>Mode Inspection GPS</b> ci-dessus.<br>
-                        2. Cliquez sur n'importe quel point (habitation, colline, route, lac).<br>
-                        3. Le système explique <b>pourquoi ce point a brûlé ou a été épargné</b> (bilan thermique, effet de la pente, seuil d'allumage ou barrières).
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <div class="section-title" style="margin:0;"><i class="fa-solid fa-list-ul"></i> Points Suivis</div>
-                        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.75rem;" onclick="clearAllInspectedPoints()">
-                            <i class="fa-solid fa-trash"></i> Tout effacer
-                        </button>
-                    </div>
-                    <div id="inspectedPointsList">
-                        <div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:15px;">
-                            Aucun point GPS inspecté.<br>Passez en mode inspection et cliquez sur la carte.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ======================================================= -->
-            <!-- ONGLET 3 : CHATBOT IA EXPERT INCENDIES (NOUVEAU V4)    -->
-            <!-- ======================================================= -->
-            <div id="tabChat" class="tab-pane">
-                <div class="chat-container">
-                    <!-- Fil de discussion -->
-                    <div class="chat-messages" id="chatMessages">
-                        <div class="chat-bubble chat-bubble-bot">
-                            👋 <b>Bonjour ! Je suis l'assistant IA de SDIS PyroSim.</b><br>
-                            Je suis connecté à la base historique <b>BDIFF</b> (grands feux français), à la télémétrie de la simulation en cours et aux bilans thermiques de vos points GPS.<br><br>
-                            Posez-moi vos questions ou cliquez sur une suggestion ci-dessous :
-                        </div>
-                    </div>
-
-                    <!-- Pilules de questions suggérées -->
-                    <div class="chat-pills" id="chatPills">
-                        <button class="chat-pill" onclick="sendChatPrompt('Bilan complet de la simulation en cours')">📊 Bilan de la simulation</button>
-                        <button class="chat-pill" onclick="sendChatPrompt('Quels sont les plus grands feux historiques en France ?')">🔥 Feux historiques BDIFF</button>
-                        <button class="chat-pill" onclick="sendChatPrompt('Quelles sont les zones à risques majeurs en France ?')">🗺️ Zones à risques</button>
-                        <button class="chat-pill" onclick="sendChatPrompt('Pourquoi certaines zones ne brûlent pas ?')">🔬 Explication physique</button>
-                    </div>
-
-                    <!-- Champ de saisie -->
-                    <div class="chat-input-row">
-                        <input type="text" id="chatInput" class="chat-input" placeholder="Posez une question ou tapez un point lat, lon..." onkeydown="onChatInputKeyDown(event)">
-                        <button class="chat-send-btn" onclick="sendUserChatMessage()">
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Leaflet JS & MarkerCluster -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-    <script>
-        const FRANCE_BOUNDS = [
-            [41.0, -5.8],
-            [51.5, 10.0]
-        ];
-
-        let currentStartLat = 43.531;
-        let currentStartLon = 5.612;
-        let clickMode = 'fire'; // 'fire' ou 'inspect'
-        let selectedInspectLat = null;
-        let selectedInspectLon = null;
-
-        // 1. Initialisation Leaflet verrouillée sur la France
-        let map = L.map('map', {
-            zoomControl: false,
-            maxBounds: FRANCE_BOUNDS,
-            maxBoundsViscosity: 1.0,
-            minZoom: {{ france_min_zoom }}
-        }).setView([currentStartLat, currentStartLon], 12);
-
-        L.control.zoom({ position: 'topright' }).addTo(map);
-
-        // Fond cartographique unique OpenStreetMap
-        const osmLayer = L.tileLayer('{{ osm_tile_url }}', {
-            attribution: '{{ osm_attribution }}',
-            maxZoom: 19,
-            minZoom: {{ france_min_zoom }}
-        }).addTo(map);
-
-        // Surcouche permanente d'ombrage du relief IGN (Hillshade)
-        const hillshadeLayer = L.tileLayer('{{ hillshade_url }}', {
-            opacity: 0.42,
-            maxZoom: 19,
-            minZoom: {{ france_min_zoom }},
-            zIndex: 10
-        }).addTo(map);
-
-        // Marqueur départ de feu
-        let fireMarker = L.marker([currentStartLat, currentStartLon], {
-            draggable: true
-        }).addTo(map);
-        fireMarker.bindPopup("<b>Départ sélectionné</b><br>Réglez la durée puis cliquez sur « Lancer la simulation ».").openPopup();
-
-        // Calque nappe de feu (sans aucun cadre d'emprise)
-        let fireOverlay = null;
-
-        // Casernes SDIS de France en MarkerCluster
-        let stationsCluster = L.markerClusterGroup({
-            maxClusterRadius: 40,
-            disableClusteringAtZoom: 13,
-            showCoverageOnHover: false
-        }).addTo(map);
-
-        // Marqueurs d'inspection GPS
-        let inspectMarkersLayer = L.layerGroup().addTo(map);
-
-        // Données d'animation et Timeline
-        let keyframes = [];
-        let currentKeyframeIdx = 0;
-        let isPlayingTimeline = false;
-        let timelineInterval = null;
-
-        // =====================================================================
-        // SÉLECTEUR FLEXIBLE DE DURÉE
-        // =====================================================================
-        function getSelectedDurationHours() {
-            const days = parseInt(document.getElementById('inputDays').value) || 0;
-            const hours = parseInt(document.getElementById('inputHours').value) || 0;
-            let total = days * 24 + hours;
-            if (total < 1) total = 1;
-            if (total > 240) total = 240;
-            return total;
-        }
-
-        function onDurationInputsChange() {
-            const total = getSelectedDurationHours();
-            document.getElementById('durationRange').value = total;
-            updateDurationLabel(total);
-        }
-
-        function onDurationSliderChange(val) {
-            const total = parseInt(val);
-            const days = Math.floor(total / 24);
-            const hours = total % 24;
-            document.getElementById('inputDays').value = days;
-            document.getElementById('inputHours').value = hours;
-            updateDurationLabel(total);
-        }
-
-        function updateDurationLabel(total) {
-            const days = Math.floor(total / 24);
-            const hours = total % 24;
-            document.getElementById('totalDurationLabel').innerText = `${total} h (${days}j ${hours < 10 ? '0' : ''}${hours}h)`;
-        }
-
-        // =====================================================================
-        // RESTRICTION FRANCE & INTERACTION CLIC
-        // =====================================================================
-        function isInsideFrance(lat, lon) {
-            return (lat >= 41.2 && lat <= 51.3 && lon >= -5.5 && lon <= 9.8);
-        }
-
-        map.on('click', function(e) {
-            const lat = e.latlng.lat;
-            const lon = e.latlng.lng;
-
-            if (!isInsideFrance(lat, lon)) {
-                showNotification("Action bloquée : ce point se situe hors de la France métropolitaine.", "error");
-                return;
-            }
-
-            if (clickMode === 'fire') {
-                setNewStartPoint(lat, lon);
-            } else if (clickMode === 'inspect') {
-                inspectGPSPoint(lat, lon);
-            }
-        });
-
-        fireMarker.on('dragend', function(e) {
-            const latlng = fireMarker.getLatLng();
-            if (!isInsideFrance(latlng.lat, latlng.lng)) {
-                showNotification("Départ de feu hors de France refusé.", "error");
-                fireMarker.setLatLng([currentStartLat, currentStartLon]);
-                return;
-            }
-            setNewStartPoint(latlng.lat, latlng.lng);
-        });
-
-        function setNewStartPoint(lat, lon) {
-            currentStartLat = lat;
-            currentStartLon = lon;
-            fireMarker.setLatLng([lat, lon]);
-
-            if (isPlayingTimeline) toggleTimelinePlay();
-
-            if (fireOverlay) {
-                map.removeLayer(fireOverlay);
-                fireOverlay = null;
-            }
-
-            keyframes = [];
-            currentKeyframeIdx = 0;
-            const slider = document.getElementById('timelineSlider');
-            slider.max = 0;
-            slider.value = 0;
-            slider.disabled = true;
-
-            document.getElementById('sliderTimeLabel').innerText = "T+00h 00min";
-            document.getElementById('btnPlayTimeline').disabled = true;
-            document.getElementById('btnStepBack').disabled = true;
-            document.getElementById('btnStepForward').disabled = true;
-
-            updateMetricsDisplay({
-                elapsed_time_str: "00h 00min",
-                burned_area_ha: 0.0,
-                active_front_cells: 0,
-                spared_cells: 0,
-                step: 0
-            });
-
-            document.getElementById('explanationContainer').style.display = 'none';
-
-            loadFireStations();
-            showNotification(`Nouveau départ : ${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E. Cliquez sur « Lancer la simulation » pour démarrer.`);
-            document.getElementById('btnLaunch').disabled = false;
-        }
-
-        function setClickMode(mode) {
-            clickMode = mode;
-            document.getElementById('modeFireBtn').classList.toggle('active', mode === 'fire');
-            document.getElementById('modeInspectBtn').classList.toggle('active', mode === 'inspect');
-
-            if (mode === 'fire') {
-                showNotification("Mode actif : Cliquez sur la carte pour définir le départ de feu.");
-            } else {
-                showNotification("Mode actif : Cliquez sur un point précis pour inspecter sa justification biophysique.");
-            }
-        }
-
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-
-            if (tabId === 'tabSim') {
-                document.getElementById('btnTabSim').classList.add('active');
-                document.getElementById('tabSim').classList.add('active');
-            } else if (tabId === 'tabInspect') {
-                document.getElementById('btnTabInspect').classList.add('active');
-                document.getElementById('tabInspect').classList.add('active');
-            } else if (tabId === 'tabChat') {
-                document.getElementById('btnTabChat').classList.add('active');
-                document.getElementById('tabChat').classList.add('active');
-            }
-        }
-
-        function showNotification(text, type="info") {
-            const banner = document.getElementById('statusBanner');
-            const statusText = document.getElementById('statusText');
-            statusText.innerText = text;
-
-            if (type === "error") {
-                banner.style.borderColor = "#e74c3c";
-                banner.style.color = "#e74c3c";
-                banner.style.background = "rgba(231, 76, 60, 0.2)";
-            } else {
-                banner.style.borderColor = "var(--fire-orange)";
-                banner.style.color = "#f39c12";
-                banner.style.background = "rgba(230, 126, 34, 0.15)";
-            }
-        }
-
-        // =====================================================================
-        // CHARGEMENT DES CASERNES SDIS
-        // =====================================================================
-        async function loadFireStations() {
-            try {
-                const resp = await fetch(`/api/stations?fire_lat=${currentStartLat}&fire_lon=${currentStartLon}`);
-                const data = await resp.json();
-                if (data.status === 'success') {
-                    stationsCluster.clearLayers();
-
-                    data.stations.forEach(st => {
-                        const icon = L.divIcon({
-                            className: 'custom-station-icon',
-                            html: `<div class="station-icon" title="${st.name}"><i class="fa-solid fa-truck-medical"></i></div>`,
-                            iconSize: [22, 22],
-                            iconAnchor: [11, 11]
-                        });
-
-                        const marker = L.marker([st.lat, st.lon], { icon: icon });
-                        const distText = st.distance_km !== null ? `<br>Distance au feu : <b>${st.distance_km} km</b>` : '';
-
-                        marker.bindPopup(`
-                            <div style="font-size:0.85rem; line-height:1.4;">
-                                <b style="color:#c0392b;">${st.name}</b><br>
-                                <span style="font-size:0.75rem; color:#7f8c8d;">${st.type || 'Caserne SDIS'}</span><br>
-                                Département : <b>${st.dept_name || st.dept} (${st.dept})</b>
-                                ${distText}
-                            </div>
-                        `);
-                        marker.bindTooltip(st.name, { direction: 'top', offset: [0, -10] });
-                        stationsCluster.addLayer(marker);
-                    });
-                }
-            } catch (err) {
-                console.error("Erreur casernes :", err);
-            }
-        }
-
-        // =====================================================================
-        // CALCUL GLOBAL SANS PÉRIMÈTRE FIXE AVEC EXPLICABILITÉ
-        // =====================================================================
-        async function launchSimulation() {
-            const btnLaunch = document.getElementById('btnLaunch');
-            btnLaunch.disabled = true;
-            btnLaunch.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Calcul biophysique vectorisé...';
-
-            const durationHours = getSelectedDurationHours();
-            showNotification(`Calcul de la propagation physique sur ${durationHours}h (résolution 100 m / 1 ha)...`);
-
-            try {
-                const resp = await fetch('/api/simulate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        lat: currentStartLat,
-                        lon: currentStartLon,
-                        duration_hours: durationHours
-                    })
-                });
-
-                const data = await resp.json();
-                if (data.status === 'success') {
-                    keyframes = data.keyframes || [];
-
-                    if (keyframes.length > 0) {
-                        const firstKf = keyframes[0];
-                        const bounds = [
-                            [firstKf.bbox.min_lat, firstKf.bbox.min_lon],
-                            [firstKf.bbox.max_lat, firstKf.bbox.max_lon]
-                        ];
-
-                        if (fireOverlay) map.removeLayer(fireOverlay);
-                        fireOverlay = L.imageOverlay(firstKf.fire_overlay, bounds, { opacity: 0.92, zIndex: 100 });
-                        if (document.getElementById('layerFireCheck').checked) fireOverlay.addTo(map);
-                    }
-
-                    // Configurer le curseur temporel
-                    const slider = document.getElementById('timelineSlider');
-                    slider.max = keyframes.length - 1;
-                    slider.value = 0;
-                    slider.disabled = false;
-                    currentKeyframeIdx = 0;
-
-                    document.getElementById('btnPlayTimeline').disabled = false;
-                    document.getElementById('btnStepBack').disabled = false;
-                    document.getElementById('btnStepForward').disabled = false;
-
-                    applyKeyframe(0);
-
-                    document.getElementById('geoStats').innerHTML = 
-                        `Altitudes : Min <b>${data.elevation_stats.min_altitude}m</b> | Max <b>${data.elevation_stats.max_altitude}m</b> (Dénivelé: <b>${data.elevation_stats.relief_delta}m</b>)<br>` +
-                        `Végétation : Forêt <b>${data.terrain_stats["Forêt / Espace boisé"] || 0}%</b> | Prairies/Garrigue <b>${data.terrain_stats["Champs / Prairies / Garrigue"] || 0}%</b>`;
-
-                    if (data.explanation) {
-                        document.getElementById('explanationContainer').style.display = 'block';
-                        document.getElementById('explanationText').innerText = data.explanation.summary_text;
-                    }
-
-                    showNotification(`Simulation biophysique calculée sur ${durationHours}h. Explorez avec le curseur temporel ou interrogez le Chatbot IA.`);
-                } else {
-                    alert("Erreur : " + data.message);
-                }
-            } catch (err) {
-                console.error(err);
-                alert("Erreur lors de la simulation.");
-            } finally {
-                btnLaunch.disabled = false;
-                btnLaunch.innerHTML = '<i class="fa-solid fa-fire-burner"></i> Lancer la simulation';
-            }
-        }
-
-        function applyKeyframe(idx) {
-            if (!keyframes || keyframes.length === 0) return;
-            idx = Math.max(0, Math.min(idx, keyframes.length - 1));
-            currentKeyframeIdx = idx;
-
-            const kf = keyframes[idx];
-            document.getElementById('timelineSlider').value = idx;
-            document.getElementById('sliderTimeLabel').innerText = `T+${kf.elapsed_str}`;
-
-            if (fireOverlay && kf.fire_overlay) {
-                fireOverlay.setUrl(kf.fire_overlay);
-                if (kf.bbox) {
-                    const bounds = [
-                        [kf.bbox.min_lat, kf.bbox.min_lon],
-                        [kf.bbox.max_lat, kf.bbox.max_lon]
-                    ];
-                    fireOverlay.setBounds(bounds);
-                }
-            }
-
-            updateMetricsDisplay({
-                elapsed_time_str: kf.elapsed_str,
-                burned_area_ha: kf.burned_area_ha,
-                active_front_cells: kf.active_front_cells,
-                spared_cells: kf.spared_cells || 0,
-                step: kf.step
-            });
-
-            refreshInspectedPoints(kf.step);
-        }
-
-        function onTimelineSliderChange(val) {
-            applyKeyframe(parseInt(val));
-        }
-
-        function stepTimeline(delta) {
-            applyKeyframe(currentKeyframeIdx + delta);
-        }
-
-        function toggleTimelinePlay() {
-            isPlayingTimeline = !isPlayingTimeline;
-            const btn = document.getElementById('btnPlayTimeline');
-            const btnText = document.getElementById('playTimelineText');
-
-            if (isPlayingTimeline) {
-                btn.classList.remove('btn-warning');
-                btn.classList.add('btn-secondary');
-                btnText.innerText = "Pause";
-                btn.innerHTML = '<i class="fa-solid fa-pause"></i> Pause';
-
-                const getDelay = () => {
-                    const spd = parseInt(document.getElementById('speedSlider').value);
-                    return Math.max(50, 550 - spd * 45);
-                };
-
-                const loop = () => {
-                    if (!isPlayingTimeline) return;
-                    if (currentKeyframeIdx >= keyframes.length - 1) {
-                        currentKeyframeIdx = 0;
-                    } else {
-                        currentKeyframeIdx++;
-                    }
-                    applyKeyframe(currentKeyframeIdx);
-                    timelineInterval = setTimeout(loop, getDelay());
-                };
-                loop();
-            } else {
-                btn.classList.remove('btn-secondary');
-                btn.classList.add('btn-warning');
-                btn.innerHTML = '<i class="fa-solid fa-play"></i> Lecture';
-                if (timelineInterval) clearTimeout(timelineInterval);
-            }
-        }
-
-        function updateMetricsDisplay(metrics) {
-            document.getElementById('valTime').innerText = metrics.elapsed_time_str;
-            document.getElementById('valArea').innerText = metrics.burned_area_ha.toFixed(1) + " ha";
-            document.getElementById('valActive').innerText = metrics.active_front_cells + " foyers";
-            document.getElementById('valSpared').innerText = (metrics.spared_cells || 0) + " ha";
-        }
-
-        function updateLayersVisibility() {
-            if (fireOverlay) {
-                if (document.getElementById('layerFireCheck').checked) map.addLayer(fireOverlay);
-                else map.removeLayer(fireOverlay);
-            }
-            if (document.getElementById('layerReliefCheck').checked) map.addLayer(hillshadeLayer);
-            else map.removeLayer(hillshadeLayer);
-
-            if (document.getElementById('layerStationsCheck').checked) map.addLayer(stationsCluster);
-            else map.removeLayer(stationsCluster);
-        }
-
-        // =====================================================================
-        // INSPECTION GPS & JUSTIFICATION DÉTAILLÉE
-        // =====================================================================
-        async function inspectGPSPoint(lat, lon) {
-            try {
-                selectedInspectLat = lat;
-                selectedInspectLon = lon;
-                const currentStep = (keyframes.length > 0 && currentKeyframeIdx < keyframes.length) ? keyframes[currentKeyframeIdx].step : 0;
-                const resp = await fetch('/api/inspector/add', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ lat: lat, lon: lon, at_step: currentStep })
-                });
-                const data = await resp.json();
-                if (data.status === 'success') {
-                    switchTab('tabInspect');
-                    refreshInspectedPoints(currentStep);
-                    showNotification(`Point inspecté : ${lat.toFixed(4)}° N, ${lon.toFixed(4)}° E.`);
-                }
-            } catch (err) {
-                console.error("Erreur inspection :", err);
-            }
-        }
-
-        async function refreshInspectedPoints(atStep = null) {
-            try {
-                const url = atStep !== null ? `/api/inspector/points?at_step=${atStep}` : '/api/inspector/points';
-                const resp = await fetch(url);
-                const data = await resp.json();
-                if (data.status === 'success') {
-                    renderInspectedPointsList(data.points);
-                }
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        function renderInspectedPointsList(points) {
-            const listEl = document.getElementById('inspectedPointsList');
-            document.getElementById('inspectCountBadge').innerText = points.length;
-
-            inspectMarkersLayer.clearLayers();
-
-            if (!points || points.length === 0) {
-                listEl.innerHTML = `
-                    <div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:15px;">
-                        Aucun point GPS inspecté.<br>Passez en mode inspection et cliquez sur la carte.
-                    </div>
-                `;
-                return;
-            }
-
-            let html = '';
-            points.forEach((pt, index) => {
-                const badgeClass = `badge-${pt.status_badge || 'sain'}`;
-                const cardClass = `state-${pt.status_badge || 'sain'}`;
-                const isBurned = pt.status_badge === 'brule' || pt.status_badge === 'en_feu';
-                const justifClass = isBurned ? 'justif-box justif-burned' : 'justif-box';
-
-                html += `
-                    <div class="point-card ${cardClass}" onclick="panToInspectedPoint(${pt.lat}, ${pt.lon})">
-                        <div class="point-header">
-                            <span class="point-title"><i class="fa-solid fa-location-dot" style="color:var(--blue-accent);"></i> ${pt.name}</span>
-                            <div style="display:flex; align-items:center; gap:6px;">
-                                <span class="point-badge ${badgeClass}">${pt.current_state_name}</span>
-                                <button class="btn-delete-point" title="Supprimer ce point" onclick="event.stopPropagation(); deleteInspectedPoint('${pt.id}')">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div style="font-size:0.74rem; color:var(--text-muted);">
-                            GPS : <b>${pt.lat.toFixed(4)}° N, ${pt.lon.toFixed(4)}° E</b> | Alt : <b>${pt.altitude_m !== null ? pt.altitude_m + ' m' : '--'}</b><br>
-                            Nature du sol : <b>${pt.terrain_name}</b>
-                        </div>
-                        <div class="timeline-box">
-                            <i class="fa-solid fa-clock-rotate-left"></i> ${pt.timeline_text}
-                        </div>
-                        <div class="${justifClass}">
-                            <b><i class="fa-solid fa-circle-question"></i> ${pt.justification_title}</b><br>
-                            ${pt.justification_detail}
-                        </div>
-                        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.72rem; align-self:flex-start; margin-top:2px;" onclick="event.stopPropagation(); askChatbotAboutPoint(${pt.lat}, ${pt.lon})">
-                            <i class="fa-solid fa-robot"></i> Demander au Chatbot d'expliquer ce point
-                        </button>
-                    </div>
-                `;
-
-                const icon = L.divIcon({
-                    className: 'custom-inspect-icon',
-                    html: `<div class="inspect-marker-icon">${index + 1}</div>`,
-                    iconSize: [24, 24],
-                    iconAnchor: [12, 12]
-                });
-
-                const m = L.marker([pt.lat, pt.lon], { icon: icon });
-                m.bindPopup(`
-                    <div style="font-size:0.82rem; line-height:1.4;">
-                        <b>${pt.name}</b> (${pt.current_state_name})<br>
-                        Altitude : ${pt.altitude_m || '--'} m | Sol : ${pt.terrain_name}<br>
-                        <div style="margin-top:6px; font-size:0.75rem; background:#f1f2f6; padding:6px; border-radius:4px; color:#2c3e50;">
-                            <b>${pt.justification_title}</b><br>${pt.justification_detail}
-                        </div>
-                    </div>
-                `);
-                inspectMarkersLayer.addLayer(m);
-            });
-
-            listEl.innerHTML = html;
-        }
-
-        async function deleteInspectedPoint(id) {
-            try {
-                await fetch('/api/inspector/delete', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id: id })
-                });
-                refreshInspectedPoints();
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        async function clearAllInspectedPoints() {
-            try {
-                await fetch('/api/inspector/clear', { method: 'POST' });
-                refreshInspectedPoints();
-            } catch (err) {
-                console.error(err);
-            }
-        }
-
-        function panToInspectedPoint(lat, lon) {
-            map.panTo([lat, lon]);
-        }
-
-        function askChatbotAboutPoint(lat, lon) {
-            switchTab('tabChat');
-            sendChatPrompt(`Pourquoi le point GPS ${lat.toFixed(4)}, ${lon.toFixed(4)} a-t-il brûlé ou été épargné ?`);
-        }
-
-        // =====================================================================
-        // CHATBOT IA EXPERT INCENDIES
-        // =====================================================================
-        function onChatInputKeyDown(e) {
-            if (e.key === 'Enter') {
-                sendUserChatMessage();
-            }
-        }
-
-        function sendChatPrompt(promptText) {
-            document.getElementById('chatInput').value = promptText;
-            sendUserChatMessage();
-        }
-
-        async function sendUserChatMessage() {
-            const input = document.getElementById('chatInput');
-            const message = input.value.trim();
-            if (!message) return;
-
-            input.value = '';
-
-            const chatMessages = document.getElementById('chatMessages');
-
-            // 1. Bulle utilisateur
-            const userBubble = document.createElement('div');
-            userBubble.className = 'chat-bubble chat-bubble-user';
-            userBubble.innerText = message;
-            chatMessages.appendChild(userBubble);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-
-            // 2. Bulle de chargement bot
-            const botBubble = document.createElement('div');
-            botBubble.className = 'chat-bubble chat-bubble-bot';
-            botBubble.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Analyse IA en cours...';
-            chatMessages.appendChild(botBubble);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-
-            try {
-                const currentStep = (keyframes.length > 0 && currentKeyframeIdx < keyframes.length) ? keyframes[currentKeyframeIdx].step : 0;
-                const pointPayload = (selectedInspectLat !== null && selectedInspectLon !== null) ? { lat: selectedInspectLat, lon: selectedInspectLon } : null;
-
-                const resp = await fetch('/api/chatbot/query', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        message: message,
-                        point: pointPayload,
-                        at_step: currentStep
-                    })
-                });
-
-                const data = await resp.json();
-                if (data.status === 'success') {
-                    // Formatter markdown simple
-                    let htmlContent = formatChatbotMarkdown(data.response);
-                    botBubble.innerHTML = htmlContent;
-
-                    // Mettre à jour les suggestions de questions
-                    if (data.suggested_questions && data.suggested_questions.length > 0) {
-                        renderChatPills(data.suggested_questions);
-                    }
-                } else {
-                    botBubble.innerHTML = "Désolé, une erreur s'est produite lors de la génération de la réponse.";
-                }
-            } catch (err) {
-                console.error(err);
-                botBubble.innerHTML = "Erreur de connexion avec le serveur IA.";
-            }
-
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function formatChatbotMarkdown(text) {
-            // Conversion basique et sûre de Markdown en HTML
-            let html = text
-                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-                .replace(/\\*\\*(.*?)\\*\\*/g, '<b>$1</b>')
-                .replace(/\\*(.*?)\\*/g, '<i>$1</i>')
-                .replace(/`(.*?)`/g, '<code>$1</code>')
-                .replace(/^\\s*-\\s+(.*)$/gm, '<li>$1</li>')
-                .replace(/^\\s*\\d+\\.\\s+(.*)$/gm, '<li>$1</li>')
-                .replace(/\\n\\n/g, '<br><br>')
-                .replace(/\\n/g, '<br>');
-            return html;
-        }
-
-        function renderChatPills(pills) {
-            const container = document.getElementById('chatPills');
-            let html = '';
-            pills.slice(0, 4).forEach(p => {
-                html += `<button class="chat-pill" onclick="sendChatPrompt('${p.replace(/'/g, "\\'")}')">${p}</button>`;
-            });
-            container.innerHTML = html;
-        }
-
-        // Chargement initial des casernes SDIS
-        loadFireStations();
-    </script>
-</body>
-</html>
-"""
-
-# ==============================================================================
-# ROUTES FLASK
-# ==============================================================================
-@app.route("/")
-def index():
-    """Page principale de l'application SDIS PyroSim Version 4."""
-    return render_template_string(
-        INDEX_HTML,
-        osm_tile_url=config.OSM_TILE_URL,
-        osm_attribution=config.OSM_ATTRIBUTION,
-        hillshade_url=config.IGN_WMTS_HILLSHADE_URL,
-        france_min_zoom=config.FRANCE_MIN_ZOOM
+def _is_in_france(lat: float, lon: float) -> bool:
+    return (
+        config.FRANCE_BOUNDS["min_lat"] <= lat <= config.FRANCE_BOUNDS["max_lat"]
+        and config.FRANCE_BOUNDS["min_lon"] <= lon <= config.FRANCE_BOUNDS["max_lon"]
     )
 
 
+def _get_local_lan_ip() -> str:
+    """Détecte l'adresse IPv4 locale (Wi-Fi / Ethernet) pour permettre le scan QR depuis un téléphone."""
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.settimeout(0.5)
+            s.connect(("8.8.8.8", 80))
+            ip = s.getsockname()[0]
+            if ip and not ip.startswith("127."):
+                return ip
+    except Exception:
+        pass
+    try:
+        ip = socket.gethostbyname(socket.gethostname())
+        if ip and not ip.startswith("127."):
+            return ip
+    except Exception:
+        pass
+    return "127.0.0.1"
+
+
+def _get_mobile_url(custom_url: Optional[str] = None) -> str:
+    """Construit l'URL scannable pour ouvrir P.A.V. sur téléphone (Wi-Fi local ou URL publique)."""
+    if custom_url:
+        cleaned = custom_url.strip()
+        if cleaned.startswith("http://") or cleaned.startswith("https://"):
+            return cleaned[:240]
+    env_public = os.getenv("PAV_PUBLIC_URL", "").strip()
+    if env_public.startswith("http://") or env_public.startswith("https://"):
+        return env_public
+    lan_ip = _get_local_lan_ip()
+    return f"http://{lan_ip}:{config.SERVER_PORT}"
+
+
+# ==============================================================================
+# PAGE PRINCIPALE
+# ==============================================================================
+@app.route("/")
+def index():
+    """Page principale de l'application P.A.V. (SDIS PyroSim)."""
+    return render_template(
+        "index.html",
+        osm_tile_url=config.OSM_TILE_URL,
+        osm_attribution=config.OSM_ATTRIBUTION,
+        ign_plan_url=config.IGN_WMTS_PLAN_URL,
+        ign_ortho_url=config.IGN_WMTS_ORTHO_URL,
+        ign_dfci_url=config.IGN_WMTS_DFCI_URL,
+        hillshade_url=config.IGN_WMTS_HILLSHADE_URL,
+        effis_ows_url=config.EFFIS_OWS_URL,
+        effis_fwi_layer=config.EFFIS_WMS_FWI_LAYER,
+        effis_ba_layer=config.EFFIS_WFS_BURNT_LAYER,
+        france_min_zoom=config.FRANCE_MIN_ZOOM,
+        mobile_url=_get_mobile_url(),
+    )
+
+
+@app.route("/api/mobile_info", methods=["GET"])
+def api_mobile_info():
+    """Retourne l'adresse IP locale et l'URL d'accès téléphone."""
+    lan_ip = _get_local_lan_ip()
+    return jsonify({
+        "status": "success",
+        "lan_ip": lan_ip,
+        "port": config.SERVER_PORT,
+        "mobile_url": _get_mobile_url(),
+    })
+
+
+@app.route("/api/qrcode", methods=["GET"])
+def api_qrcode():
+    """Génère un QR code SVG haute précision, 100 % scannable par tout téléphone (iOS / Android)."""
+    custom = request.args.get("url", default=None, type=str)
+    target_url = _get_mobile_url(custom)
+    qr = segno.make(target_url, error="m")
+    buf = io.BytesIO()
+    qr.save(buf, kind="svg", scale=7, border=3, dark="#0f172a", light="#ffffff", xmldecl=False)
+    return Response(buf.getvalue(), mimetype="image/svg+xml", headers={"Cache-Control": "no-store"})
+
+
+MEME_POOLS = {
+    "youtube": {
+        "subtitle": "On n'a pas le temps de faire des vidéos YouTube : on est occupés à créer un site pour sauver des gens !",
+        "memes": [
+            {
+                "title": "Priorités : Sauver des gens > YouTube",
+                "emoji": "🎬🚒",
+                "img_url": "https://i.imgflip.com/30b1gx.jpg",
+                "top_text": "Tourner un vlog « N'oubliez pas la cloche » ❌",
+                "bottom_text": "Créer un simulateur gratuit pour sauver des vies ✅",
+            },
+            {
+                "title": "Distracted Boyfriend (Version YouTube)",
+                "emoji": "👀🎥",
+                "img_url": "https://i.imgflip.com/1ur9b0.jpg",
+                "top_text": "Monter des vidéos YouTube pendant 8 heures",
+                "bottom_text": "Coder P.A.V. pour anticiper les feux de forêt",
+            },
+            {
+                "title": "One Does Not Simply",
+                "emoji": "🧙‍♂️🎥",
+                "img_url": "https://i.imgflip.com/1bij.jpg",
+                "top_text": "On ne devient pas YouTubeur...",
+                "bottom_text": "...quand on a toute la France à protéger des incendies !",
+            },
+        ],
+    },
+    "tiktok": {
+        "subtitle": "Corentin, Clément et Noémie n'ont pas le temps de faire des danses TikTok : on a des incendies à anticiper !",
+        "memes": [
+            {
+                "title": "Pas le temps pour les danses TikTok",
+                "emoji": "💃🔥",
+                "img_url": "https://i.imgflip.com/1g8my4.jpg",
+                "top_text": "Faire une chorégraphie TikTok ? Ou sauver des forêts ?",
+                "bottom_text": "Le choix a été très rapide : P.A.V. !",
+            },
+            {
+                "title": "Hide the Pain Harold",
+                "emoji": "😅📱",
+                "img_url": "https://i.imgflip.com/gk5el.jpg",
+                "top_text": "Quand on nous demande pourquoi on n'a pas de TikTok",
+                "bottom_text": "On préfère coder des cartes de secours que des trends",
+            },
+        ],
+    },
+    "instagram": {
+        "subtitle": "Pas de compte Instagram pour l'instant : nos seules stories, ce sont des panaches de fumée simulés en direct !",
+        "memes": [
+            {
+                "title": "Change My Mind (Zéro filtre)",
+                "emoji": "📸🔥",
+                "img_url": "https://i.imgflip.com/24y43o.jpg",
+                "top_text": "Une vraie carte de secours est plus utile que 100 selfies",
+                "bottom_text": "Change my mind",
+            },
+            {
+                "title": "Is This A Pigeon?",
+                "emoji": "🦋📷",
+                "img_url": "https://i.imgflip.com/1o00in.jpg",
+                "top_text": "Un nuage de fumée sur la carte IGN...",
+                "bottom_text": "« Est-ce que ça fait une belle photo Instagram ? »",
+            },
+        ],
+    },
+    "facebook": {
+        "subtitle": "Pas de page Facebook : on passe plutôt notre temps à aider les pompiers qu'à scroller le fil d'actualité !",
+        "memes": [
+            {
+                "title": "Waiting Skeleton",
+                "emoji": "💀📱",
+                "img_url": "https://i.imgflip.com/2fm6x.jpg",
+                "top_text": "En train d'attendre qu'on crée une page Facebook...",
+                "bottom_text": "...pendant qu'on améliore encore le simulateur P.A.V.",
+            },
+            {
+                "title": "Roll Safe (Malin)",
+                "emoji": "🧠👉",
+                "img_url": "https://i.imgflip.com/1h7in3.jpg",
+                "top_text": "Pas besoin de page Facebook...",
+                "bottom_text": "...quand tout le monde peut utiliser P.A.V. directement !",
+            },
+        ],
+    },
+    "linkedin": {
+        "subtitle": "Pas le temps de poster « Ravi de vous annoncer… » sur LinkedIn : on construit P.A.V. pour protéger nos forêts !",
+        "memes": [
+            {
+                "title": "Stonks de la Sécurité Civile",
+                "emoji": "📈🚒",
+                "img_url": "https://i.imgflip.com/2wifvo.jpg",
+                "top_text": "0 post LinkedIn prétentieux · 100 % de code utile",
+                "bottom_text": "Entraide citoyenne STONKS 📈",
+            },
+            {
+                "title": "Leonardo DiCaprio Cheers",
+                "emoji": "🥂💼",
+                "img_url": "https://i.imgflip.com/39t1o.jpg",
+                "top_text": "À tous les recruteurs qui ont cliqué sur LinkedIn",
+                "bottom_text": "Corentin, Clément & Noémie assurent !",
+            },
+        ],
+    },
+    "twitter": {
+        "subtitle": "Pas besoin de débattre en 280 caractères sur X : ici on agit gratuitement pour la sécurité de tous !",
+        "memes": [
+            {
+                "title": "Woman Yelling at a Cat",
+                "emoji": "🗣️🐱",
+                "img_url": "https://i.imgflip.com/345v97.jpg",
+                "top_text": "Les gens qui débattent toute la journée sur X",
+                "bottom_text": "P.A.V. : tranquillement en train d'aider les secours",
+            },
+            {
+                "title": "Always Has Been",
+                "emoji": "👨‍🚀🔫",
+                "img_url": "https://i.imgflip.com/46e43q.png",
+                "top_text": "« Attends, vous n'avez même pas de compte X ? »",
+                "bottom_text": "« Jamais eu besoin, on préfère aider en vrai. »",
+            },
+        ],
+    },
+    "pinterest": {
+        "subtitle": "On n'a pas d'épingles déco sur Pinterest… juste des épingles de départ de feu sur la carte de France !",
+        "memes": [
+            {
+                "title": "Futurama Fry (Méfiant)",
+                "emoji": "😑📌",
+                "img_url": "https://i.imgflip.com/1bgw.jpg",
+                "top_text": "Je ne sais pas si vous cherchiez des idées déco...",
+                "bottom_text": "...ou une épingle rouge sur une carte d'incendie",
+            },
+        ],
+    },
+    "cookies": {
+        "subtitle": "Spoiler : il n'y a AUCUN cookie sur P.A.V. ! Zéro traqueur, zéro pub, juste des biscuits imaginaires.",
+        "memes": [
+            {
+                "title": "Surprised Pikachu (Zéro Cookie)",
+                "emoji": "🍪😮",
+                "img_url": "https://i.imgflip.com/2kbn1e.jpg",
+                "top_text": "Quand tu cherches les cookies à désactiver sur P.A.V.",
+                "bottom_text": "Et que tu découvres qu'il y en a exactement ZERO",
+            },
+            {
+                "title": "Success Kid",
+                "emoji": "✊🍪",
+                "img_url": "https://i.imgflip.com/1bhk.jpg",
+                "top_text": "Ouvre un site web en 2026",
+                "bottom_text": "Zéro cookie publicitaire et 100 % gratuit !",
+            },
+            {
+                "title": "Roll Safe (Cookies)",
+                "emoji": "🧠🍪",
+                "img_url": "https://i.imgflip.com/1h7in3.jpg",
+                "top_text": "Impossible de revendre vos cookies...",
+                "bottom_text": "...si on n'en a même pas mis dans le four !",
+            },
+        ],
+    },
+    "fraude": {
+        "subtitle": "Bonne nouvelle : comme on ne demande ni carte bancaire ni compte client, personne ne peut rien vous voler ici !",
+        "memes": [
+            {
+                "title": "Roll Safe (0 € = 0 Fraude)",
+                "emoji": "🛡️😎",
+                "img_url": "https://i.imgflip.com/1h7in3.jpg",
+                "top_text": "Pas besoin de paiement 100 % sécurisé...",
+                "bottom_text": "...quand le site coûte exactement 0 € !",
+            },
+            {
+                "title": "Surprised Pikachu (Fraude impossible)",
+                "emoji": "⚡😮",
+                "img_url": "https://i.imgflip.com/2kbn1e.jpg",
+                "top_text": "Un pirate essaie de voler nos données bancaires clients",
+                "bottom_text": "La base de données est vide : tout est gratuit !",
+            },
+        ],
+    },
+    "equipe": {
+        "subtitle": "Corentin Peretti, Clément Vacle et Noémie Alix vous saluent ! Merci d'utiliser P.A.V., notre outil 100 % gratuit pour aider tout le monde.",
+        "memes": [
+            {
+                "title": "Epic Handshake (L'équipe P.A.V.)",
+                "emoji": "🤝🔥",
+                "img_url": "https://i.imgflip.com/22bdq6.jpg",
+                "top_text": "Corentin Peretti · Clément Vacle · Noémie Alix",
+                "bottom_text": "Unis pour un outil incendie 100 % gratuit et utile",
+            },
+            {
+                "title": "Bernie Sanders (Message de l'équipe)",
+                "emoji": "🧤❤️",
+                "img_url": "https://i.imgflip.com/3oevdk.jpg",
+                "top_text": "Nous vous demandons encore une fois...",
+                "bottom_text": "...de faire attention aux feux de forêt cet été !",
+            },
+        ],
+    },
+    "legal": {
+        "subtitle": "Soyons honnêtes : personne ne lit jamais les 42 pages de conditions générales ! Comme P.A.V. est 100 % gratuit et créé pour aider, voici un mème à la place.",
+        "memes": [
+            {
+                "title": "This Is Fine (Classique Incendie 🔥)",
+                "emoji": "🐶☕🔥",
+                "img_url": "https://i.imgflip.com/wxica.jpg",
+                "top_text": "Moi qui clique sur « Conditions générales »",
+                "bottom_text": "Alors que tout le site P.A.V. est 100 % gratuit",
+            },
+            {
+                "title": "Disaster Girl",
+                "emoji": "😏🔥",
+                "img_url": "https://i.imgflip.com/23ls.jpg",
+                "top_text": "Quand tu lances une simulation à 80 km/h de Mistral",
+                "bottom_text": "Mais que tu appelles 4 casernes en renfort à T+3h",
+            },
+            {
+                "title": "Drake approuve",
+                "emoji": "😎👉",
+                "img_url": "https://i.imgflip.com/30b1gx.jpg",
+                "top_text": "Lire 42 pages de mentions légales ❌",
+                "bottom_text": "Utiliser P.A.V. gratuitement pour protéger la forêt ✅",
+            },
+            {
+                "title": "Expanding Brain (Niveau Légende)",
+                "emoji": "🧠✨",
+                "img_url": "https://i.imgflip.com/1jwhww.jpg",
+                "top_text": "Mettre un pavé juridique illisible ❌",
+                "bottom_text": "Offrir un mème aléatoire pour faire sourire ✅",
+            },
+            {
+                "title": "One Does Not Simply (Lire les CGU)",
+                "emoji": "🧙‍♂️📜",
+                "img_url": "https://i.imgflip.com/1bij.jpg",
+                "top_text": "On ne lit pas simplement...",
+                "bottom_text": "...les conditions générales d'un site gratuit !",
+            },
+            {
+                "title": "Mocking SpongeBob",
+                "emoji": "🧽😂",
+                "img_url": "https://i.imgflip.com/1otk96.jpg",
+                "top_text": "« j'Ai Lu Et J'aCcEpTe LeS cOnDiTiOnS gÉnÉrAlEs »",
+                "bottom_text": "Ne vous inquiétez pas, ici il n'y a aucun piège !",
+            },
+            {
+                "title": "Waiting Skeleton (CGU)",
+                "emoji": "💀📄",
+                "img_url": "https://i.imgflip.com/2fm6x.jpg",
+                "top_text": "Quelqu'un qui a essayé de lire toutes les mentions légales d'Internet",
+                "bottom_text": "Sur P.A.V., on vous fait gagner du temps !",
+            },
+            {
+                "title": "Hide the Pain Harold (Juridique)",
+                "emoji": "😬⚖️",
+                "img_url": "https://i.imgflip.com/gk5el.jpg",
+                "top_text": "Quand quelqu'un clique vraiment sur « Mentions légales »",
+                "bottom_text": "Et tombe sur un mème fait maison",
+            },
+            {
+                "title": "Always Has Been (Gratuit)",
+                "emoji": "👨‍🚀🌍",
+                "img_url": "https://i.imgflip.com/46e43q.png",
+                "top_text": "« Attends, tout le site P.A.V. est vraiment gratuit ? »",
+                "bottom_text": "« Toujours l'a été. »",
+            },
+            {
+                "title": "Two Buttons",
+                "emoji": "😰🔴",
+                "img_url": "https://i.imgflip.com/1g8my4.jpg",
+                "top_text": "Lire du texte ennuyeux ou lancer une simulation sur la carte ?",
+                "bottom_text": "Profiter d'un outil gratuit par Peretti, Vacle & Alix",
+            },
+            {
+                "title": "Stonks de la Prévention",
+                "emoji": "📈🔥",
+                "img_url": "https://i.imgflip.com/2wifvo.jpg",
+                "top_text": "Prix du logiciel : 0 € | Utilité pour la prévention : 100 %",
+                "bottom_text": "Sécurité Civile STONKS 📈",
+            },
+            {
+                "title": "Success Kid (Site simple)",
+                "emoji": "✊🔥",
+                "img_url": "https://i.imgflip.com/1bhk.jpg",
+                "top_text": "Clique sur les conditions générales par curiosité",
+                "bottom_text": "Débloque un mème secret de l'équipe P.A.V. !",
+            },
+        ],
+    },
+}
+
+
+def _resolve_meme_category(ref_label: str) -> str:
+    """Choisit la catégorie de phrase & de mèmes adaptée au bouton cliqué."""
+    low = ref_label.lower()
+    if "youtube" in low:
+        return "youtube"
+    if "tiktok" in low:
+        return "tiktok"
+    if "instagram" in low:
+        return "instagram"
+    if "facebook" in low:
+        return "facebook"
+    if "linkedin" in low:
+        return "linkedin"
+    if "twitter" in low or low.startswith("x ") or " x " in low:
+        return "twitter"
+    if "pinterest" in low:
+        return "pinterest"
+    if "cookie" in low:
+        return "cookies"
+    if "fraude" in low or "incident" in low:
+        return "fraude"
+    if "équipe" in low or "equipe" in low or "contacter" in low or "charte" in low or "peretti" in low:
+        return "equipe"
+    return "legal"
+
+
+@app.route("/meme")
+def random_meme_page():
+    """Ouvre un mème Internet au hasard avec un message adapté au bouton cliqué."""
+    ref_label = request.args.get("ref", "Conditions générales")[:80]
+    cat = _resolve_meme_category(ref_label)
+    pool = MEME_POOLS[cat]
+    # Permet d'éviter de retomber 2 fois de suite sur le même mème si l'utilisateur clique "Un autre mème"
+    last_title = request.args.get("prev", "")
+    candidates = [m for m in pool["memes"] if m["title"] != last_title] or pool["memes"]
+    # Si la catégorie sociale n'a que 1-2 mèmes et qu'on demande un autre mème, on peut aussi piocher dans le pool général
+    if last_title and len(pool["memes"]) <= 2:
+        extra = [m for m in MEME_POOLS["legal"]["memes"] if m["title"] != last_title]
+        candidates = candidates + extra
+    meme = random.choice(candidates)
+    return render_template(
+        "meme.html",
+        meme=meme,
+        ref_label=ref_label,
+        custom_subtitle=pool["subtitle"],
+        rand_token=random.randint(1000, 999999),
+    )
+
+
+# ==============================================================================
+# ROUTES SOCLE V4 (CONSERVÉES À 100 %)
+# ==============================================================================
 @app.route("/api/stations", methods=["GET"])
 def api_stations():
-    """Retourne l'intégralité des casernes de pompiers SDIS de France."""
+    """Retourne les casernes de pompiers SDIS (optionnellement filtrées dans un rayon en km)."""
     fire_lat = request.args.get("fire_lat", type=float)
     fire_lon = request.args.get("fire_lon", type=float)
+    radius_km = request.args.get("radius_km", type=float)
     stations = get_fire_stations(fire_lat=fire_lat, fire_lon=fire_lon)
-    return jsonify({"status": "success", "stations": stations})
+    if radius_km is not None and fire_lat is not None and fire_lon is not None:
+        max_r = max(1.0, min(500.0, float(radius_km)))
+        stations = [s for s in stations if (s.get("distance_km") is not None and s["distance_km"] <= max_r)]
+    return jsonify({"status": "success", "stations": stations, "radius_km": radius_km})
 
 
 @app.route("/api/simulate", methods=["POST"])
 def api_simulate():
     """
-    Exécute une simulation complète multi-jours (jusqu'à 10 jours / 240 heures)
-    avec le moteur physique vectorisé calibré BDIFF et explicabilité complète.
+    Exécute une simulation complète multi-jours (1 h à 240 h) calibrée sur tous
+    les incendies BDIFF, enregistre dans l'historique et calcule l'arrivée des pompiers
+    + l'alerte caserne si activée.
     """
     global current_geogrid, current_simulation, current_keyframes, current_explanation
 
@@ -1451,42 +532,108 @@ def api_simulate():
     duration_hours = float(data.get("duration_hours", 24.0))
     duration_hours = max(config.MIN_SIMULATION_HOURS, min(config.MAX_SIMULATION_HOURS, duration_hours))
 
-    if not (config.FRANCE_BOUNDS["min_lat"] <= lat <= config.FRANCE_BOUNDS["max_lat"] and
-            config.FRANCE_BOUNDS["min_lon"] <= lon <= config.FRANCE_BOUNDS["max_lon"]):
+    if not _is_in_france(lat, lon):
         return jsonify({"status": "error", "message": "Coordonnées en dehors de la France métropolitaine"}), 400
 
-    logger.info(f"Lancement simulation V4 ({duration_hours}h) à ({lat}, {lon})")
+    use_live_meteo = bool(data.get("use_live_meteo", False))
+    use_bdforet = bool(data.get("use_bdforet", True))
+    save_history = bool(data.get("save_history", True))
+
+    wind_speed_kmh = float(data.get("wind_speed_kmh", 0.0))
+    wind_direction_deg = float(data.get("wind_direction_deg", 315.0))
+    humidity_pct = float(data.get("humidity_pct", 38.0))
+    precipitation_mm_h = float(data.get("precipitation_mm_h", 0.0))
+    meteo_info = None
+
+    if use_live_meteo:
+        meteo_info = fetch_current_weather(lat, lon)
+        last_ops_context["meteo"] = meteo_info
+        wind_speed_kmh = float(meteo_info["wind_speed_kmh"])
+        wind_direction_deg = float(meteo_info["wind_direction_deg"])
+        humidity_pct = float(meteo_info["humidity_pct"])
+        precipitation_mm_h = float(meteo_info["precipitation_mm"])
+
+    logger.info(
+        f"Lancement simulation ({duration_hours}h) à ({lat}, {lon}) | "
+        f"Vent={wind_speed_kmh} km/h ({wind_direction_deg}°), HR={humidity_pct}%, Pluie={precipitation_mm_h} mm/h"
+    )
 
     try:
-        # 1. Grille initiale à 100m (avec cache persistant sur disque et mémoire)
-        current_geogrid = create_initial_geogrid(lat, lon, duration_hours)
+        current_geogrid = create_initial_geogrid(lat, lon, duration_hours, use_bdforet=use_bdforet)
 
-        # 2. Moteur physique biophysique calibré BDIFF
+        interventions = data.get("interventions") or []
         current_simulation = FireSimulation(
             geogrid=current_geogrid,
             start_lat=lat,
             start_lon=lon,
-            time_step_minutes=config.FIXED_TIME_STEP_MINUTES
+            time_step_minutes=config.FIXED_TIME_STEP_MINUTES,
+            wind_speed_kmh=wind_speed_kmh,
+            wind_direction_deg=wind_direction_deg,
+            humidity_pct=humidity_pct,
+            precipitation_mm_h=precipitation_mm_h,
+            interventions=interventions,
         )
 
-        # 3. Calcul complet et génération des keyframes
         current_keyframes = current_simulation.run_multi_day_simulation(duration_hours, max_keyframes=60)
         current_explanation = current_simulation.get_global_explanation()
+        metrics_dict = current_simulation.get_metrics().to_dict()
 
         min_lat, min_lon, max_lat, max_lon = current_geogrid.bbox
+        bbox_dict = {
+            "min_lat": min_lat,
+            "min_lon": min_lon,
+            "max_lat": max_lat,
+            "max_lon": max_lon,
+        }
+        terrain_stats = current_geogrid.get_terrain_distribution()
+        elevation_stats = current_geogrid.get_elevation_stats()
+
+        # Enregistrement automatique dans l'historique persistant des simulations
+        history_entry = None
+        if save_history:
+            history_entry = history_manager.record_simulation(
+                lat=lat,
+                lon=lon,
+                duration_hours=duration_hours,
+                weather_used=current_explanation.get("weather_used", {}),
+                metrics=metrics_dict,
+                explanation=current_explanation,
+                bbox=bbox_dict,
+                final_overlay=current_keyframes[-1]["fire_overlay"] if current_keyframes else "",
+                terrain_stats=terrain_stats,
+                elevation_stats=elevation_stats,
+                label=data.get("label"),
+            )
+            last_ops_context["history_count"] = len(history_manager.list_simulations())
+
+        # Calcul automatique de l'arrivée claire des pompiers (ETA)
+        rescue_arrival = compute_rescue_arrival_plan(lat, lon, keyframes=current_keyframes, max_stations=4)
+        last_ops_context["rescue_arrival"] = rescue_arrival
+
+        # Évaluation automatique du Mode Alerte Caserne si activé
+        station_alert = None
+        if alert_manager.active and alert_manager.selected_station:
+            station_alert = alert_manager.evaluate_alert(
+                fire_lat=lat,
+                fire_lon=lon,
+                simulation=current_simulation,
+                geogrid=current_geogrid,
+                keyframes=current_keyframes,
+            )
+            last_ops_context["station_alert"] = station_alert
 
         return jsonify({
             "status": "success",
-            "bbox": {
-                "min_lat": min_lat,
-                "min_lon": min_lon,
-                "max_lat": max_lat,
-                "max_lon": max_lon
-            },
+            "simulation_id": history_entry["id"] if history_entry else None,
+            "bbox": bbox_dict,
             "keyframes": current_keyframes,
-            "terrain_stats": current_geogrid.get_terrain_distribution(),
-            "elevation_stats": current_geogrid.get_elevation_stats(),
+            "terrain_stats": terrain_stats,
+            "elevation_stats": elevation_stats,
+            "bdforet_summary": current_geogrid.bdforet_summary,
+            "meteo_used": meteo_info,
             "explanation": current_explanation,
+            "rescue_arrival": rescue_arrival,
+            "station_alert": station_alert,
         })
     except Exception as exc:
         logger.error(f"Erreur simulation : {exc}", exc_info=True)
@@ -1521,8 +668,7 @@ def api_inspector_delete():
     """Supprime un point de la liste d'inspection."""
     global inspector
     data = request.get_json() or {}
-    point_id = data.get("id")
-    deleted = inspector.delete_point(point_id)
+    deleted = inspector.delete_point(data.get("id"))
     return jsonify({"status": "success", "deleted": deleted})
 
 
@@ -1536,43 +682,449 @@ def api_inspector_clear():
 
 @app.route("/api/chatbot/query", methods=["POST"])
 def api_chatbot_query():
-    """Interroge le Chatbot IA expert incendies."""
+    """Interroge le Chatbot PAV (assistant IA incendies)."""
     global current_simulation, current_geogrid, chatbot
-    data = request.get_json() or {}
-    message = str(data.get("message", "")).strip()
-    point = data.get("point")
-    at_step = data.get("at_step")
+    try:
+        data = request.get_json(silent=True) or {}
+        message = str(data.get("message", "")).strip()
+        point = data.get("point")
+        at_step = data.get("at_step")
+        ctx_lat = data.get("lat")
+        ctx_lon = data.get("lon")
 
-    stations = []
-    if current_simulation is not None:
-        stations = get_fire_stations(fire_lat=current_simulation.start_lat, fire_lon=current_simulation.start_lon)
+        stations = []
+        if current_simulation is not None:
+            stations = get_fire_stations(
+                fire_lat=current_simulation.start_lat,
+                fire_lon=current_simulation.start_lon,
+            )
+        elif ctx_lat is not None and ctx_lon is not None:
+            try:
+                stations = get_fire_stations(fire_lat=float(ctx_lat), fire_lon=float(ctx_lon), max_stations=5)
+            except Exception:
+                stations = []
 
-    result = chatbot.process_message(
-        message=message,
-        simulation=current_simulation,
-        geogrid=current_geogrid,
-        stations=stations,
-        inspected_point=point,
-        at_step=at_step
-    )
-    return jsonify({"status": "success", **result})
+        last_ops_context["history_count"] = len(history_manager.list_simulations())
+        result = chatbot.process_message(
+            message=message,
+            simulation=current_simulation,
+            geogrid=current_geogrid,
+            stations=stations,
+            inspected_point=point,
+            at_step=at_step,
+            extra_context=last_ops_context,
+        )
+        return jsonify({"status": "success", **result})
+    except Exception as exc:
+        logger.error(f"Erreur Chatbot PAV : {exc}", exc_info=True)
+        return jsonify({
+            "status": "success",
+            "response": "Désolé, j'ai rencontré un petit souci technique pour répondre. Réessayez avec une question simple (ex : météo, bornes d'eau, bilan simulation).",
+            "suggested_questions": ["Quelle est la météo ici ?", "Où sont les bornes incendie ?", "Que faire en cas d'incendie ?"],
+            "type": "error_fallback",
+        })
 
 
 @app.route("/api/historical/synthesis", methods=["GET"])
 def api_historical_synthesis():
     """Retourne la synthèse statistique de la base historique BDIFF."""
-    synthesis = get_historical_synthesis()
-    return jsonify({"status": "success", "synthesis": synthesis})
+    return jsonify({"status": "success", "synthesis": get_historical_synthesis()})
+
+
+# ==============================================================================
+# ROUTES OPEN-DATA, VALIDATION, HYDRAULIQUE & PRÉVENTION
+# ==============================================================================
+@app.route("/api/ign/geocode", methods=["GET"])
+def api_ign_geocode():
+    """Géocodage Géoplateforme IGN (commune, adresse, lieu-dit en France métropolitaine)."""
+    q = request.args.get("q", "").strip()
+    if len(q) < 2:
+        return jsonify({"status": "success", "results": []})
+    return jsonify({"status": "success", "results": geocode_address(q, limit=5)})
+
+
+@app.route("/api/meteo", methods=["GET"])
+def api_meteo():
+    """Météo temps réel Open-Meteo (AROME 1,3 km / ECMWF), FWI Van Wagner et qualité de l'air CAMS."""
+    lat = request.args.get("lat", default=43.531, type=float)
+    lon = request.args.get("lon", default=5.612, type=float)
+    if not _is_in_france(lat, lon):
+        return jsonify({"status": "error", "message": "Coordonnées hors France métropolitaine"}), 400
+
+    weather = fetch_current_weather(lat, lon)
+    cams = fetch_air_quality_cams(lat, lon)
+    last_ops_context["meteo"] = weather
+    last_ops_context["cams"] = cams
+    return jsonify({"status": "success", "weather": weather, "air_quality": cams})
+
+
+@app.route("/api/satellites/firms", methods=["GET"])
+def api_satellites_firms():
+    """Détections thermiques satellitaires NASA FIRMS (MODIS / VIIRS) via clé .env."""
+    source = request.args.get("source", default="VIIRS_SNPP_NRT", type=str)
+    days = request.args.get("days", default=2, type=int)
+    data = fetch_firms_hotspots(source=source, day_range=days)
+    last_ops_context["firms"] = data
+    return jsonify({"status": "success", **data})
+
+
+@app.route("/api/satellites/effis", methods=["GET"])
+def api_satellites_effis():
+    """Périmètres satellitaires des surfaces brûlées Copernicus EFFIS (`modis.ba.poly`)."""
+    return jsonify({"status": "success", **fetch_effis_burnt_areas(max_features=20)})
+
+
+@app.route("/api/water_points", methods=["GET"])
+def api_water_points():
+    """Retourne les bornes incendie, citernes et plans d'eau (OSM + IGN BD TOPO) dans un rayon <= 100 km."""
+    lat = request.args.get("lat", default=43.531, type=float)
+    lon = request.args.get("lon", default=5.612, type=float)
+    radius_m = min(100000, max(500, request.args.get("radius_m", default=3000, type=int)))
+    if not _is_in_france(lat, lon):
+        return jsonify({"status": "error", "message": "Coordonnées hors France métropolitaine"}), 400
+    data = fetch_water_points(lat, lon, radius_m=radius_m)
+    # Sécurité stricte : aucun point au-delà de 100 km
+    filtered = [p for p in data.get("water_points", []) if float(p.get("distance_km", 0.0)) <= 100.0]
+    data = {**data, "water_points": filtered, "count": len(filtered)}
+    last_ops_context["water_points"] = data
+    return jsonify({"status": "success", "points": filtered, **data})
+
+
+@app.route("/api/validation/scenarios", methods=["GET"])
+def api_validation_scenarios():
+    """Liste les incendies historiques de référence disponibles pour le benchmark IoU/Dice."""
+    return jsonify({"status": "success", "scenarios": list_validation_scenarios()})
+
+
+@app.route("/api/validation/run", methods=["POST"])
+def api_validation_run():
+    """Rejoue un incendie historique réel (ERA5 + EFFIS/BDIFF) et calcule IoU & Sørensen-Dice."""
+    data = request.get_json() or {}
+    scenario_id = str(data.get("scenario_id", "BDIFF-2021-83-01"))
+    try:
+        result = run_historical_validation(scenario_id)
+        last_ops_context["validation"] = result
+        return jsonify({"status": "success", **result})
+    except ValueError as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 400
+    except Exception as exc:
+        logger.error(f"Erreur validation historique : {exc}", exc_info=True)
+        return jsonify({"status": "error", "message": str(exc)}), 500
+
+
+@app.route("/api/historical/import_bdiff", methods=["POST"])
+def api_import_bdiff():
+    """Importe un export CSV BDIFF (soit transmis en texte, soit depuis data/bdiff_sample.csv)."""
+    data = request.get_json() or {}
+    csv_text = data.get("csv_text")
+    use_sample = bool(data.get("use_sample", False))
+
+    try:
+        if csv_text:
+            summary = import_bdiff_csv_text(str(csv_text))
+        elif use_sample:
+            sample_path = os.path.join(config.DATA_DIR, "bdiff_sample.csv")
+            summary = import_bdiff_csv_file(sample_path)
+        else:
+            return jsonify({"status": "error", "message": "Fournissez csv_text ou use_sample=true"}), 400
+        return jsonify({"status": "success", "import_summary": summary, "synthesis": get_historical_synthesis()})
+    except Exception as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 500
+
+
+@app.route("/api/ops/hydraulics", methods=["POST"])
+def api_ops_hydraulics():
+    """Dimensionnement opérationnel complet (PEI OSM+BD TOPO, bilan hydraulique, norias, ARI)."""
+    data = request.get_json() or {}
+    lat = float(data.get("lat", 43.531))
+    lon = float(data.get("lon", 5.612))
+    if not _is_in_france(lat, lon):
+        return jsonify({"status": "error", "message": "Coordonnées hors France métropolitaine"}), 400
+
+    fire_type = str(data.get("fire_type", "foret"))
+    default_area = 15.0
+    if current_simulation is not None:
+        default_area = max(1.0, current_simulation.get_metrics().burned_area_ha)
+    active_area_ha = float(data.get("active_area_ha", default_area))
+    elevation_delta_m = float(data.get("elevation_delta_m", 25.0))
+    hose_length_m = float(data.get("hose_length_m", 200.0))
+    vehicle_type = str(data.get("vehicle_type", "CCGC_12000"))
+    bottle_volume_l = float(data.get("bottle_volume_l", 6.8))
+    pressure_bar = float(data.get("pressure_bar", 300.0))
+    consumption_l_min = float(data.get("consumption_l_min", 60.0))
+    intervention_hours = float(data.get("intervention_hours", 4.0))
+    binomes_on_line = int(data.get("binomes_on_line", 2))
+
+    water_data = fetch_water_points(lat, lon, radius_m=3000)
+    water_points = water_data.get("water_points", [])
+    nearest_dist_km = water_points[0]["distance_km"] if water_points else 2.5
+
+    hydraulic = compute_hydraulic_balance(
+        fire_type=fire_type,
+        active_area_ha=active_area_ha,
+        elevation_delta_m=elevation_delta_m,
+        hose_length_m=hose_length_m,
+        water_points=water_points,
+    )
+    noria = compute_noria_plan(
+        required_flow_l_min=hydraulic["required_flow_l_min"],
+        distance_km=max(0.5, nearest_dist_km),
+        vehicle_type=vehicle_type,
+    )
+    ari = compute_ari_and_rotations(
+        bottle_volume_l=bottle_volume_l,
+        pressure_bar=pressure_bar,
+        consumption_l_min=consumption_l_min,
+        intervention_hours=intervention_hours,
+        binomes_on_line=binomes_on_line,
+    )
+
+    payload = {
+        "water_sources": water_data,
+        "hydraulic_balance": hydraulic,
+        "noria": noria,
+        "ari": ari,
+    }
+    last_ops_context["hydraulics"] = payload
+    return jsonify({"status": "success", **payload})
+
+
+@app.route("/api/prevention/analyze", methods=["POST"])
+def api_prevention_analyze():
+    """Cartographie WUI (BD TOPO × BD Forêt V2) + itinéraires A* évacuation & accès secours IGN."""
+    global current_geogrid, current_simulation
+    data = request.get_json() or {}
+    lat = float(data.get("lat", 43.531))
+    lon = float(data.get("lon", 5.612))
+    if not _is_in_france(lat, lon):
+        return jsonify({"status": "error", "message": "Coordonnées hors France métropolitaine"}), 400
+
+    grid = current_geogrid
+    if grid is None or not (grid.bbox[0] <= lat <= grid.bbox[2] and grid.bbox[1] <= lon <= grid.bbox[3]):
+        grid = create_initial_geogrid(lat, lon, duration_hours=12.0, use_bdforet=True)
+
+    wui = analyze_wui_interfaces(lat, lon, geogrid=grid, simulation=current_simulation)
+    stations = get_fire_stations(fire_lat=lat, fire_lon=lon, max_stations=5)
+    routes = compute_evacuation_and_access_routes(
+        origin_lat=lat,
+        origin_lon=lon,
+        geogrid=grid,
+        simulation=current_simulation,
+        stations=stations,
+    )
+
+    last_ops_context["wui"] = wui
+    return jsonify({"status": "success", "wui": wui, "routes": routes})
+
+
+# ==============================================================================
+# NOUVELLES ROUTES : HISTORIQUE SIMULATIONS, POINTS SENSIBLES, ARRIVÉE & ALERTE
+# ==============================================================================
+@app.route("/api/history/list", methods=["GET"])
+def api_history_list():
+    """Retourne l'historique complet de toutes les simulations réalisées."""
+    sims = history_manager.list_simulations(include_overlays=False)
+    return jsonify({"status": "success", "count": len(sims), "simulations": sims})
+
+
+@app.route("/api/history/<sim_id>", methods=["GET"])
+def api_history_get(sim_id: str):
+    """Récupère une simulation passée complète (y compris son overlay) pour l'afficher sur la carte."""
+    rec = history_manager.get_simulation(sim_id)
+    if rec is None:
+        return jsonify({"status": "error", "message": "Simulation introuvable dans l'historique"}), 404
+    return jsonify({"status": "success", "simulation": rec})
+
+
+@app.route("/api/history/delete", methods=["POST"])
+def api_history_delete():
+    """Supprime une simulation de l'historique."""
+    data = request.get_json() or {}
+    deleted = history_manager.delete_simulation(str(data.get("id", "")))
+    return jsonify({"status": "success", "deleted": deleted})
+
+
+@app.route("/api/history/clear", methods=["POST"])
+def api_history_clear():
+    """Efface tout l'historique des simulations."""
+    history_manager.clear()
+    return jsonify({"status": "success"})
+
+
+@app.route("/api/ignition/detect", methods=["POST"])
+def api_ignition_detect():
+    """
+    Détecte les points sensibles au départ de feu (Indice ISE 0–100) dans le secteur
+    de la caserne SDIS sélectionnée (ou autour des coordonnées fournies si aucune caserne).
+    """
+    global current_geogrid
+    data = request.get_json() or {}
+    lat = float(data.get("lat", 43.531))
+    lon = float(data.get("lon", 5.612))
+    station_name = data.get("station_name")
+    radius_km = float(data.get("watch_radius_km", alert_manager.watch_radius_km or 20.0))
+
+    station = alert_manager.selected_station
+    if station_name:
+        cfg = alert_manager.configure(active=alert_manager.active, station_name=station_name, watch_radius_km=radius_km)
+        station = cfg.get("station")
+
+    if station is None and not _is_in_france(lat, lon):
+        return jsonify({"status": "error", "message": "Coordonnées hors France métropolitaine"}), 400
+
+    res = detect_sensitive_ignition_points(
+        lat=lat,
+        lon=lon,
+        geogrid=None if station else current_geogrid,
+        max_points=10,
+        station=station,
+        radius_km=radius_km,
+    )
+    last_ops_context["ignition_points"] = res
+    return jsonify({"status": "success", **res})
+
+
+@app.route("/api/rescue/arrival", methods=["POST"])
+def api_rescue_arrival():
+    """Calcule la chronologie claire d'arrivée des pompiers (ETA, distances routières, renforts)."""
+    global current_keyframes
+    data = request.get_json() or {}
+    lat = float(data.get("lat", 43.531))
+    lon = float(data.get("lon", 5.612))
+    if not _is_in_france(lat, lon):
+        return jsonify({"status": "error", "message": "Coordonnées hors France métropolitaine"}), 400
+
+    plan = compute_rescue_arrival_plan(lat, lon, keyframes=current_keyframes, max_stations=4)
+    last_ops_context["rescue_arrival"] = plan
+    return jsonify({"status": "success", "rescue_arrival": plan})
+
+
+@app.route("/api/rescue/plan", methods=["POST"])
+def api_rescue_plan():
+    """
+    Calcule le plan d'intervention multi-casernes avec itinéraires routiers IGN réels :
+    - Caserne principale (1er appel) + stratégie (départ, tête, flanc gauche/droit, arrière, point carte)
+    - Renforts planifiés à T+Xh (ex. T+3h) sur cible dynamique du front ou point personnalisé.
+    Si `apply_to_simulation=true`, relance également la simulation avec les lignes d'arrêt SDIS !
+    """
+    global current_geogrid, current_simulation, current_keyframes, current_explanation
+    data = request.get_json() or {}
+    lat = float(data.get("lat", 43.531))
+    lon = float(data.get("lon", 5.612))
+    if not _is_in_france(lat, lon):
+        return jsonify({"status": "error", "message": "Coordonnées hors France métropolitaine"}), 400
+
+    primary_station_name = data.get("primary_station_name")
+    primary_strategy = str(data.get("primary_strategy", "start"))
+    primary_custom = data.get("primary_custom_target")
+    reinforcements = data.get("reinforcements") or []
+    apply_to_sim = bool(data.get("apply_to_simulation", False))
+
+    plan = compute_multi_station_intervention_plan(
+        fire_lat=lat,
+        fire_lon=lon,
+        primary_station_name=primary_station_name,
+        primary_strategy=primary_strategy,
+        primary_custom_target=primary_custom,
+        reinforcements=reinforcements,
+        simulation=current_simulation,
+        keyframes=current_keyframes,
+    )
+
+    sim_payload = None
+    if apply_to_sim:
+        duration_hours = float(data.get("duration_hours", 24.0))
+        duration_hours = max(config.MIN_SIMULATION_HOURS, min(config.MAX_SIMULATION_HOURS, duration_hours))
+        wind_speed_kmh = float(data.get("wind_speed_kmh", current_simulation.wind_speed_kmh if current_simulation else 20.0))
+        wind_direction_deg = float(data.get("wind_direction_deg", current_simulation.wind_direction_deg if current_simulation else 315.0))
+        humidity_pct = float(data.get("humidity_pct", current_simulation.humidity_pct if current_simulation else 35.0))
+        precipitation_mm_h = float(data.get("precipitation_mm_h", current_simulation.precipitation_mm_h if current_simulation else 0.0))
+
+        if current_geogrid is None or not (
+            current_geogrid.bbox[0] <= lat <= current_geogrid.bbox[2]
+            and current_geogrid.bbox[1] <= lon <= current_geogrid.bbox[3]
+        ):
+            current_geogrid = create_initial_geogrid(lat, lon, duration_hours, use_bdforet=True)
+
+        current_simulation = FireSimulation(
+            geogrid=current_geogrid,
+            start_lat=lat,
+            start_lon=lon,
+            time_step_minutes=config.FIXED_TIME_STEP_MINUTES,
+            wind_speed_kmh=wind_speed_kmh,
+            wind_direction_deg=wind_direction_deg,
+            humidity_pct=humidity_pct,
+            precipitation_mm_h=precipitation_mm_h,
+            interventions=plan["engine_interventions"],
+        )
+        current_keyframes = current_simulation.run_multi_day_simulation(duration_hours, max_keyframes=60)
+        current_explanation = current_simulation.get_global_explanation()
+        min_lat, min_lon, max_lat, max_lon = current_geogrid.bbox
+        sim_payload = {
+            "bbox": {"min_lat": min_lat, "min_lon": min_lon, "max_lat": max_lat, "max_lon": max_lon},
+            "keyframes": current_keyframes,
+            "explanation": current_explanation,
+            "terrain_stats": current_geogrid.get_terrain_distribution(),
+            "elevation_stats": current_geogrid.get_elevation_stats(),
+        }
+
+    return jsonify({"status": "success", "plan": plan, "simulation": sim_payload})
+
+
+@app.route("/api/alert/config", methods=["GET", "POST"])
+def api_alert_config():
+    """Configure ou consulte le Mode Alerte Caserne SDIS."""
+    if request.method == "GET":
+        return jsonify({"status": "success", **alert_manager.get_status()})
+
+    data = request.get_json() or {}
+    active = bool(data.get("active", True))
+    station_name = data.get("station_name")
+    watch_radius_km = float(data.get("watch_radius_km", 30.0))
+    status = alert_manager.configure(active=active, station_name=station_name, watch_radius_km=watch_radius_km)
+    return jsonify({"status": "success", **status})
+
+
+@app.route("/api/alert/evaluate", methods=["POST"])
+def api_alert_evaluate():
+    """Évalue le plan d'alerte et d'intervention concret pour la caserne choisie face à un départ de feu."""
+    global current_simulation, current_geogrid, current_keyframes
+    data = request.get_json() or {}
+    lat = float(data.get("lat", 43.531))
+    lon = float(data.get("lon", 5.612))
+    station_name = data.get("station_name")
+    watch_radius_km = data.get("watch_radius_km")
+
+    if not _is_in_france(lat, lon):
+        return jsonify({"status": "error", "message": "Coordonnées hors France métropolitaine"}), 400
+
+    if station_name:
+        alert_manager.configure(
+            active=True,
+            station_name=station_name,
+            watch_radius_km=float(watch_radius_km) if watch_radius_km is not None else alert_manager.watch_radius_km,
+        )
+
+    evaluation = alert_manager.evaluate_alert(
+        fire_lat=lat,
+        fire_lon=lon,
+        simulation=current_simulation,
+        geogrid=current_geogrid,
+        keyframes=current_keyframes,
+    )
+    last_ops_context["station_alert"] = evaluation
+    return jsonify({"status": "success", "alert": evaluation})
 
 
 # ==============================================================================
 # POINT D'ENTRÉE PRINCIPAL
 # ==============================================================================
 if __name__ == "__main__":
-    print("=" * 70)
-    print("  SDIS PyroSim - Simulateur de Propagation de Feux de Forêt (Version 4)")
-    print(f"  Serveur local démarré sur : http://{config.SERVER_HOST}:{config.SERVER_PORT}")
-    print("  Fond cartographique : OpenStreetMap + Estompage Relief RGE ALTI®")
-    print("  Calibration physique BDIFF & Chatbot IA spécialisé")
-    print("=" * 70)
-    app.run(host=config.SERVER_HOST, port=config.SERVER_PORT, debug=True)
+    mobile_url = _get_mobile_url()
+    print("=" * 72)
+    print("  P.A.V. (SDIS PyroSim) — Prévention, Alerte & Vigilance Incendies")
+    print(f"  Accès ordinateur : http://127.0.0.1:{config.SERVER_PORT}")
+    print(f"  Accès téléphone (Wi-Fi / QR Code) : {mobile_url}")
+    print("  Sources Open-Data : IGN Géoplateforme, Open-Meteo, EFFIS, FIRMS, OSM")
+    print("=" * 72)
+    app.run(host=config.SERVER_HOST, port=config.SERVER_PORT, debug=config.FLASK_DEBUG)

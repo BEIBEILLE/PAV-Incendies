@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#dc2626">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>P.A.V. — Prévention, Alerte & Vigilance Incendies | SDIS PyroSim</title>
+    <!-- Google Fonts : Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Feuille de style applicative -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+    <!-- =================================================================== -->
+    <!-- BARRE DE NAVIGATION SUPÉRIEURE — IDENTITÉ P.A.V.                    -->
+    <!-- =================================================================== -->
+    <header class="pav-navbar">
+        <div class="pav-brand" onclick="scrollToSection('heroMapSection')">
+            <div class="pav-logo-mark">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+            <div class="pav-brand-text">
+                <div class="pav-brand-title">P.A.V. <span class="pav-brand-tag">100% Gratuit</span></div>
+                <div class="pav-brand-sub">Prévention · Alerte · Vigilance — Corentin Peretti · Clément Vacle · Noémie Alix</div>
+            </div>
+        </div>
+
+        <!-- Recherche simple d'une ville ou d'une adresse -->
+        <div class="pav-search-wrap">
+            <div class="geocode-bar">
+                <i class="fa-solid fa-magnifying-glass geocode-prefix-icon"></i>
+                <input type="text" id="geocodeInput" class="geocode-input" placeholder="Chercher une ville, une forêt ou une adresse..." onkeydown="if(event.key==='Enter') searchIGNLocation()">
+                <button class="geocode-btn" onclick="searchIGNLocation()" title="Trouver ce lieu sur la carte">
+                    Chercher
+                </button>
+            </div>
+            <div id="geocodeResults" class="geocode-results" style="display:none;"></div>
+        </div>
+
+        <nav class="pav-nav-links">
+            <button class="pav-nav-btn" onclick="scrollToSection('heroMapSection')">
+                <i class="fa-solid fa-map"></i> Carte
+            </button>
+            <button class="pav-nav-btn" onclick="scrollToSection('analyticsSection')">
+                <i class="fa-solid fa-chart-area"></i> Graphiques
+            </button>
+            <button class="pav-nav-btn" onclick="scrollToSection('workspaceSection')">
+                <i class="fa-solid fa-toolbox"></i> Outils
+            </button>
+            <button class="pav-nav-btn pav-nav-qr-btn" id="btnOpenMobileQr" onclick="toggleMobileQrModal(true)" title="Scanner le QR Code pour ouvrir P.A.V. sur téléphone">
+                <i class="fa-solid fa-qrcode"></i> Téléphone
+            </button>
+            <span class="badge" id="headerAlertBadge">Sécurité Civile</span>
+        </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1 : GRANDE CARTE INTERACTIVE + PETIT ONGLET LANCEMENT       -->
+    <!-- =================================================================== -->
+    <section class="hero-map-section" id="heroMapSection">
+        <div id="map"></div>
+
+        <!-- Bandeau temporaire uniquement lorsqu'un mode de sélection carte spécial est actif -->
+        <div id="activePickModeChip" class="pick-mode-chip map-floating-chip" style="display:none;">
+            <span id="activePickModeText"><i class="fa-solid fa-crosshairs"></i> Cliquez sur la carte...</span>
+            <button class="pick-cancel-btn" onclick="resetMapClickMode()">Terminer</button>
+        </div>
+
+        <!-- Guide discret flottant en haut au centre -->
+        <div id="statusBanner" class="status-banner map-status-toast">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="statusText">1. Cliquez sur la carte pour placer le départ du feu · 2. Cliquez sur « Lancer le feu ».</span>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SÉLECTEUR DE FOND DE CARTE EN HAUT À DROITE (STYLE GOOGLE MAPS) -->
+        <!-- =============================================================== -->
+        <div class="map-layers-widget" id="mapLayerWidget">
+            <div class="basemap-pills">
+                <button class="basemap-pill active" id="bmOsm" onclick="switchBaseMap('osm')" title="Carte classique">
+                    <i class="fa-solid fa-map"></i> Plan
+                </button>
+                <button class="basemap-pill" id="bmIgnPlan" onclick="switchBaseMap('ign_plan')" title="Carte détaillée IGN">
+                    <i class="fa-solid fa-map-location-dot"></i> IGN
+                </button>
+                <button class="basemap-pill" id="bmIgnOrtho" onclick="switchBaseMap('ign_ortho')" title="Vue satellite aérienne">
+                    <i class="fa-solid fa-earth-europe"></i> Satellite
+                </button>
+                <button class="basemap-pill" id="bmOverlayToggle" onclick="toggleMapOverlaysMenu()" title="Afficher ou cacher des éléments sur la carte">
+                    <i class="fa-solid fa-layer-group"></i> Calques
+                </button>
+                <button class="basemap-pill basemap-pill-expand" id="btnFullscreenMap" onclick="toggleMapFullscreen()" title="Agrandir la carte en plein écran">
+                    <i class="fa-solid fa-expand" id="fullscreenIcon"></i> <span id="fullscreenLabel">Agrandir</span>
+                </button>
+            </div>
+            <div class="map-overlays-popover" id="mapOverlaysPopover" style="display:none;">
+                <label><input type="checkbox" id="layerFireCheck" checked onchange="updateLayersVisibility()"> Feu & zones protégées</label>
+                <label><input type="checkbox" id="layerReliefCheck" checked onchange="updateLayersVisibility()"> Relief & montagnes</label>
+                <label><input type="checkbox" id="layerDfciCheck" onchange="updateLayersVisibility()"> Grille pompiers (DFCI)</label>
+                <label><input type="checkbox" id="layerStationsCheck" checked onchange="updateLayersVisibility()"> Casernes de pompiers (rayon 100 km)</label>
+                <label><input type="checkbox" id="layerWaterCheck" onchange="onToggleWaterLayer()"> 💧 Points d'eau & bornes incendie</label>
+                <label><input type="checkbox" id="layerFirmsCheck" onchange="onToggleFirmsLayer()"> 🛰️ Points chauds satellites (rayon 100 km)</label>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- PETIT ONGLET FLOTTANT POUR LANCER UN FEU SUR LA GRANDE CARTE    -->
+        <!-- =============================================================== -->
+        <div class="quick-sim-wrapper" id="quickSimWrapper">
+            <button class="quick-sim-tab-toggle" id="btnToggleQuickSim" onclick="toggleQuickSimDrawer()" title="Ouvrir ou fermer les réglages du feu">
+                <i class="fa-solid fa-fire-burner"></i>
+                <span>Lancer un feu</span>
+                <i class="fa-solid fa-chevron-up" id="quickSimChevron"></i>
+            </button>
+
+            <div class="quick-sim-drawer" id="quickSimDrawer">
+                <div class="quick-sim-coords">
+                    <span><i class="fa-solid fa-location-dot" style="color:var(--sdis-red);"></i> Lieu choisi :</span>
+                    <strong id="quickCoordsLabel">43.5310° N, 5.6120° E</strong>
+                </div>
+
+                <div class="quick-duration-block">
+                    <div class="form-row">
+                        <span>Durée du feu (1h à 10j)</span>
+                        <span id="totalDurationLabel" class="accent-pill">24 h (1j 00h)</span>
+                    </div>
+                    <input type="range" id="durationRange" min="1" max="240" value="24" style="width:100%;" oninput="onDurationSliderChange(this.value)">
+                    <div class="mini-grid-2" style="margin-top:6px;">
+                        <label class="mini-field">Jours (0–10)
+                            <input type="number" id="inputDays" min="0" max="10" value="1" oninput="onDurationInputsChange()" onchange="onDurationInputsChange()">
+                        </label>
+                        <label class="mini-field">Heures (0–23)
+                            <input type="number" id="inputHours" min="0" max="23" value="0" oninput="onDurationInputsChange()" onchange="onDurationInputsChange()">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quick-meteo-block">
+                    <div class="form-row" style="margin-bottom:4px;">
+                        <span style="font-weight:700; font-size:0.75rem;"><i class="fa-solid fa-wind"></i> Météo sur place</span>
+                        <button class="btn btn-soft-sm" onclick="fetchLiveMeteo()" title="Récupérer la vraie météo actuelle à cet endroit">
+                            <i class="fa-solid fa-cloud-sun-rain"></i> Météo en direct
+                        </button>
+                    </div>
+                    <div id="meteoLiveBanner" class="meteo-mini-banner">
+                        Ajustez le vent et la pluie ou cliquez sur « Météo en direct ».
+                    </div>
+                    <div class="mini-grid-2">
+                        <label class="mini-field">Vent (km/h)
+                            <input type="number" id="inputWindSpeed" min="0" max="150" value="20" step="1">
+                        </label>
+                        <label class="mini-field">Sens du vent (°)
+                            <input type="number" id="inputWindDir" min="0" max="359" value="315" step="5">
+                        </label>
+                        <label class="mini-field">Humidité (%)
+                            <input type="number" id="inputHumidity" min="5" max="100" value="35" step="1">
+                        </label>
+                        <label class="mini-field">Pluie (mm/h)
+                            <input type="number" id="inputRain" min="0" max="50" value="0" step="0.5">
+                        </label>
+                    </div>
+                </div>
+
+                <button id="btnLaunch" class="btn btn-primary btn-launch-hero" onclick="launchSimulation()">
+                    <i class="fa-solid fa-fire-burner"></i> Lancer la simulation
+                </button>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- BARRE TEMPORELLE FLOTTANTE EN BAS DE LA CARTE                   -->
+        <!-- =============================================================== -->
+        <div class="map-timeline-dock" id="mapTimelineDock">
+            <div class="dock-controls">
+                <button id="btnPlayTimeline" class="btn btn-warning dock-play-btn" disabled onclick="toggleTimelinePlay()">
+                    <i class="fa-solid fa-play"></i> <span id="playTimelineText">Lire</span>
+                </button>
+                <button id="btnStepBack" class="btn btn-secondary dock-icon-btn" disabled onclick="stepTimeline(-1)" title="Reculer dans le temps">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button id="btnStepForward" class="btn btn-secondary dock-icon-btn" disabled onclick="stepTimeline(1)" title="Avancer dans le temps">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+            </div>
+            <div class="dock-slider-wrap">
+                <div class="dock-slider-meta">
+                    <span><i class="fa-solid fa-clock"></i> Heure du feu</span>
+                    <strong id="sliderTimeLabel">T+00h 00min</strong>
+                </div>
+                <input type="range" id="timelineSlider" class="timeline-slider" min="0" max="0" value="0" disabled oninput="onTimelineSliderChange(this.value)">
+            </div>
+            <div class="dock-speed">
+                <i class="fa-solid fa-gauge-high" title="Vitesse de l'animation"></i>
+                <input type="range" id="speedSlider" min="1" max="10" value="5" style="width:76px;" title="Vitesse de l'animation">
+            </div>
+            <div class="dock-live-stat">
+                <span class="dock-stat-pill"><i class="fa-solid fa-fire" style="color:#e74c3c;"></i> <b id="dockAreaVal">0.0 ha</b></span>
+            </div>
+        </div>
+
+        <!-- Bouton clair pour descendre vers les graphiques et outils -->
+        <button class="scroll-down-cue" onclick="scrollToSection('analyticsSection')" title="Descendre pour voir les graphiques et les outils">
+            <span>Voir les graphiques & outils</span>
+            <i class="fa-solid fa-angles-down"></i>
+        </button>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CONTENU DÉFILABLE EN DESSOUS DE LA CARTE                            -->
+    <!-- =================================================================== -->
+    <main class="pav-main-content">
+
+        <!-- =============================================================== -->
+        <!-- SECTION 2 : CHIFFRES CLÉS & 4 GRAPHIQUES SIMPLES                -->
+        <!-- =============================================================== -->
+        <section class="pav-section" id="analyticsSection">
+            <div class="section-header-bar">
+                <div>
+                    <span class="section-kicker">COMPRENDRE LE FEU EN UN COUP D'ŒIL</span>
+                    <h2>Chiffres Clés & Graphiques</h2>
+                </div>
+                <div class="legend-strip">
+                    <span class="legend-chip"><i class="dot dot-burning"></i> Feu actif</span>
+                    <span class="legend-chip"><i class="dot dot-burned"></i> Zone brûlée</span>
+                    <span class="legend-chip"><i class="dot dot-spared"></i> Zone épargnée</span>
+                    <span class="legend-chip"><i class="dot dot-contained"></i> Zone stoppée par les pompiers</span>
+                </div>
+            </div>
+
+            <!-- 4 Chiffres Clés -->
+            <div class="kpi-strip">
+                <div class="kpi-card kpi-amber">
+                    <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <div class="metric-label">Temps Écoulé</div>
+                        <div class="metric-value" id="valTime">00h 00min</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-red">
+                    <div class="kpi-icon"><i class="fa-solid fa-fire"></i></div>
+                    <div>
+                        <div class="metric-label">Surface Brûlée</div>
+                        <div class="metric-value" id="valArea">0.0 ha</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-orange">
+                    <div class="kpi-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div>
+                        <div class="metric-label">Points en Feu</div>
+                        <div class="metric-value" id="valActive">0 foyers</div>
+                    </div>
+                </div>
+                <div class="kpi-card kpi-green">
+                    <div class="kpi-icon"><i class="fa-solid fa-tree"></i></div>
+                    <div>
+                        <div class="metric-label">Zones Épargnées</div>
+                        <div class="metric-value" id="valSpared">0 ha</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résumé en français simple -->
+            <div id="explanationContainer" style="display:none; margin-bottom:18px;">
+                <div class="explanation-card">
+                    <div class="explanation-title"><i class="fa-solid fa-lightbulb"></i> Résumé simple de ce qui s'est passé</div>
+                    <div id="explanationText">--</div>
+                </div>
+            </div>
+
+            <!-- 3 Cartes Environnement en direct : Air/Fumées, Risque Feu (FWI), Points d'eau -->
+            <div class="env-strip" id="envCardsRow">
+                <div class="env-card env-air" id="airQualityCard">
+                    <div class="env-card-head">
+                        <span><i class="fa-solid fa-lungs"></i> État de l'air &amp; Fumées</span>
+                        <span class="env-pill" id="airQualityBadge">Chargement...</span>
+                    </div>
+                    <div class="env-card-body" id="airQualityBody">
+                        Lecture de la qualité de l'air (Copernicus CAMS)...
+                    </div>
+                </div>
+
+                <div class="env-card env-fwi" id="fwiStatusCard">
+                    <div class="env-card-head">
+                        <span><i class="fa-solid fa-temperature-high"></i> Météo Auto &amp; Prévisions</span>
+                        <span class="env-pill" id="fwiBadge">--</span>
+                    </div>
+                    <div class="env-card-body" id="fwiBody">
+                        Mise à jour automatique de la météo selon le lieu...
+                    </div>
+                    <div class="forecast-strip" id="forecastStrip"></div>
+                </div>
+
+                <div class="env-card env-water" id="waterPointsCard">
+                    <div class="env-card-head">
+                        <span><i class="fa-solid fa-droplet"></i> Points d'eau &amp; Bornes incendie</span>
+                        <span class="env-pill" id="waterCountBadge">--</span>
+                    </div>
+                    <div class="env-card-body" id="waterPointsBody">
+                        Recherche des bornes incendie et plans d'eau dans un rayon de 3 km...
+                    </div>
+                    <button class="btn btn-secondary btn-xs" style="margin-top:8px; width:100%;" onclick="showWaterPointsOnMap()">
+                        <i class="fa-solid fa-droplet" style="color:#0284c7;"></i> Afficher les points d'eau sur la carte
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grille de 4 Graphiques Chart.js -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-card-head">
+                        <div>
+                            <h3><i class="fa-solid fa-chart-line"></i> Taille du feu heure par heure</h3>
+                            <p>Comment la surface brûlée et les flammes grandissent dans le temps</p>
+                        </div>
+                        <span class="chart-badge" id="chartPropBadge">En attente</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="chartPropagation"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-head">
+                        <div>
+                            <h3><i class="fa-solid fa-tree"></i> Types de terrains autour du feu</h3>
+                            <p>Part de forêt, herbe, habitations, routes et points d'eau</p>
+                        </div>
+                        <span class="chart-badge" id="chartTerrainBadge">Carte IGN</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="chartTerrain"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-head">
+                        <div>
+                            <h3><i class="fa-solid fa-truck-fast"></i> Temps d'arrivée des pompiers (en minutes)</h3>
+                            <p>Temps de départ de la caserne + temps de route + installation des lances</p>
+                        </div>
+                        <span class="chart-badge" id="chartRescueBadge">Pompiers</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="chartRescueEta"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-card-head">
+                        <div>
+                            <h3><i class="fa-solid fa-scale-balanced"></i> Comparaison avec de vrais anciens feux</h3>
+                            <p>Pour situer l'ampleur de votre simulation face aux grands feux en France</p>
+                        </div>
+                        <span class="chart-badge" id="chartBdiffBadge">15 feux réels</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="chartBdiffCompare"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 3 : OUTILS SIMPLES (3 ONGLETS CLAIRS)                   -->
+        <!-- =============================================================== -->
+        <section class="pav-section" id="workspaceSection">
+            <div class="section-header-bar">
+                <div>
+                    <span class="section-kicker">OUTILS SIMPLES · SDIS PYROSIM</span>
+                    <h2>Planifier, Analyser & Agir</h2>
+                </div>
+            </div>
+
+            <!-- 4 onglets simples (Historique dans son propre onglet ; Chatbot PAV en bouton rond fixe) -->
+            <div class="workspace-tabs tab-bar tab-bar-4">
+                <button class="tab-btn active" id="btnTabSim" onclick="switchTab('tabSim')">
+                    <i class="fa-solid fa-fire"></i> Résumé
+                </button>
+                <button class="tab-btn" id="btnTabAlert" onclick="switchTab('tabAlert')">
+                    <i class="fa-solid fa-truck-medical"></i> Pompiers &amp; Renforts
+                </button>
+                <button class="tab-btn" id="btnTabOps" onclick="switchTab('tabOps')">
+                    <i class="fa-solid fa-magnifying-glass-location"></i> Détails &amp; Secours (<span id="inspectCountBadge">0</span>)
+                </button>
+                <button class="tab-btn" id="btnTabHistory" onclick="switchTab('tabHistory')">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Historique (<span id="historyCountBadge">0</span>)
+                </button>
+            </div>
+
+            <div class="workspace-body">
+                <!-- ======================================================= -->
+                <!-- ONGLET 1 : RÉSUMÉ, ARRIVÉE POMPIERS & VALIDATION        -->
+                <!-- ======================================================= -->
+                <div id="tabSim" class="tab-pane active">
+                    <div class="workspace-grid-2">
+                        <div class="workspace-col">
+                            <div class="card card-accent-red">
+                                <div class="card-head-row">
+                                    <div class="section-title"><i class="fa-solid fa-truck-fast"></i> Quand arrivent les pompiers ?</div>
+                                    <button class="btn btn-secondary btn-xs" onclick="loadRescueArrivalPlan(true); scrollToSection('heroMapSection')">
+                                        <i class="fa-solid fa-route"></i> Voir les trajets sur la carte
+                                    </button>
+                                </div>
+                                <div id="rescueArrivalBox" class="muted-body">
+                                    Calcul des temps de trajet des casernes les plus proches...
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="workspace-col">
+                            <div class="card">
+                                <div class="section-title"><i class="fa-solid fa-mountain-sun"></i> Relief, Altitude &amp; Forêt sur place</div>
+                                <div id="geoStats" class="geo-stats-box">
+                                    Lancez une simulation sur la carte pour voir l'altitude et la végétation du secteur.
+                                </div>
+                            </div>
+
+                            <details class="collapsible-card" open>
+                                <summary><i class="fa-solid fa-bullseye"></i> Tester notre modèle sur un vrai ancien feu</summary>
+                                <div class="collapsible-body">
+                                    <div class="form-row" style="gap:8px;">
+                                        <select id="validationScenarioSelect" class="select-input" style="flex:1;">
+                                            <option value="BDIFF-2021-83-01">Feu de Gonfaron / Maures (Var, 2021)</option>
+                                            <option value="BDIFF-2022-33-01">Feu de Landiras (Gironde, 2022)</option>
+                                            <option value="BDIFF-2022-33-02">Feu de La Teste-de-Buch (Gironde, 2022)</option>
+                                            <option value="BDIFF-1989-13-01">Feu de la Sainte-Victoire (1989)</option>
+                                        </select>
+                                        <button id="btnRunValidation" class="btn btn-primary btn-xs" onclick="runHistoricalValidationUI()">
+                                            <i class="fa-solid fa-scale-balanced"></i> Comparer
+                                        </button>
+                                    </div>
+                                    <div id="validationResultBox" style="display:none; margin-top:10px;" class="timeline-box"></div>
+                                    <div class="card-head-row" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-subtle);">
+                                        <span class="muted-xs">Ajouter des données officielles d'anciens feux (CSV BDIFF) :</span>
+                                        <button class="btn btn-secondary btn-xs" onclick="importBdiffSampleUI()">
+                                            <i class="fa-solid fa-file-csv"></i> Importer le fichier
+                                        </button>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================================================= -->
+                <!-- ONGLET 2 : POMPIERS — MA CASERNE, RENFORTS & RISQUES    -->
+                <!-- ======================================================= -->
+                <div id="tabAlert" class="tab-pane">
+                    <div class="workspace-grid-2">
+                        <div class="workspace-col">
+                            <div class="card card-accent-red">
+                                <div class="section-title"><i class="fa-solid fa-bell"></i> Choisir ma caserne principale & Mode Alerte</div>
+                                <label class="mini-field" style="margin-bottom:8px;">Nom de votre caserne (599 casernes en France) :
+                                    <input type="text" id="alertStationInput" list="stationsDatalist" placeholder="Exemple : Aix-en-Provence, Draguignan, Bordeaux..." class="field-input">
+                                    <datalist id="stationsDatalist"></datalist>
+                                </label>
+                                <label class="mini-field" style="margin-bottom:8px;">Où doit aller cette première caserne ?
+                                    <select id="primaryStrategySelect" class="select-input">
+                                        <option value="start" selected>Au point de départ du feu</option>
+                                        <option value="head">Devant la tête du feu (pour le bloquer)</option>
+                                        <option value="flank_left">Sur le côté gauche du feu</option>
+                                        <option value="flank_right">Sur le côté droit du feu</option>
+                                        <option value="rear">À l'arrière du feu</option>
+                                        <option value="custom">À un endroit précis (cliqué sur la carte)</option>
+                                    </select>
+                                </label>
+                                <div id="primaryCustomRow" style="display:none; margin-bottom:8px;">
+                                    <button class="btn btn-secondary" style="width:100%;" onclick="startPickCustomTarget('primary'); scrollToSection('heroMapSection')">
+                                        <i class="fa-solid fa-location-crosshairs"></i> Choisir cet endroit sur la carte
+                                    </button>
+                                    <div id="primaryCustomLabel" style="font-size:0.76rem; color:#059669; margin-top:4px; font-weight:600;"></div>
+                                </div>
+
+                                <div class="form-row">
+                                    <span>Distance surveillée autour de ma caserne :</span>
+                                    <span id="alertRadiusLabel" class="accent-pill">25 km</span>
+                                </div>
+                                <input type="range" id="alertRadiusSlider" min="5" max="80" value="25" style="width:100%; margin-bottom:10px;" oninput="document.getElementById('alertRadiusLabel').innerText = this.value + ' km'">
+                                <div style="display:flex; gap:8px;">
+                                    <button id="btnActivateAlert" class="btn btn-primary" style="flex:1;" onclick="toggleStationAlertMode(true)">
+                                        <i class="fa-solid fa-tower-broadcast"></i> Activer l'alerte caserne
+                                    </button>
+                                    <button id="btnDeactivateAlert" class="btn btn-secondary" onclick="toggleStationAlertMode(false)" title="Couper l'alerte">
+                                        <i class="fa-solid fa-bell-slash"></i> Couper
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Renforts programmés -->
+                            <div class="card card-accent-blue">
+                                <div class="card-head-row" style="margin-bottom:8px;">
+                                    <div class="section-title" style="margin:0;"><i class="fa-solid fa-trucks-moving"></i> Ajouter des casernes en renfort</div>
+                                    <button class="btn btn-secondary btn-xs" onclick="addReinforcementRow()">
+                                        <i class="fa-solid fa-plus"></i> Ajouter une caserne
+                                    </button>
+                                </div>
+                                <p class="muted-xs" style="margin-bottom:10px;">
+                                    Choisissez à quelle heure une caserne supplémentaire arrive (par exemple au bout de <b>3 heures</b>) et où elle doit agir.
+                                </p>
+                                <div id="reinforcementsList"></div>
+                                <div style="display:flex; gap:8px; margin-top:10px;">
+                                    <button id="btnTracePlan" class="btn btn-secondary" style="flex:1;" onclick="computeMultiStationPlanUI(false)">
+                                        <i class="fa-solid fa-route"></i> Voir les trajets
+                                    </button>
+                                    <button id="btnSimWithPlan" class="btn btn-primary" style="flex:1;" onclick="computeMultiStationPlanUI(true)">
+                                        <i class="fa-solid fa-shield-halved"></i> Rejouer avec les pompiers
+                                    </button>
+                                </div>
+                                <div id="multiPlanResultsBox" style="display:none; margin-top:10px;"></div>
+                            </div>
+                        </div>
+
+                        <div class="workspace-col">
+                            <div id="alertEvaluationContainer" style="display:none; flex-direction:column; gap:12px;">
+                                <div id="alertLevelBanner" class="alert-banner-box"></div>
+                                <div class="card" id="alertEvolutionCard"></div>
+                                <div class="card" id="alertInterventionCard"></div>
+                            </div>
+
+                            <div class="card card-accent-orange">
+                                <div class="section-title"><i class="fa-solid fa-triangle-exclamation"></i> Points Sensibles au Départ de Feu (Secteur Caserne)</div>
+                                <p class="muted-xs" style="margin-bottom:10px;">
+                                    Repère les endroits les plus dangereux où un feu risque de démarrer autour de <b>votre caserne</b>, avec le temps pour y aller.
+                                </p>
+                                <button id="btnDetectIgnition" class="btn btn-warning" style="width:100%;" onclick="detectSensitivePointsUI()">
+                                    <i class="fa-solid fa-radar"></i> Trouver les zones à risque autour de ma caserne
+                                </button>
+                                <div id="ignitionSummaryBox" class="timeline-box" style="display:none; margin-top:10px;"></div>
+                                <div id="ignitionPointsList" style="margin-top:10px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================================================= -->
+                <!-- ONGLET 3 : DÉTAILS — ANALYSE GPS, MAISONS & EAU         -->
+                <!-- ======================================================= -->
+                <div id="tabOps" class="tab-pane">
+                    <div class="workspace-grid-2">
+                        <div class="workspace-col">
+                            <details class="collapsible-card" id="gpsAccordion" open>
+                                <summary><i class="fa-solid fa-crosshairs"></i> Analyse GPS — Savoir ce qui s'est passé à un endroit précis</summary>
+                                <div class="collapsible-body">
+                                    <div style="display:flex; gap:8px; margin-bottom:10px;">
+                                        <button id="btnToggleGpsPick" class="btn btn-primary" style="flex:1; background:var(--blue-accent);" onclick="toggleGpsInspectPickMode(); scrollToSection('heroMapSection')">
+                                            <i class="fa-solid fa-location-crosshairs"></i> Cliquer un point sur la carte pour l'analyser
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="clearAllInspectedPoints()" title="Effacer la liste">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div id="inspectedPointsList">
+                                        <div class="empty-state">
+                                            Aucun point analysé. Cliquez sur le bouton bleu ci-dessus puis cliquez n'importe où sur la carte.
+                                        </div>
+                                    </div>
+                                </div>
+                            </details>
+
+                            <details class="collapsible-card" id="wuiAccordion" open>
+                                <summary><i class="fa-solid fa-house-fire"></i> Maisons à risque & Chemin d'évacuation sûr</summary>
+                                <div class="collapsible-body">
+                                    <p class="muted-xs" style="margin-bottom:10px;">
+                                        Repère les habitations proches des arbres et trace automatiquement un chemin d'évacuation qui contourne les flammes.
+                                    </p>
+                                    <button id="btnRunPrevention" class="btn btn-primary" style="width:100%;" onclick="runPreventionAnalysis()">
+                                        <i class="fa-solid fa-route"></i> Voir les maisons à risque & tracer l'évacuation
+                                    </button>
+                                    <div id="prevResultsContainer" style="display:none; flex-direction:column; gap:10px; margin-top:10px;">
+                                        <div class="timeline-box" id="prevWuiCard"></div>
+                                        <div class="timeline-box" id="prevRoutesCard"></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <div class="workspace-col">
+                            <details class="collapsible-card" id="hydraulicsAccordion" open>
+                                <summary><i class="fa-solid fa-faucet-drip"></i> Besoins en eau, camions-citernes & bouteilles d'air</summary>
+                                <div class="collapsible-body">
+                                    <div class="form-row" style="margin-bottom:8px;">
+                                        <span>Type de feu :</span>
+                                        <select id="opsFireType" class="select-input" style="max-width:260px;">
+                                            <option value="foret">Feu de forêt / nature</option>
+                                            <option value="periurbain">Feu proche de maisons</option>
+                                            <option value="industriel">Feu d'usine / entrepôt</option>
+                                        </select>
+                                    </div>
+                                    <div class="mini-grid-2">
+                                        <label class="mini-field">Surface en feu (ha)
+                                            <input type="number" id="opsAreaHa" min="0.5" max="1000" value="15" step="1">
+                                        </label>
+                                        <label class="mini-field">Longueur tuyaux (m)
+                                            <input type="number" id="opsHoseLen" min="20" max="1000" value="200" step="20">
+                                        </label>
+                                        <label class="mini-field">Montée du terrain (m)
+                                            <input type="number" id="opsDeltaZ" min="-100" max="300" value="25" step="5">
+                                        </label>
+                                        <label class="mini-field">Type de camion-citerne
+                                            <select id="opsVehicleType" class="select-input">
+                                                <option value="CCF_4000">Petit camion (4 000 L)</option>
+                                                <option value="CCFM_6000">Camion moyen (6 000 L)</option>
+                                                <option value="CCGC_12000" selected>Gros camion-citerne (12 000 L)</option>
+                                            </select>
+                                        </label>
+                                        <label class="mini-field">Bouteille d'air (L)
+                                            <input type="number" id="opsAriVol" min="4" max="12" value="6.8" step="0.2">
+                                        </label>
+                                        <label class="mini-field">Pression d'air (bar)
+                                            <input type="number" id="opsAriBar" min="150" max="350" value="300" step="10">
+                                        </label>
+                                        <label class="mini-field">Air respiré (L/min)
+                                            <input type="number" id="opsAriCons" min="30" max="120" value="60" step="5">
+                                        </label>
+                                        <label class="mini-field">Durée intervention (h)
+                                            <input type="number" id="opsInterHours" min="1" max="24" value="4" step="1">
+                                        </label>
+                                    </div>
+                                    <button id="btnComputeOps" class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="computeHydraulicsAndOps()">
+                                        <i class="fa-solid fa-calculator"></i> Calculer l'eau, les bornes incendie & les relèves
+                                    </button>
+                                    <div id="opsResultsContainer" style="display:none; flex-direction:column; gap:10px; margin-top:10px;">
+                                        <div class="timeline-box" id="opsHydraulicCard"></div>
+                                        <div class="timeline-box" id="opsNoriaCard"></div>
+                                        <div class="timeline-box" id="opsAriCard"></div>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================================================= -->
+                <!-- ONGLET 4 : HISTORIQUE DES SIMULATIONS (NON AFFICHÉ PAR DÉFAUT) -->
+                <!-- ======================================================= -->
+                <div id="tabHistory" class="tab-pane">
+                    <div class="card">
+                        <div class="card-head-row" style="margin-bottom:12px;">
+                            <div class="section-title" style="margin:0;"><i class="fa-solid fa-clock-rotate-left"></i> Mes anciennes simulations</div>
+                            <button class="btn btn-secondary btn-xs" onclick="clearSimulationsHistory()">
+                                <i class="fa-solid fa-trash"></i> Tout effacer
+                            </button>
+                        </div>
+                        <p class="muted-xs" style="margin-bottom:12px;">
+                            Retrouvez ici toutes vos simulations passées. Cliquez sur l'une d'elles pour la réafficher sur la carte.
+                        </p>
+                        <div id="simulationsHistoryList" class="history-grid">
+                            <div class="empty-state">
+                                Aucune simulation enregistrée pour l'instant.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- MODALE QR CODE SCANNABLE POUR OUVRIR P.A.V. SUR TÉLÉPHONE           -->
+    <!-- =================================================================== -->
+    <div class="pav-qr-modal-backdrop" id="mobileQrModal" style="display:none;" onclick="if(event.target===this) toggleMobileQrModal(false)">
+        <div class="pav-qr-modal">
+            <button class="qr-modal-close" onclick="toggleMobileQrModal(false)" title="Fermer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="qr-modal-kicker"><i class="fa-solid fa-mobile-screen-button"></i> VERSION TÉLÉPHONE PORTRAIT</div>
+            <h3>Ouvrir P.A.V. sur votre téléphone</h3>
+            <p class="qr-modal-desc">
+                <b>1.</b> Connectez votre téléphone au <b>même Wi-Fi</b> que cet ordinateur.<br>
+                <b>2.</b> Ouvrez l'appareil photo et <b>scannez ce QR code</b>.
+            </p>
+            <div class="qr-code-frame">
+                <img id="qrModalImg" src="/api/qrcode" alt="QR Code scannable P.A.V. mobile">
+            </div>
+            <div class="qr-url-row">
+                <code id="qrMobileUrlText">{{ mobile_url }}</code>
+                <button class="btn btn-secondary btn-xs" onclick="copyMobileUrl()">
+                    <i class="fa-regular fa-copy"></i> Copier
+                </button>
+            </div>
+            <div class="qr-custom-row">
+                <input type="url" id="qrCustomUrlInput" class="field-input" placeholder="Ou collez un lien public (https://...) pour regénérer le QR">
+                <button class="btn btn-primary btn-xs" onclick="updateCustomQrUrl()">OK</button>
+            </div>
+            <p class="qr-modal-hint">
+                Interface automatiquement adaptée au format portrait tactile · 100 % gratuit.
+            </p>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BANDEAU HUMORISTIQUE « ACCEPTER LES COOKIES » (0 COOKIE EN VRAI !)  -->
+    <!-- =================================================================== -->
+    <div class="pav-cookie-banner" id="pavCookieBanner">
+        <div class="cookie-header">
+            <span class="cookie-emoji">🍪</span>
+            <div>
+                <div class="cookie-title">Accepter les cookies ?</div>
+                <div class="cookie-sub-tag">Spoiler : il n'y en a aucun !</div>
+            </div>
+            <button class="cookie-close-x" onclick="handleCookieChoice('close')" title="Fermer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <p class="cookie-body">
+            Désolé de vous décevoir : sur <b>P.A.V.</b>, il y a <b>zéro cookie publicitaire</b>, zéro traqueur et même pas un seul vrai biscuit aux pépites de chocolat. On préfère éteindre des feux que vous espionner !
+        </p>
+        <div class="cookie-actions">
+            <button class="btn btn-primary cookie-btn" onclick="handleCookieChoice('accept')">
+                Accepter les 0 cookies
+            </button>
+            <button class="btn btn-secondary cookie-btn" onclick="handleCookieChoice('refuse')">
+                Refuser le néant
+            </button>
+            <button class="btn btn-warning cookie-btn" onclick="handleCookieChoice('eat')">
+                Tout manger 😋
+            </button>
+        </div>
+    </div>
+    <button class="pav-cookie-reopen" id="pavCookieReopen" style="display:none;" onclick="reopenCookieBanner()" title="Voir notre super politique de 0 cookie">
+        🍪 Cookies (0)
+    </button>
+
+    <!-- =================================================================== -->
+    <!-- BOUTON ROND FIXE EN BAS À DROITE : CHATBOT PAV + FENÊTRE FLOTTANTE  -->
+    <!-- =================================================================== -->
+    <div class="pav-chatbot-widget" id="pavChatbotWidget">
+        <div class="pav-chat-popup" id="pavChatPopup" style="display:none;">
+            <div class="pav-chat-popup-head">
+                <div style="display:flex; align-items:center; gap:9px;">
+                    <div class="pav-chat-avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div>
+                        <div style="font-weight:800; font-size:0.88rem;">Chatbot PAV</div>
+                        <div style="font-size:0.7rem; opacity:0.85;">Assistant Chatbot IA · Réponses simples</div>
+                    </div>
+                </div>
+                <button class="pav-chat-close" onclick="togglePavChatbot(false)" title="Fermer le chat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-bubble chat-bubble-bot">
+                    👋 <b>Bonjour ! Je suis le Chatbot PAV.</b><br>
+                    Posez-moi une question simple sur votre feu en cours, l'arrivée des pompiers, un point sur la carte ou les anciens grands feux en France !
+                </div>
+            </div>
+
+            <div class="chat-pills" id="chatPills">
+                <button class="chat-pill" onclick="sendChatPrompt('Quelle est la météo et la qualité de l\'air ici ?')">🌦️ Météo &amp; Air</button>
+                <button class="chat-pill" onclick="sendChatPrompt('Où sont les bornes incendie autour ?')">💧 Bornes d'eau</button>
+                <button class="chat-pill" onclick="sendChatPrompt('Bilan complet de la simulation en cours')">📊 Résumé feu</button>
+                <button class="chat-pill" onclick="sendChatPrompt('Que faire en cas d\'incendie ?')">🚨 Sécurité</button>
+            </div>
+
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Écrivez votre question ici..." onkeydown="onChatInputKeyDown(event)">
+                <button class="chat-send-btn" onclick="sendUserChatMessage()" title="Envoyer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <button class="pav-chatbot-fab" id="pavChatbotFab" onclick="togglePavChatbot()" title="Ouvrir le Chatbot PAV (Chatbot IA)">
+            <i class="fa-solid fa-robot"></i>
+            <span>Chatbot<br>PAV</span>
+        </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PIED DE PAGE CLAIR FAÇON GRAND SITE — 100% GRATUIT + LIENS MÈMES    -->
+    <!-- =================================================================== -->
+    <footer class="pav-retail-footer">
+        <div class="footer-row-top">
+            <div class="footer-social-group">
+                <span class="footer-label-bold">Suivez-nous</span>
+                <div class="footer-social-icons">
+                    <a href="/meme?ref=Facebook+PAV" target="_blank" rel="noopener" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="/meme?ref=Instagram+PAV" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="/meme?ref=LinkedIn+PAV" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="/meme?ref=Pinterest+PAV" target="_blank" rel="noopener" title="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="/meme?ref=X+Twitter+PAV" target="_blank" rel="noopener" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="/meme?ref=YouTube+PAV" target="_blank" rel="noopener" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="/meme?ref=TikTok+PAV" target="_blank" rel="noopener" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-free-group">
+                <span class="footer-free-title">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    Site 100% gratuit — Créé pour aider tout le monde
+                </span>
+                <div class="footer-free-badges">
+                    <span class="free-pill pill-teal">0 €</span>
+                    <span class="free-pill pill-navy">GRATUIT</span>
+                    <span class="free-pill pill-red">SANS PUB</span>
+                    <span class="free-pill pill-blue">OPEN-DATA</span>
+                    <span class="free-pill pill-green">ENTRAIDE</span>
+                    <span class="free-pill pill-outline">P.A.V.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-row-access">
+            <span class="access-icon"><i class="fa-solid fa-universal-access"></i></span>
+            <span>Accessibilité : pensé pour être simple, clair et gratuit pour tous — Projet <b>P.A.V.</b> par Corentin Peretti, Clément Vacle &amp; Noémie Alix</span>
+            <div class="footer-qr-chip" id="footerQrBox" onclick="toggleMobileQrModal(true)" title="Cliquez pour agrandir le QR code téléphone">
+                <img src="/api/qrcode" alt="QR Code P.A.V." class="footer-qr-thumb">
+                <div class="footer-qr-text">
+                    <b>📱 P.A.V. sur téléphone</b>
+                    <span>Scannez-moi ({{ mobile_url }})</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-row-links">
+            <a href="/meme?ref=Conditions+générales+%26+Politique+de+données+personnelles" target="_blank" rel="noopener">Conditions générales &amp; Politique de données personnelles</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Mentions+légales" target="_blank" rel="noopener">Mentions légales</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Déclaration+d%27accessibilité" target="_blank" rel="noopener">Consulter la déclaration d'accessibilité - Accessibilité : partiellement conforme</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Alerte+fraude" target="_blank" rel="noopener">Alerte fraude</a>
+            <br>
+            <a href="/meme?ref=Incident+données+clients" target="_blank" rel="noopener">Incident données clients</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Gestion+des+cookies" target="_blank" rel="noopener">Gestion des cookies</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Plan+de+site+carte" target="_blank" rel="noopener">Plan de site carte</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Plan+de+site+pompiers" target="_blank" rel="noopener">Plan de site pompiers</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Plan+de+site+graphiques" target="_blank" rel="noopener">Plan de site graphiques</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Guide+prévention+incendie" target="_blank" rel="noopener">Guide prévention incendie</a>
+            <br>
+            <a href="/meme?ref=Équipe+Peretti+Vacle+Alix" target="_blank" rel="noopener">Équipe Corentin Peretti · Clément Vacle · Noémie Alix</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Données+IGN+et+Météo" target="_blank" rel="noopener">Données ouvertes IGN &amp; Météo</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Nous+contacter" target="_blank" rel="noopener">Nous contacter</a>
+            <span class="footer-dot">•</span>
+            <a href="/meme?ref=Code+de+conduite" target="_blank" rel="noopener">Charte d'entraide citoyenne</a>
+        </div>
+    </footer>
+
+    <!-- Configuration injectée par le serveur Flask -->
+    <script>
+        window.PYROSIM_CONFIG = {
+            osmTileUrl: {{ osm_tile_url|tojson }},
+            osmAttribution: {{ osm_attribution|tojson }},
+            ignPlanUrl: {{ ign_plan_url|tojson }},
+            ignOrthoUrl: {{ ign_ortho_url|tojson }},
+            ignDfciUrl: {{ ign_dfci_url|tojson }},
+            hillshadeUrl: {{ hillshade_url|tojson }},
+            franceMinZoom: {{ france_min_zoom|tojson }}
+        };
+    </script>
+    <!-- Chart.js pour les graphiques analytiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <!-- Leaflet JS & MarkerCluster -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <!-- Logique applicative -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

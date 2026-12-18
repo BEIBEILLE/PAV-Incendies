@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P.A.V. — {{ ref_label }} (Surprise !)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .meme-card {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            text-align: center;
+        }
+        .meme-kicker {
+            display: inline-block;
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .meme-subtitle {
+            font-size: 0.86rem;
+            color: #64748b;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+        .meme-frame {
+            position: relative;
+            background: #0f172a;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .meme-frame img {
+            width: 100%;
+            max-height: 390px;
+            object-fit: contain;
+            display: block;
+            background: #111827;
+        }
+        .meme-caption-top, .meme-caption-bottom {
+            width: 100%;
+            background: #111827;
+            color: #ffffff;
+            padding: 10px 14px;
+            font-weight: 800;
+            font-size: 0.96rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .meme-caption-bottom {
+            background: #dc2626;
+        }
+        .meme-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.14s, filter 0.14s;
+        }
+        .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+        .btn-primary { background: linear-gradient(135deg, #dc2626, #ea580c); color: #ffffff; }
+        .btn-secondary { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+        .meme-foot {
+            margin-top: 16px;
+            font-size: 0.74rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="meme-card">
+        <span class="meme-kicker"><i class="fa-solid fa-face-grin-squint-tears"></i> {{ ref_label }}</span>
+        <h1>{{ meme.title }}</h1>
+        <p class="meme-subtitle">
+            {{ custom_subtitle }}
+        </p>
+
+        <div class="meme-frame">
+            <div class="meme-caption-top">{{ meme.top_text }}</div>
+            <img src="{{ meme.img_url }}" alt="{{ meme.title }}" onerror="this.style.display='none'; document.getElementById('offlineFallback').style.display='block';">
+            <div id="offlineFallback" style="display:none; padding:42px 20px; color:#f8fafc; font-size:1.1rem; font-weight:700;">
+                🔥😂 {{ meme.emoji }} — Mème hors-ligne activé !<br>
+                <span style="font-size:0.85rem; color:#94a3b8; font-weight:500;">(Connectez Internet pour voir l'image du mème)</span>
+            </div>
+            <div class="meme-caption-bottom">{{ meme.bottom_text }}</div>
+        </div>
+
+        <div class="meme-actions">
+            <a class="btn btn-primary" href="/meme?ref={{ ref_label|urlencode }}&prev={{ meme.title|urlencode }}&r={{ rand_token }}">
+                <i class="fa-solid fa-shuffle"></i> Un autre mème au hasard !
+            </a>
+            <a class="btn btn-secondary" href="/">
+                <i class="fa-solid fa-arrow-left"></i> Retour sur P.A.V.
+            </a>
+        </div>
+
+        <div class="meme-foot">
+            P.A.V. — Prévention, Alerte & Vigilance · 100 % gratuit par Corentin Peretti, Clément Vacle & Noémie Alix
+        </div>
+    </div>
+</body>
+</html>
